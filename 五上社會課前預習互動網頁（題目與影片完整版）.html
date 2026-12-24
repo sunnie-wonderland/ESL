@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>五上社會課前預習互動練習本（3-1 至 4-3）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Canopy surfaces (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-card-inner: #ffffff;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fbe8e7;
+      --on-error-container: #7c1f1e;
+
+      /* Semantic */
+      --positive: #285e3c;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts (Noto TC first for zh-Hant-TW coverage) */
+      --font-headline: 'Noto Serif TC', 'Literata', serif;
+      --font-body: 'Noto Sans TC', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-sm: 0.375rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-strong: 1.5px solid var(--outline);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.22);
+
+      /* Type scale (tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero & Overview */
+    .hero-block {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .page-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .page-lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Canopy Almanac Rhythm Strip */
+    .almanac-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .almanac-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .almanac-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .almanac-cell {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .almanac-cell:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .almanac-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .almanac-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .almanac-cell.is-active-filter {
+      box-shadow: 0 0 0 2px var(--on-surface);
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .metric-card.is-leaf-highlight .metric-label {
+      color: var(--on-primary-container);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .metric-card.is-leaf-highlight .metric-caption {
+      color: var(--on-primary-container);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .filter-group, .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-secondary.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-warm {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-warm:hover { background: var(--surface-container-high); }
+    .btn-danger-arm {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .toolbar-feedback {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.5em;
+    }
+
+    /* Chapter Section */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-xl) 0;
+      border-bottom: var(--border-soft);
+    }
+    .chapter-section.is-hidden {
+      display: none;
+    }
+    .chapter-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .chapter-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .chapter-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chapter-code {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+    }
+    .unit-tag {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: var(--space-xs) 0 0;
+      line-height: 1.3;
+    }
+    .chapter-stats {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .chapter-subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .subnav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .subnav-link {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+    }
+    .subnav-link:hover { background: var(--surface-container-high); }
+
+    /* Subsections */
+    .part-block {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .part-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+    .part-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Reading Tasks */
+    .reading-steps {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .reading-step-card {
+      background: var(--surface-card-inner);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-title {
+      font-weight: 700;
+      margin: 0;
+    }
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .check-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-chip:hover { background: var(--surface-container); }
+    .check-chip input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .text-input, .textarea-input, .select-input {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-strong);
+      background: var(--surface-card-inner);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .textarea-input {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    /* Quiz Question Cards */
+    .question-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-card-inner);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .question-card:hover {
+      box-shadow: var(--shadow-soft);
+    }
+    .question-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+    }
+    .q-type {
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+    }
+    .q-text {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-item {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-container-low);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-item:hover {
+      background: var(--surface-container);
+    }
+    .option-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .option-item.is-correct-choice {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .option-item.is-wrong-choice {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      font-weight: 700;
+    }
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback-box.is-info {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Challenge Interactive Layouts */
+    .challenge-card {
+      background: var(--surface-card-inner);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .input-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .trade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .trade-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .trade-route {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .match-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .match-row {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .match-controls {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .pill-choice {
+      min-height: 44px;
+      min-width: 68px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-card-inner);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-choice:hover { background: var(--surface-container); }
+    .pill-choice.is-picked {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .pill-choice.is-correct-choice {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .pill-choice.is-wrong-choice {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Visual Schematic Box */
+    .visual-guide {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .visual-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .schematic-svg {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      display: block;
+    }
+
+    /* Video Extension Section */
+    .video-notice {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .video-card {
+      background: var(--surface-card-inner);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .video-card:hover { box-shadow: var(--shadow-soft); }
+    .video-card.is-watched {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .video-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .video-card.is-watched .video-meta-row {
+      color: var(--on-primary-container);
+    }
+    .video-title {
+      margin: var(--space-xs) 0;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .video-channel {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .video-card.is-watched .video-channel {
+      color: var(--on-primary-container);
+    }
+    .video-url-box {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      word-break: break-all;
+      user-select: all;
+    }
+    .video-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .video-actions .btn {
+      flex: 1 1 auto;
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .copy-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .source-footer {
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+      .toolbar {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero-block">
+      <p class="kicker">GRADE 5 SOCIAL STUDIES · PRE-CLASS WORKBOOK · L3-1 TO L4-3</p>
+      <h1 class="page-title">五上社會｜課前預習互動練習本</h1>
+      <p class="page-lede">完整收錄第三單元（3-1、3-2）與第四單元（4-1、4-2、4-3）共五份課前預習單與 15 支延伸教學影片。學生可依章節完成課文三步驟閱讀、互動練習、核對參考解答，並自動記錄預習進度。</p>
+
+      <div class="almanac-strip" aria-label="章節預習進度總覽">
+        <span class="almanac-label">章節進度節奏條（點擊快速切換章節）</span>
+        <div class="almanac-cells" id="almanac-cells">
+          <button type="button" class="almanac-cell" data-ch="3-1" id="strip-3-1" onclick="focusChapter('3-1')">3-1 早期移民</button>
+          <button type="button" class="almanac-cell" data-ch="3-2" id="strip-3-2" onclick="focusChapter('3-2')">3-2 開港通商</button>
+          <button type="button" class="almanac-cell" data-ch="4-1" id="strip-4-1" onclick="focusChapter('4-1')">4-1 適應地形</button>
+          <button type="button" class="almanac-cell" data-ch="4-2" id="strip-4-2" onclick="focusChapter('4-2')">4-2 沿海利用</button>
+          <button type="button" class="almanac-cell" data-ch="4-3" id="strip-4-3" onclick="focusChapter('4-3')">4-3 開發與環保</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="預習成效統計">
+      <div class="metric-card is-leaf-highlight">
+        <span class="metric-label">整體預習完成度</span>
+        <span class="metric-value" id="stat-overall-pct">0%</span>
+        <span class="metric-caption" id="stat-overall-detail">尚未開始作答，請從 3-1 開始練習</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">選擇與配對核對</span>
+        <span class="metric-value" id="stat-quiz-score">0 / 39</span>
+        <span class="metric-caption" id="stat-quiz-caption">含單選、複選與配對挑戰題</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">課文閱讀與手寫挑戰</span>
+        <span class="metric-value" id="stat-tasks-done">0 / 32</span>
+        <span class="metric-caption">閱讀檢核、關鍵字筆記與簡答題</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">延伸教學影片</span>
+        <span class="metric-value" id="stat-videos-done">0 / 15</span>
+        <span class="metric-caption">五個章節對應之 YouTube 影片</span>
+      </div>
+    </section>
+
+    <div class="toolbar" role="region" aria-label="章節篩選與工具列">
+      <div class="filter-group">
+        <button type="button" class="btn btn-secondary is-selected" id="filter-all" onclick="setChapterFilter('all')">顯示全部章節</button>
+        <button type="button" class="btn btn-secondary" id="filter-3-1" onclick="setChapterFilter('3-1')">3-1</button>
+        <button type="button" class="btn btn-secondary" id="filter-3-2" onclick="setChapterFilter('3-2')">3-2</button>
+        <button type="button" class="btn btn-secondary" id="filter-4-1" onclick="setChapterFilter('4-1')">4-1</button>
+        <button type="button" class="btn btn-secondary" id="filter-4-2" onclick="setChapterFilter('4-2')">4-2</button>
+        <button type="button" class="btn btn-secondary" id="filter-4-3" onclick="setChapterFilter('4-3')">4-3</button>
+      </div>
+      <div class="action-group">
+        <button type="button" class="btn btn-primary" onclick="checkAllChapters()">全部核對解答</button>
+        <button type="button" class="btn btn-warm" onclick="exportProgress()">匯出預習紀錄</button>
+        <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="resetAllProgress(this)">重設全部進度</button>
+      </div>
+      <span class="toolbar-feedback" id="toolbar-feedback" aria-live="polite"></span>
+    </div>
+
+    <main id="workbook-main">
+      <!-- ==================== CHAPTER 3-1 ==================== -->
+      <section class="chapter-section" id="ch-3-1" data-chapter="3-1">
+        <div class="chapter-header">
+          <div class="chapter-header-top">
+            <div>
+              <div class="chapter-badge-row">
+                <span class="chapter-code">3-1</span>
+                <span class="unit-tag">第三單元｜早期臺灣的發展</span>
+              </div>
+              <h2 class="chapter-title">3-1 早期移民如何在臺灣建立家園？</h2>
+            </div>
+            <div class="chapter-stats" id="ch-stat-3-1">進度 0%</div>
+          </div>
+          <div class="chapter-subnav">
+            <div class="subnav-links">
+              <a class="subnav-link" href="#part-3-1-read">一、閱讀課文</a>
+              <a class="subnav-link" href="#part-3-1-challenge">二、學習挑戰題</a>
+              <a class="subnav-link" href="#part-3-1-video">三、延伸教學影片 (2)</a>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-primary" onclick="checkChapter('3-1')">核對 3-1 解答</button>
+              <button type="button" class="btn btn-secondary" onclick="clearChapter('3-1', this)">清除本章作答</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-1 Part 1 -->
+        <div class="part-block" id="part-3-1-read">
+          <h3 class="part-heading">
+            <span>一、閱讀課文與預習測驗</span>
+            <span class="part-badge">READ &amp; CHECK · 3-1</span>
+          </h3>
+
+          <div class="reading-steps">
+            <div class="reading-step-card">
+              <p class="step-title">1. 第一次閱讀：閱讀後請打 ✓</p>
+              <div class="check-row">
+                <label class="check-chip"><input type="checkbox" data-read="3-1-t1" onchange="onReadingChange(this)">單元標題</label>
+                <label class="check-chip"><input type="checkbox" data-read="3-1-t2" onchange="onReadingChange(this)">課標題</label>
+                <label class="check-chip"><input type="checkbox" data-read="3-1-t3" onchange="onReadingChange(this)">次標題</label>
+              </div>
+            </div>
+            <div class="reading-step-card">
+              <p class="step-title">2. 第二次閱讀：畫出重點或不懂的詞語</p>
+              <div class="check-row">
+                <label class="check-chip"><input type="checkbox" data-read="3-1-r2" onchange="onReadingChange(this)">已完成第二次閱讀並畫出重點與疑問詞語</label>
+              </div>
+            </div>
+            <div class="reading-step-card">
+              <div class="field-group">
+                <label class="field-label" for="note-3-1">3. 第三次閱讀：針對課文內容把重要的句子、詞語濃縮成關鍵字，記錄在下方</label>
+                <p class="field-hint">提示：可整理清帝國渡臺禁令、水圳開墾、貿易港口與民變等關鍵詞。</p>
+                <textarea class="textarea-input" id="note-3-1" data-note="3-1" oninput="onNoteInput(this)"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <p class="step-title">4. 閱讀完後回答問題，正確的答案請打 ✓</p>
+          <div class="question-list" id="qlist-3-1"></div>
+        </div>
+
+        <!-- 3-1 Part 2 -->
+        <div class="part-block" id="part-3-1-challenge">
+          <h3 class="part-heading">
+            <span>二、學習挑戰題</span>
+            <span class="part-badge">CHALLENGE · 3-1</span>
+          </h3>
+
+          <div class="challenge-card">
+            <p class="q-text">1. 請問清帝國時期臺灣著名的水利設施有哪些？請寫出三條。</p>
+            <div class="input-grid-3">
+              <div class="field-group">
+                <label class="field-label" for="ch31-c1-1">水圳一</label>
+                <input type="text" class="text-input" id="ch31-c1-1" data-text="ch31-c1-1" oninput="onTextInput(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ch31-c1-2">水圳二</label>
+                <input type="text" class="text-input" id="ch31-c1-2" data-text="ch31-c1-2" oninput="onTextInput(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ch31-c1-3">水圳三</label>
+                <input type="text" class="text-input" id="ch31-c1-3" data-text="ch31-c1-3" oninput="onTextInput(this)">
+              </div>
+            </div>
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" onclick="checkChallengeItem('ch31-c1')">核對第 1 題</button>
+            </div>
+            <div class="feedback-box" id="fb-ch31-c1"></div>
+          </div>
+
+          <div class="challenge-card">
+            <p class="q-text">2. 下列為清帝國時期臺灣與中國的貿易互動，請在箭頭對應欄位填入彼此往來的商品名稱。</p>
+            <div class="trade-grid">
+              <div class="trade-panel">
+                <span class="trade-route">清帝國 ➔ 臺灣</span>
+                <div class="field-group">
+                  <label class="field-label" for="ch31-c2-in">輸入臺灣的商品</label>
+                  <input type="text" class="text-input" id="ch31-c2-in" data-text="ch31-c2-in" oninput="onTextInput(this)">
+                </div>
+              </div>
+              <div class="trade-panel">
+                <span class="trade-route">臺灣 ➔ 清帝國</span>
+                <div class="field-group">
+                  <label class="field-label" for="ch31-c2-out">輸往中國的商品</label>
+                  <input type="text" class="text-input" id="ch31-c2-out" data-text="ch31-c2-out" oninput="onTextInput(this)">
+                </div>
+              </div>
+            </div>
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" onclick="checkChallengeItem('ch31-c2')">核對第 2 題</button>
+            </div>
+            <div class="feedback-box" id="fb-ch31-c2"></div>
+          </div>
+
+          <div class="challenge-card">
+            <p class="q-text">3. 清帝國時期，平埔族群在哪些方面受到漢人文化影響，造成他們的語言與社會文化流失？請寫出至少三項。</p>
+            <div class="input-grid-3">
+              <div class="field-group">
+                <label class="field-label" for="ch31-c3-1">影響項目 1</label>
+                <input type="text" class="text-input" id="ch31-c3-1" data-text="ch31-c3-1" oninput="onTextInput(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ch31-c3-2">影響項目 2</label>
+                <input type="text" class="text-input" id="ch31-c3-2" data-text="ch31-c3-2" oninput="onTextInput(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ch31-c3-3">影響項目 3</label>
+                <input type="text" class="text-input" id="ch31-c3-3" data-text="ch31-c3-3" oninput="onTextInput(this)">
+              </div>
+            </div>
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" onclick="checkChallengeItem('ch31-c3')">核對第 3 題（顯示完整五項參考答案）</button>
+            </div>
+            <div class="feedback-box" id="fb-ch31-c3"></div>
+          </div>
+        </div>
+
+        <!-- 3-1 Part 3 -->
+        <div class="part-block" id="part-3-1-video">
+          <h3 class="part-heading">
+            <span>三、延伸教學影片（3-1）</span>
+            <span class="part-badge">VIDEOS · 2 支</span>
+          </h3>
+          <p class="video-notice">因學習環境安全限制，外部網頁連結無法直接跳轉；請點擊「複製網址」或「複製片名」貼到瀏覽器／YouTube 觀看，看完後可點選「標記已觀看」。</p>
+          <div class="video-grid" id="vlist-3-1"></div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 3-2 ==================== -->
+      <section class="chapter-section" id="ch-3-2" data-chapter="3-2">
+        <div class="chapter-header">
+          <div class="chapter-header-top">
+            <div>
+              <div class="chapter-badge-row">
+                <span class="chapter-code">3-2</span>
+                <span class="unit-tag">第三單元｜開港通商與近代化建設</span>
+              </div>
+              <h2 class="chapter-title">3-2 開港通商為什麼改變了臺灣的發展？</h2>
+            </div>
+            <div class="chapter-stats" id="ch-stat-3-2">進度 0%</div>
+          </div>
+          <div class="chapter-subnav">
+            <div class="subnav-links">
+              <a class="subnav-link" href="#part-3-2-read">一、閱讀課文</a>
+              <a class="subnav-link" href="#part-3-2-challenge">二、學習挑戰題</a>
+              <a class="subnav-link" href="#part-3-2-video">三、延伸教學影片 (5)</a>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-primary" onclick="checkChapter('3-2')">核對 3-2 解答</button>
+              <button type="button" class="btn btn-secondary" onclick="clearChapter('3-2', this)">清除本章作答</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-2 Part 1 -->
+        <div class="part-block" id="part-3-2-read">
+          <h3 class="part-heading">
+            <span>一、閱讀課文與預習測驗</span>
+            <span class="part-badge">READ &amp; CHECK · 3-2</span>
+          </h3>
+
+          <div class="reading-steps">
+            <div class="reading-step-card">
+              <p class="step-title">1. 第一次閱讀：閱讀後請打 ✓</p>
+              <div class="check-row">
+                <label class="check-chip"><input type="checkbox" data-read="3-2-t1" onchange="onReadingChange(this)">單元標題</label>
+                <label class="check-chip"><input type="checkbox" data-read="3-2-t2" onchange="onReadingChange(this)">課標題</label>
+                <label class="check-chip"><input type="checkbox" data-read="3-2-t3" onchange="onReadingChange(this)">次標題</label>
+              </div>
+            </div>
+            <div class="reading-step-card">
+              <p class="step-title">2. 第二次閱讀：畫出重點或不懂的詞語</p>
+              <div class="check-row">
+                <label class="check-chip"><input type="checkbox" data-read="3-2-r2" onchange="onReadingChange(this)">已完成第二次閱讀並畫出重點與疑問詞語</label>
+              </div>
+            </div>
+            <div class="reading-step-card">
+              <div class="field-group">
+                <label class="field-label" for="note-3-2">3. 第三次閱讀：針對課文內容把重要的句子、詞語濃縮成關鍵字，記錄在下方</label>
+                <p class="field-hint">提示：可記錄四大開港港口、出口三寶、傳教醫療與調查研究人物。</p>
+                <textarea class="textarea-input" id="note-3-2" data-note="3-2" oninput="onNoteInput(this)"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <p class="step-title">4. 閱讀完後回答問題，正確的答案請打 ✓</p>
+          <div class="question-list" id="qlist-3-2"></div>
+        </div>
+
+        <!-- 3-2 Part 2 -->
+        <div class="part-block" id="part-3-2-challenge">
+          <h3 class="part-heading">
+            <span>二、學習挑戰題（沈葆楨與劉銘傳配對）</span>
+            <span class="part-badge">CHALLENGE · 3-2</span>
+          </h3>
+
+          <div class="challenge-card">
+            <p class="q-text">下列為清帝國統治時期，沈葆楨與劉銘傳為什麼來臺，以及其於臺灣所推行的建設，請選擇正確代號（A 沈葆楨 ／ B 劉銘傳）。</p>
+            <div class="match-list" id="match-3-2"></div>
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" onclick="checkMatchGroup('3-2')">核對配對解答</button>
+            </div>
+            <div class="feedback-box" id="fb-match-3-2"></div>
+          </div>
+        </div>
+
+        <!-- 3-2 Part 3 -->
+        <div class="part-block" id="part-3-2-video">
+          <h3 class="part-heading">
+            <span>三、延伸教學影片（3-2）</span>
+            <span class="part-badge">VIDEOS · 5 支</span>
+          </h3>
+          <p class="video-notice">點擊「複製網址」或「複製片名」即可貼到瀏覽器／YouTube 觀看，看完後可點選「標記已觀看」。</p>
+          <div class="video-grid" id="vlist-3-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 4-1 ==================== -->
+      <section class="chapter-section" id="ch-4-1" data-chapter="4-1">
+        <div class="chapter-header">
+          <div class="chapter-header-top">
+            <div>
+              <div class="chapter-badge-row">
+                <span class="chapter-code">4-1</span>
+                <span class="unit-tag">第四單元｜臺灣的地形與自然環境</span>
+              </div>
+              <h2 class="chapter-title">4-1 人們如何適應不同地形創造所需？</h2>
+            </div>
+            <div class="chapter-stats" id="ch-stat-4-1">進度 0%</div>
+          </div>
+          <div class="chapter-subnav">
+            <div class="subnav-links">
+              <a class="subnav-link" href="#part-4-1-read">一、閱讀課文</a>
+              <a class="subnav-link" href="#part-4-1-challenge">二、學習挑戰題</a>
+              <a class="subnav-link" href="#part-4-1-video">三、延伸教學影片 (2)</a>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-primary" onclick="checkChapter('4-1')">核對 4-1 解答</button>
+              <button type="button" class="btn btn-secondary" onclick="clearChapter('4-1', this)">清除本章作答</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-1 Part 1 -->
+        <div class="part-block" id="part-4-1-read">
+          <h3 class="part-heading">
+            <span>一、閱讀課文與預習測驗</span>
+            <span class="part-badge">READ &amp; CHECK · 4-1</span>
+          </h3>
+
+          <div class="reading-steps">
+            <div class="reading-step-card">
+              <p class="step-title">1. 第一次閱讀：閱讀後請打 ✓</p>
+              <div class="check-row">
+                <label class="check-chip"><input type="checkbox" data-read="4-1-t1" onchange="onReadingChange(this)">單元標題</label>
+                <label class="check-chip"><input type="checkbox" data-read="4-1-t2" onchange="onReadingChange(this)">課標題</label>
+                <label class="check-chip"><input type="checkbox" data-read="4-1-t3" onchange="onReadingChange(this)">次標題</label>
+              </div>
+            </div>
+            <div class="reading-step-card">
+              <p class="step-title">2. 第二次閱讀：畫出重點或不懂的詞語</p>
+              <div class="check-row">
+                <label class="check-chip"><input type="checkbox" data-read="4-1-r2" onchange="onReadingChange(this)">已完成第二次閱讀並畫出重點與疑問詞語</label>
+              </div>
+            </div>
+            <div class="reading-step-card">
+              <div class="field-group">
+                <label class="field-label" for="note-4-1">3. 第三次閱讀：針對課文內容把重要的句子、詞語濃縮成關鍵字，記錄在下方</label>
+                <p class="field-hint">提示：可記錄板塊交界、五大地形特徵與臺灣河川坡度長度特性。</p>
+                <textarea class="textarea-input" id="note-4-1" data-note="4-1" oninput="onNoteInput(this)"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <p class="step-title">4. 閱讀完後回答問題，正確的答案請打 ✓</p>
+          <div class="question-list" id="qlist-4-1"></div>
+        </div>
+
+        <!-- 4-1 Part 2 -->
+        <div class="part-block" id="part-4-1-challenge">
+          <h3 class="part-heading">
+            <span>二、學習挑戰題</span>
+            <span class="part-badge">CHALLENGE · 4-1</span>
+          </h3>
+
+          <div class="challenge-card">
+            <p class="q-text">1. 侵蝕作用是地表受到外力的破壞作用，這些外力包括哪些？請至少寫出兩項。</p>
+            <div class="input-grid-3">
+              <div class="field-group">
+                <label class="field-label" for="ch41-c1-1">侵蝕外力 1</label>
+                <input type="text" class="text-input" id="ch41-c1-1" data-text="ch41-c1-1" oninput="onTextInput(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ch41-c1-2">侵蝕外力 2</label>
+                <input type="text" class="text-input" id="ch41-c1-2" data-text="ch41-c1-2" oninput="onTextInput(this)">
+              </div>
+            </div>
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" onclick="checkChallengeItem('ch41-c1')">核對第 1 題</button>
+            </div>
+            <div class="feedback-box" id="fb-ch41-c1"></div>
+          </div>
+
+          <div class="challenge-card">
+            <p class="q-text">2. 下表為臺灣各個主要地形的敘述，請判斷其敘述為臺灣的哪個地形？並選擇代號（A 盆地、B 平原、C 丘陵、D 山地、E 台地）。</p>
+            <div class="visual-guide">
+              <svg class="schematic-svg" viewBox="0 0 640 155" aria-hidden="true">
+                <rect x="0" y="0" width="640" height="155" rx="10" fill="var(--surface-card-inner)" />
+                <!-- 1000m threshold dashed line -->
+                <line x1="30" y1="62" x2="610" y2="62" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 4" />
+                <text x="34" y="55" font-size="11" fill="var(--secondary)" font-family="var(--font-label)">1,000 公尺參考線</text>
+                <!-- 平原 B -->
+                <path d="M 35 130 L 135 130 L 135 136 L 35 136 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+                <text x="85" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">B 平原</text>
+                <!-- 丘陵 C -->
+                <path d="M 145 130 Q 170 94 195 112 Q 218 92 245 130 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="195" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">C 丘陵</text>
+                <!-- 台地 E -->
+                <path d="M 260 130 L 280 86 L 340 86 L 360 130 Z" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="310" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">E 台地</text>
+                <!-- 盆地 A -->
+                <path d="M 375 130 L 395 92 L 420 120 L 455 120 L 478 92 L 498 130 Z" fill="var(--primary-container)" stroke="var(--data-4)" stroke-width="2" />
+                <text x="437" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">A 盆地</text>
+                <!-- 山地 D -->
+                <path d="M 510 130 L 555 32 L 605 130 Z" fill="var(--primary)" opacity="0.88" stroke="var(--on-surface)" stroke-width="2" />
+                <text x="557" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">D 山地</text>
+              </svg>
+              <p class="visual-caption">地形高度與形狀示意對照：先觀察海拔是否超過 1,000 公尺、頂部平坦或中間低緩，再完成下方配對。</p>
+            </div>
+            <div class="match-list" id="match-4-1"></div>
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" onclick="checkMatchGroup('4-1')">核對地形配對</button>
+            </div>
+            <div class="feedback-box" id="fb-match-4-1"></div>
+          </div>
+        </div>
+
+        <!-- 4-1 Part 3 -->
+        <div class="part-block" id="part-4-1-video">
+          <h3 class="part-heading">
+            <span>三、延伸教學影片（4-1）</span>
+            <span class="part-badge">VIDEOS · 2 支</span>
+          </h3>
+          <p class="video-notice">點擊「複製網址」或「複製片名」即可貼到瀏覽器／YouTube 觀看，看完後可點選「標記已觀看」。</p>
+          <div class="video-grid" id="vlist-4-1"></div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 4-2 ==================== -->
+      <section class="chapter-section" id="ch-4-2" data-chapter="4-2">
+        <div class="chapter-header">
+          <div class="chapter-header-top">
+            <div>
+              <div class="chapter-badge-row">
+                <span class="chapter-code">4-2</span>
+                <span class="unit-tag">第四單元｜臺灣的沿海地形與利用</span>
+              </div>
+              <h2 class="chapter-title">4-2 沿海的利用為什麼呈現多元發展？</h2>
+            </div>
+            <div class="chapter-stats" id="ch-stat-4-2">進度 0%</div>
+          </div>
+          <div class="chapter-subnav">
+            <div class="subnav-links">
+              <a class="subnav-link" href="#part-4-2-read">一、閱讀課文</a>
+              <a class="subnav-link" href="#part-4-2-challenge">二、學習挑戰題</a>
+              <a class="subnav-link" href="#part-4-2-video">三、延伸教學影片 (3)</a>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-primary" onclick="checkChapter('4-2')">核對 4-2 解答</button>
+              <button type="button" class="btn btn-secondary" onclick="clearChapter('4-2', this)">清除本章作答</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-2 Part 1 -->
+        <div class="part-block" id="part-4-2-read">
+          <h3 class="part-heading">
+            <span>一、閱讀課文與預習測驗</span>
+            <span class="part-badge">READ &amp; CHECK · 4-2</span>
+          </h3>
+
+          <div class="reading-steps">
+            <div class="reading-step-card">
+              <p class="step-title">1. 第一次閱讀：閱讀後請打 ✓</p>
+              <div class="check-row">
+                <label class="check-chip"><input type="checkbox" data-read="4-2-t1" onchange="onReadingChange(this)">單元標題</label>
+                <label class="check-chip"><input type="checkbox" data-read="4-2-t2" onchange="onReadingChange(this)">課標題</label>
+                <label class="check-chip"><input type="checkbox" data-read="4-2-t3" onchange="onReadingChange(this)">次標題</label>
+              </div>
+            </div>
+            <div class="reading-step-card">
+              <p class="step-title">2. 第二次閱讀：畫出重點或不懂的詞語</p>
+              <div class="check-row">
+                <label class="check-chip"><input type="checkbox" data-read="4-2-r2" onchange="onReadingChange(this)">已完成第二次閱讀並畫出重點與疑問詞語</label>
+              </div>
+            </div>
+            <div class="reading-step-card">
+              <div class="field-group">
+                <label class="field-label" for="note-4-2">3. 第三次閱讀：針對課文內容把重要的句子、詞語濃縮成關鍵字，記錄在下方</label>
+                <p class="field-hint">提示：可記錄北、中／西、南、東四大海岸的地形景觀與人類利用方式。</p>
+                <textarea class="textarea-input" id="note-4-2" data-note="4-2" oninput="onNoteInput(this)"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <p class="step-title">4. 閱讀完後回答問題，正確的答案請打 ✓</p>
+          <div class="question-list" id="qlist-4-2"></div>
+        </div>
+
+        <!-- 4-2 Part 2 -->
+        <div class="part-block" id="part-4-2-challenge">
+          <h3 class="part-heading">
+            <span>二、學習挑戰題</span>
+            <span class="part-badge">CHALLENGE · 4-2</span>
+          </h3>
+
+          <div class="challenge-card">
+            <p class="q-text">1. 下列為臺灣海岸的特色，請依照性質判斷，其應該位於臺灣島哪個區位？並填上代號（A 北部海岸、B 南部海岸、C 西部海岸、D 東部海岸）。</p>
+            <div class="visual-guide">
+              <svg class="schematic-svg" viewBox="0 0 640 170" aria-hidden="true">
+                <rect x="0" y="0" width="640" height="170" rx="10" fill="var(--surface-card-inner)" />
+                <!-- Stylized Taiwan island silhouette -->
+                <path d="M 332 22 C 350 28 358 46 352 72 C 346 98 334 128 322 150 C 314 148 308 134 300 116 C 288 94 286 70 298 44 C 306 28 320 20 332 22 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" />
+                <!-- A North -->
+                <rect x="380" y="16" width="215" height="32" rx="6" fill="var(--surface-container-low)" />
+                <text x="392" y="37" font-size="12.5" font-weight="700" fill="var(--on-surface)">A 北部海岸｜曲折良港、海蝕平臺</text>
+                <line x1="342" y1="30" x2="380" y2="30" stroke="var(--primary)" stroke-width="1.5" />
+                <!-- D East -->
+                <rect x="380" y="72" width="215" height="32" rx="6" fill="var(--surface-container-low)" />
+                <text x="392" y="93" font-size="12.5" font-weight="700" fill="var(--on-surface)">D 東部海岸｜陡峭斷崖、太平洋風光</text>
+                <line x1="348" y1="88" x2="380" y2="88" stroke="var(--primary)" stroke-width="1.5" />
+                <!-- B South -->
+                <rect x="380" y="124" width="215" height="32" rx="6" fill="var(--surface-container-low)" />
+                <text x="392" y="145" font-size="12.5" font-weight="700" fill="var(--on-surface)">B 南部海岸｜熱帶氣候、珊瑚礁生態</text>
+                <line x1="326" y1="140" x2="380" y2="140" stroke="var(--primary)" stroke-width="1.5" />
+                <!-- C West -->
+                <rect x="45" y="72" width="215" height="32" rx="6" fill="var(--surface-container-low)" />
+                <text x="57" y="93" font-size="12.5" font-weight="700" fill="var(--on-surface)">C 西部海岸｜平直沙岸、沙洲潟湖</text>
+                <line x1="260" y1="88" x2="290" y2="88" stroke="var(--primary)" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div class="match-list" id="match-4-2"></div>
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" onclick="checkMatchGroup('4-2')">核對海岸配對</button>
+            </div>
+            <div class="feedback-box" id="fb-match-4-2"></div>
+          </div>
+
+          <div class="challenge-card">
+            <p class="q-text">2. 若要推薦一個臺灣海岸，你會推薦哪處的海岸呢？為什麼？</p>
+            <div class="field-group">
+              <label class="field-label" for="ch42-c2-region">我最想推薦的海岸區域</label>
+              <select class="select-input" id="ch42-c2-region" data-text="ch42-c2-region" onchange="onTextInput(this)">
+                <option value="">請選擇海岸區域…</option>
+                <option value="北部海岸">北部海岸</option>
+                <option value="西部海岸">西部海岸</option>
+                <option value="南部海岸">南部海岸</option>
+                <option value="東部海岸">東部海岸</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ch42-c2-reason">寫下你的推薦理由</label>
+              <textarea class="textarea-input" id="ch42-c2-reason" data-text="ch42-c2-reason" oninput="onTextInput(this)"></textarea>
+            </div>
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" onclick="checkChallengeItem('ch42-c2')">儲存並查看教用參考範例</button>
+            </div>
+            <div class="feedback-box" id="fb-ch42-c2"></div>
+          </div>
+        </div>
+
+        <!-- 4-2 Part 3 -->
+        <div class="part-block" id="part-4-2-video">
+          <h3 class="part-heading">
+            <span>三、延伸教學影片（4-2）</span>
+            <span class="part-badge">VIDEOS · 3 支</span>
+          </h3>
+          <p class="video-notice">點擊「複製網址」或「複製片名」即可貼到瀏覽器／YouTube 觀看，看完後可點選「標記已觀看」。</p>
+          <div class="video-grid" id="vlist-4-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 4-3 ==================== -->
+      <section class="chapter-section" id="ch-4-3" data-chapter="4-3">
+        <div class="chapter-header">
+          <div class="chapter-header-top">
+            <div>
+              <div class="chapter-badge-row">
+                <span class="chapter-code">4-3</span>
+                <span class="unit-tag">第四單元｜環境問題與永續發展</span>
+              </div>
+              <h2 class="chapter-title">4-3 土地開發與環境保護該如何抉擇？</h2>
+            </div>
+            <div class="chapter-stats" id="ch-stat-4-3">進度 0%</div>
+          </div>
+          <div class="chapter-subnav">
+            <div class="subnav-links">
+              <a class="subnav-link" href="#part-4-3-read">一、閱讀課文</a>
+              <a class="subnav-link" href="#part-4-3-challenge">二、學習挑戰題</a>
+              <a class="subnav-link" href="#part-4-3-video">三、延伸教學影片 (3)</a>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-primary" onclick="checkChapter('4-3')">核對 4-3 解答</button>
+              <button type="button" class="btn btn-secondary" onclick="clearChapter('4-3', this)">清除本章作答</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-3 Part 1 -->
+        <div class="part-block" id="part-4-3-read">
+          <h3 class="part-heading">
+            <span>一、閱讀課文與預習測驗</span>
+            <span class="part-badge">READ &amp; CHECK · 4-3</span>
+          </h3>
+
+          <div class="reading-steps">
+            <div class="reading-step-card">
+              <p class="step-title">1. 第一次閱讀：閱讀後請打 ✓</p>
+              <div class="check-row">
+                <label class="check-chip"><input type="checkbox" data-read="4-3-t1" onchange="onReadingChange(this)">單元標題</label>
+                <label class="check-chip"><input type="checkbox" data-read="4-3-t2" onchange="onReadingChange(this)">課標題</label>
+                <label class="check-chip"><input type="checkbox" data-read="4-3-t3" onchange="onReadingChange(this)">次標題</label>
+              </div>
+            </div>
+            <div class="reading-step-card">
+              <p class="step-title">2. 第二次閱讀：畫出重點或不懂的詞語</p>
+              <div class="check-row">
+                <label class="check-chip"><input type="checkbox" data-read="4-3-r2" onchange="onReadingChange(this)">已完成第二次閱讀並畫出重點與疑問詞語</label>
+              </div>
+            </div>
+            <div class="reading-step-card">
+              <div class="field-group">
+                <label class="field-label" for="note-4-3">3. 第三次閱讀：針對課文內容把重要的句子、詞語濃縮成關鍵字，記錄在下方</label>
+                <p class="field-hint">提示：可記錄山坡地不當開發、地下水超抽地層下陷與永續環境做法。</p>
+                <textarea class="textarea-input" id="note-4-3" data-note="4-3" oninput="onNoteInput(this)"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <p class="step-title">4. 閱讀完後回答問題，正確的答案請打 ✓</p>
+          <div class="question-list" id="qlist-4-3"></div>
+        </div>
+
+        <!-- 4-3 Part 2 -->
+        <div class="part-block" id="part-4-3-challenge">
+          <h3 class="part-heading">
+            <span>二、學習挑戰題</span>
+            <span class="part-badge">CHALLENGE · 4-3</span>
+          </h3>
+
+          <div class="challenge-card">
+            <p class="q-text">1. 臺灣部分海岸地區面臨廢棄物汙染、海岸人工化及過度開發等問題。身為學生的你，可以為臺灣的海洋做哪些事呢？請舉出兩項能為海洋永續盡一分力的作為。</p>
+            <div class="input-grid-3">
+              <div class="field-group">
+                <label class="field-label" for="ch43-c1-1">護海行動 1</label>
+                <input type="text" class="text-input" id="ch43-c1-1" data-text="ch43-c1-1" oninput="onTextInput(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ch43-c1-2">護海行動 2</label>
+                <input type="text" class="text-input" id="ch43-c1-2" data-text="ch43-c1-2" oninput="onTextInput(this)">
+              </div>
+            </div>
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" onclick="checkChallengeItem('ch43-c1')">核對第 1 題</button>
+            </div>
+            <div class="feedback-box" id="fb-ch43-c1"></div>
+          </div>
+
+          <div class="challenge-card">
+            <p class="q-text">2. 聯合國自西元 2009 年起，希望各國都能藉此機會向人類賴以生存的海洋致敬，了解海洋所蘊含的豐富價值，並改善全球性汙染和魚類資源過度消耗等問題，所以將哪一天訂為「世界海洋日」呢？</p>
+            <div class="input-grid-3">
+              <div class="field-group">
+                <label class="field-label" for="ch43-c2-month">月份（數字）</label>
+                <input type="number" min="1" max="12" class="text-input" id="ch43-c2-month" data-text="ch43-c2-month" oninput="onTextInput(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ch43-c2-day">日期（數字）</label>
+                <input type="number" min="1" max="31" class="text-input" id="ch43-c2-day" data-text="ch43-c2-day" oninput="onTextInput(this)">
+              </div>
+            </div>
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" onclick="checkChallengeItem('ch43-c2')">核對第 2 題</button>
+            </div>
+            <div class="feedback-box" id="fb-ch43-c2"></div>
+          </div>
+        </div>
+
+        <!-- 4-3 Part 3 -->
+        <div class="part-block" id="part-4-3-video">
+          <h3 class="part-heading">
+            <span>三、延伸教學影片（4-3）</span>
+            <span class="part-badge">VIDEOS · 3 支</span>
+          </h3>
+          <p class="video-notice">點擊「複製網址」或「複製片名」即可貼到瀏覽器／YouTube 觀看，看完後可點選「標記已觀看」。</p>
+          <div class="video-grid" id="vlist-4-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      <strong>資料來源說明</strong>
+      <span>題目與參考解答整理自五上社會課前預習單（L3-1、L3-2、L4-1、L4-2、L4-3 教用版）；延伸教學影片清單整理自五上社會課前預習單延伸影片連結彙整（L3-1 至 L4-3）。</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAPTER_IDS = [`3-1`, `3-2`, `4-1`, `4-2`, `4-3`];
+
+    const QUESTIONS = {
+      '3-1': [
+        {
+          id: `q31-1`,
+          num: `第 1 題`,
+          multi: true,
+          text: `西元 1684 年，清帝國將臺灣納入版圖後，為防止過多漢人移入而發生反叛事件，制訂了哪些渡海來臺的禁令？`,
+          options: [`不能攜帶家眷`, `需出示渡臺證照`, `需出示財產收入證明`],
+          answer: [`不能攜帶家眷`, `需出示渡臺證照`],
+          explain: `清帝國實施渡臺禁令，規定須申請渡臺證照並禁止攜帶家眷，並未規定出示財產收入證明。`
+        },
+        {
+          id: `q31-2`,
+          num: `第 2 題`,
+          multi: false,
+          text: `清帝國時期，開墾的土地不斷擴大。為了獲得穩定水源，增加水田的面積，各地積極興建水圳。其中最早的水圳是由施世榜投資，水圳興建後也吸引許多人前來開墾，形成員林仔街（今彰化縣員林市）。請問這條水圳是？`,
+          options: [`瑠公圳`, `八堡圳`, `曹公圳`],
+          answer: [`八堡圳`],
+          explain: `八堡圳由施世榜於彰化地區修築完成，灌溉面積廣大並促進員林仔街一帶的開發。`
+        },
+        {
+          id: `q31-3`,
+          num: `第 3 題`,
+          multi: false,
+          text: `由「一府二鹿三艋舺」這句話可以看出臺灣的經濟發展方向是？`,
+          options: [`由北到南`, `由南到北`, `由東到西`, `由西到東`],
+          answer: [`由南到北`],
+          explain: `「一府」指臺南府城、「二鹿」指彰化鹿港、「三艋舺」指臺北萬華，呈現清代臺灣開發由南向北推進。`
+        },
+        {
+          id: `q31-4`,
+          num: `第 4 題`,
+          multi: true,
+          text: `清帝國官員面對不斷增加的人口，不但無法有效維持社會秩序，更發生貪汙與不當管理等問題，導致群眾集體反抗政府的「民變」頻傳，其中規模較大的民變有哪些？`,
+          options: [`朱一貴事件`, `林爽文事件`, `戴潮春事件`, `沙轆社事件`],
+          answer: [`朱一貴事件`, `林爽文事件`, `戴潮春事件`],
+          explain: `清帝國時期臺灣三大民變為朱一貴事件、林爽文事件與戴潮春事件；沙轆社事件發生於荷蘭與鄭氏時期。`
+        }
+      ],
+      '3-2': [
+        {
+          id: `q32-1`,
+          num: `第 1 題`,
+          multi: true,
+          text: `西元 1860 年代，西方國家迫使清帝國開放臺灣哪些港口？`,
+          options: [`雞籠`, `淡水`, `安平`, `臺中`, `打狗`, `蘇澳`],
+          answer: [`雞籠`, `淡水`, `安平`, `打狗`],
+          explain: `清帝國時期臺灣開放的四大通商港口為北部的淡水、雞籠，以及南部的安平、打狗。`
+        },
+        {
+          id: `q32-2`,
+          num: `第 2 題`,
+          multi: true,
+          text: `承上題，臺灣開港後，下列哪些物產為主要的外銷商品？`,
+          options: [`鹿皮`, `樟腦`, `蔗糖`, `香料`, `茶葉`],
+          answer: [`樟腦`, `蔗糖`, `茶葉`],
+          explain: `開港通商後臺灣三大外銷商品為茶葉、蔗糖與樟腦；鹿皮主要為荷蘭時期大宗出口物產。`
+        },
+        {
+          id: `q32-3`,
+          num: `第 3 題`,
+          multi: true,
+          text: `清帝國統治後期，西方人士可以到臺灣從事哪些活動？`,
+          options: [`傳教`, `商業貿易`, `調查研究`, `外交工作`, `購買土地`],
+          answer: [`傳教`, `商業貿易`, `調查研究`, `外交工作`],
+          explain: `開港後西方人士來臺進行商業貿易、傳教、設立領事館處理外交工作，並深入各地進行自然與人文調查研究（依當時條約多為租借而非自由買賣土地）。`
+        },
+        {
+          id: `q32-4`,
+          num: `第 4 題`,
+          multi: false,
+          text: `下列哪位人士於清帝國統治後期，以外交官員的身分來到臺灣並深入山林，調查鳥類、蛙類及哺乳類等動物，並發表多篇研究報告？`,
+          options: [`馬偕`, `馬雅各`, `斯文豪`, `巴克禮`],
+          answer: [`斯文豪`],
+          explain: `英國領事斯文豪（Robert Swinhoe）於清末來臺進行大量動植物採集與博物調查研究。`
+        },
+        {
+          id: `q32-5`,
+          num: `第 5 題`,
+          multi: false,
+          text: `開港通商後，外國傳教士來臺推動傳教事業，也讓西方文化再次影響臺灣社會。有一位傳教士在臺南傳教與行醫初期，因受到謠言影響而引起當地人排斥。但他仍努力不懈協助許多病患擺脫病痛，人們才開始相信西醫與基督教福音。請問這位傳教士是？`,
+          options: [`馬偕`, `馬雅各`, `斯文豪`, `巴克禮`],
+          answer: [`馬雅各`],
+          explain: `馬雅各醫師在臺南行醫傳教，雖初期遭遇誤會與排斥，仍以醫療服務贏得民眾信賴。`
+        },
+        {
+          id: `q32-6`,
+          num: `第 6 題`,
+          multi: false,
+          text: `清帝國時期，法國出兵攻打北臺灣，有一位傳教士所設立的教堂遭到牽連，被民眾燒毀。即便與居民有所誤會，但其仍持續在理學堂大書院授課，培養在地的傳教人才。請問這位傳教士是？`,
+          options: [`馬偕`, `馬雅各`, `斯文豪`, `巴克禮`],
+          answer: [`馬偕`],
+          explain: `馬偕博士在淡水創立理學堂大書院（牛津學堂），在清法戰爭教堂受損後仍致力於在臺教育與宣教。`
+        }
+      ],
+      '4-1': [
+        {
+          id: `q41-1`,
+          num: `第 1 題`,
+          multi: true,
+          text: `臺灣島位處哪兩個板塊的交界處？`,
+          options: [`歐亞板塊`, `印澳板塊`, `太平洋板塊`, `菲律賓海板塊`],
+          answer: [`歐亞板塊`, `菲律賓海板塊`],
+          explain: `臺灣位於歐亞板塊與菲律賓海板塊的交界處，板塊擠壓形成多山且地震頻繁的地形。`
+        },
+        {
+          id: `q41-2`,
+          num: `第 2 題`,
+          multi: true,
+          text: `花東縱谷平原位於哪兩個山脈之間？`,
+          options: [`玉山山脈`, `海岸山脈`, `中央山脈`, `雪山山脈`],
+          answer: [`海岸山脈`, `中央山脈`],
+          explain: `花東縱谷平原夾於西側的中央山脈與東側的海岸山脈之間，是板塊碰撞帶形成的狹長平原。`
+        },
+        {
+          id: `q41-3`,
+          num: `第 3 題`,
+          multi: false,
+          text: `臺灣因為板塊推擠造成山脈不斷升高，但因為什麼現象也很強烈，山脈才沒有明顯升高？`,
+          options: [`泥沙堆積`, `搬運作用`, `侵蝕作用`, `火山作用`],
+          answer: [`侵蝕作用`],
+          explain: `臺灣降水豐沛且坡度陡急，風、雨水、河水等侵蝕作用強烈，與板塊抬升維持動態平衡。`
+        },
+        {
+          id: `q41-4`,
+          num: `第 4 題`,
+          multi: true,
+          text: `臺灣狹長的地形造成河川的坡度與長度大都具有哪些特性，使水資源不易蓄存？`,
+          options: [`坡度大`, `坡度小`, `長度長`, `長度短`],
+          answer: [`坡度大`, `長度短`],
+          explain: `臺灣東西狹長且山勢高聳，河川普遍「長度短、坡度大」，水流湍急而使雨水迅速流入海洋。`
+        },
+        {
+          id: `q41-5`,
+          num: `第 5 題`,
+          multi: false,
+          text: `河川的發源地多為山地，臺灣的山地大多分布在本島中央與哪個地區？`,
+          options: [`北部地區`, `南部地區`, `東部地區`, `西部地區`],
+          answer: [`東部地區`],
+          explain: `臺灣五大山脈與主要山地集中於本島中央偏東地帶，西部則以丘陵、台地與沖積平原為主。`
+        }
+      ],
+      '4-2': [
+        {
+          id: `q42-1`,
+          num: `第 1 題`,
+          multi: false,
+          text: `臺灣島哪處海岸能見到沙洲、潟湖等景觀？`,
+          options: [`北部海岸`, `南部海岸`, `東部海岸`, `西部海岸`],
+          answer: [`西部海岸`],
+          explain: `西部海岸多由河川沖積的沙岸組成，海岸線平直且淺灘廣闊，常見沙洲、潟湖與養殖漁業景觀。`
+        },
+        {
+          id: `q42-2`,
+          num: `第 2 題`,
+          multi: false,
+          text: `臺灣島哪處海岸的海岸線曲折，有許多天然良港，不僅方便移民從此處登陸，也有利漁業及海運的發展？`,
+          options: [`北部海岸`, `南部海岸`, `東部海岸`, `西部海岸`],
+          answer: [`北部海岸`],
+          explain: `北部海岸屬於岬灣相間的岩石海岸，港灣深且曲折，孕育如基隆港等天然良港與漁業聚落。`
+        },
+        {
+          id: `q42-3`,
+          num: `第 3 題`,
+          multi: false,
+          text: `臺灣島哪處海岸陡峭，早期外來移民難以登陸，加上山脈作為天然屏障，增加與西部交流的難度，因而較晚開發，但也因此保留許多自然生態與環境？`,
+          options: [`北部海岸`, `南部海岸`, `東部海岸`, `西部海岸`],
+          answer: [`東部海岸`],
+          explain: `東部海岸逼近高山與斷崖，海蝕與斷層地形顯著，交通受山脈阻隔而較晚開發，保留豐富自然景觀。`
+        },
+        {
+          id: `q42-4`,
+          num: `第 4 題`,
+          multi: false,
+          text: `臺灣島哪處海岸屬熱帶氣候區，溫暖乾淨的海水是適合珊瑚生長的環境，因此形成獨特的珊瑚礁海岸？`,
+          options: [`北部海岸`, `南部海岸`, `東部海岸`, `西部海岸`],
+          answer: [`南部海岸`],
+          explain: `南部恆春半島一帶終年溫暖、海水清澈，孕育臺灣最著名的珊瑚礁海岸與豐富海洋生態。`
+        },
+        {
+          id: `q42-5`,
+          num: `第 5 題`,
+          multi: false,
+          text: `每年野柳地質公園都會舉辦女王頭的燈光秀。今年主題為「野柳石光夜訪女王」，結合 3D 光雕投影、水幕、水舞、動畫及音樂等效果，帶來煥然一新的岩石光影特效。請問野柳地質公園位於臺灣的哪個海岸？`,
+          options: [`北部海岸`, `南部海岸`, `東部海岸`, `西部海岸`],
+          answer: [`北部海岸`],
+          explain: `野柳地質公園位於新北市萬里區，屬於臺灣北部海岸，以海蝕平臺與蕈狀岩（女王頭）聞名。`
+        }
+      ],
+      '4-3': [
+        {
+          id: `q43-1`,
+          num: `第 1 題`,
+          multi: true,
+          text: `近年來，人們不當開發山坡地，影響當地的水土保持，形成水土流失。若是遇上強降雨或地震，將可能造成哪些影響？`,
+          options: [`山崩`, `海嘯`, `土石流`, `地層下陷`, `生命與財產的損失`],
+          answer: [`山崩`, `土石流`, `生命與財產的損失`],
+          explain: `山坡地水土保持不良，遇到強降雨或地震易引發山崩與土石流，直接威脅居民生命與財產安全。`
+        },
+        {
+          id: `q43-2`,
+          num: `第 2 題`,
+          multi: false,
+          text: `若為了灌溉農作物或發展養殖漁業而過度抽取地下水，可能導致什麼環境問題？`,
+          options: [`山崩`, `海嘯`, `土石流`, `地層下陷`],
+          answer: [`地層下陷`],
+          explain: `長期超抽地下水會使含水層壓密，進而造成地層下陷、建物傾斜或海水倒灌等災害。`
+        },
+        {
+          id: `q43-3`,
+          num: `第 3 題`,
+          multi: true,
+          text: `在滿足現在人們對土地利用的需求時，我們也應該採取哪些積極的做法，讓土地能永續發展？`,
+          options: [
+            `設置環境保護區`,
+            `在山坡地多種植檳榔等經濟作物`,
+            `種植作物時，採取對環境影響較低的耕作方式`
+          ],
+          answer: [`設置環境保護區`, `種植作物時，採取對環境影響較低的耕作方式`],
+          explain: `設置保護區與採取友善環境耕作有助永續發展；檳榔樹根系淺，山坡地大量種植反而容易造成水土流失。`
+        },
+        {
+          id: `q43-4`,
+          num: `第 4 題`,
+          multi: true,
+          text: `工業化與都市化不僅改變環境，也會引發環境問題。下列哪些選項是會對環境造成傷害的行為？`,
+          options: [
+            `農地過度噴灑農藥`,
+            `工廠未經處理排放廢水`,
+            `進行生物棲地復育`,
+            `興建汙水下水道工程，整治河川`
+          ],
+          answer: [`農地過度噴灑農藥`, `工廠未經處理排放廢水`],
+          explain: `過度噴灑農藥與未經處理排放廢水會汙染土壤與河川水質；棲地復育與汙水下水道工程則是保護環境的積極作為。`
+        }
+      ]
+    };
+
+    const MATCH_GROUPS = {
+      '3-2': {
+        choices: [
+          { code: `A`, label: `A 沈葆楨` },
+          { code: `B`, label: `B 劉銘傳` }
+        ],
+        items: [
+          { id: `m32-1`, prompt: `1. 為臺灣首位巡撫。`, answer: `B` },
+          { id: `m32-2`, prompt: `2. 因為清法戰爭而來臺。`, answer: `B` },
+          { id: `m32-3`, prompt: `3. 因為牡丹社事件而來臺。`, answer: `A` },
+          { id: `m32-4`, prompt: `4. 建立臺南的二鯤鯓砲臺。`, answer: `A` },
+          { id: `m32-5`, prompt: `5. 興建恆春城，加強臺灣南部發展與軍事防禦。`, answer: `A` },
+          { id: `m32-6`, prompt: `6. 建設電報系統，幫助清帝國掌握臺灣的軍事情報。`, answer: `B` }
+        ]
+      },
+      '4-1': {
+        choices: [
+          { code: `A`, label: `A 盆地` },
+          { code: `B`, label: `B 平原` },
+          { code: `C`, label: `C 丘陵` },
+          { code: `D`, label: `D 山地` },
+          { code: `E`, label: `E 台地` }
+        ],
+        items: [
+          { id: `m41-1`, prompt: `1. 是四周較高、中間低緩，像盆狀的地形。`, answer: `A` },
+          { id: `m41-2`, prompt: `2. 是平坦高起的地形，高度約在 100 公尺至 1,000 公尺間，多分布在臺灣的中、北部地區。`, answer: `E` },
+          { id: `m41-3`, prompt: `3. 由河川沖積而成，主要分布在臺灣西部沿海，是地勢低平、起伏較小的地形，利於耕作。`, answer: `B` },
+          { id: `m41-4`, prompt: `4. 是起伏較大的地形，高度約在 1,000 公尺以上，大多分布在本島的中央和東部地區，形成臺灣島的主體。`, answer: `D` },
+          { id: `m41-5`, prompt: `5. 是起伏較小的地形，高度約在 100 公尺至 1,000 公尺間，大多分布在西部平原和山地之間，地勢不高，起伏緩和。`, answer: `C` }
+        ]
+      },
+      '4-2': {
+        choices: [
+          { code: `A`, label: `A 北部海岸` },
+          { code: `B`, label: `B 南部海岸` },
+          { code: `C`, label: `C 西部海岸` },
+          { code: `D`, label: `D 東部海岸` }
+        ],
+        items: [
+          { id: `m42-1`, prompt: `1. 能看到沙洲、潟湖等景觀。`, answer: `C` },
+          { id: `m42-2`, prompt: `2. 位於熱帶氣候區，有海洋孕育的珊瑚礁生態。`, answer: `B` },
+          { id: `m42-3`, prompt: `3. 可觀賞太平洋的風光與陡峭海岸線的清水斷崖。`, answer: `D` },
+          { id: `m42-4`, prompt: `4. 可看到海岸經過海水長時間侵蝕的海蝕平臺地形。`, answer: `A` }
+        ]
+      }
+    };
+
+    const VIDEOS = {
+      '3-1': [
+        {
+          id: `v-01`,
+          num: `影片 01`,
+          title: `水圳與臺灣—為什麼臺灣要蓋這些水圳 白冷圳、瑠公圳..`,
+          duration: `9:37`,
+          channel: `cheap`,
+          ytPath: `youtube.com/watch?v=6DhaYd2mQUw`
+        },
+        {
+          id: `v-02`,
+          num: `影片 02`,
+          title: `一府二鹿三艋舺台南篇｜【黑貓時光機】`,
+          duration: `14:04`,
+          channel: `黑貓時光機`,
+          ytPath: `youtube.com/watch?v=3k6MGf-BGPI`
+        }
+      ],
+      '3-2': [
+        {
+          id: `v-03`,
+          num: `影片 03`,
+          title: `"牡丹社事件"左右台灣的命運！日軍藉"保民義舉"奪琉球侵台清廷失了琉球積極治理台增設府縣！`,
+          duration: `7:21`,
+          channel: `三立新聞台【呂讀台灣】`,
+          ytPath: `youtube.com/watch?v=NyV3zCkVh7I`
+        },
+        {
+          id: `v-04`,
+          num: `影片 04`,
+          title: `台灣首任巡撫劉銘傳任職間"蓋鐵路.裝路燈.推洋務"積極建設台灣卻因"大庄事件"官逼民反衝突不斷開山撫番拖垮財政...`,
+          duration: `10:13`,
+          channel: `三立新聞台【導讀台灣】`,
+          ytPath: `youtube.com/watch?v=ok-nZdPLbsI`
+        },
+        {
+          id: `v-05`,
+          num: `影片 05`,
+          title: `異人的足跡系列Ⅰ：遇見斯文豪－斯文豪`,
+          duration: `26:05`,
+          channel: `國史館線上講堂`,
+          ytPath: `youtube.com/watch?v=3BPvXc8WVoM`
+        },
+        {
+          id: `v-06`,
+          num: `影片 06`,
+          title: `馬偕說台語.娶台妻! 曾遭台人潑糞丟石的洋牧師又是如何讓他們乖乖張口拔牙? 宣教150週年至今仍深植台灣人民的心`,
+          duration: `10:31`,
+          channel: `三立新聞台【導讀台灣】`,
+          ytPath: `youtube.com/watch?v=Tv_GV8QawJo`
+        },
+        {
+          id: `v-07`,
+          num: `影片 07`,
+          title: `講桌下有死人險遭打死? 馬雅各為宣教使命捨下未婚妻來台成立鴉片勒戒所為台灣醫療人才開枝散葉`,
+          duration: `11:23`,
+          channel: `三立新聞台【導讀台灣】`,
+          ytPath: `youtube.com/watch?v=MXw1MEAzjqw`
+        }
+      ],
+      '4-1': [
+        {
+          id: `v-08`,
+          num: `影片 08`,
+          title: `【地方創生】金瓜石礦山的重生與創生｜華視新聞雜誌EP2323單元3 2022.07.15`,
+          duration: `14:13`,
+          channel: `華視新聞CH52`,
+          ytPath: `youtube.com/watch?v=bqrCm_JjF4o`
+        },
+        {
+          id: `v-09`,
+          num: `影片 09`,
+          title: `不出國就能橫跨「歐亞板塊」及「菲律賓海板塊」，這裡就是#花蓮玉里`,
+          duration: `4:45`,
+          channel: `遠傳電信`,
+          ytPath: `youtube.com/watch?v=Smsfk1FM5Mo`
+        }
+      ],
+      '4-2': [
+        {
+          id: `v-10`,
+          num: `影片 10`,
+          title: `瑚光珊色墾丁珊瑚礁生態影片--珊瑚是什麼?`,
+          duration: `3:01`,
+          channel: `台電影音網`,
+          ytPath: `youtube.com/watch?v=Xm4PxzTa4Io`
+        },
+        {
+          id: `v-11`,
+          num: `影片 11`,
+          title: `2023野柳石光夜訪女王-八大主題區四大燈光秀北海岸旅遊必來盛宴`,
+          duration: `6:56`,
+          channel: `設計師不累 designer play`,
+          ytPath: `youtube.com/watch?v=F3Kon7N0jRk`
+        },
+        {
+          id: `v-12`,
+          num: `影片 12`,
+          title: `地質之旅-清水斷崖`,
+          duration: `9:01`,
+          channel: `交通部觀光署`,
+          ytPath: `youtube.com/watch?v=S16dB9tNAfA`
+        }
+      ],
+      '4-3': [
+        {
+          id: `v-13`,
+          num: `影片 13`,
+          title: `【山林開發】廬山劫｜不得不落幕的百年溫泉夢(我們的島第661集2012-06-25)`,
+          duration: `20:45`,
+          channel: `公共電視-我們的島`,
+          ytPath: `youtube.com/watch?v=GB9BaS61Pnk`
+        },
+        {
+          id: `v-14`,
+          num: `影片 14`,
+          title: `【世界翻轉中】氣候難民第一排！雲林地層下陷造就「末日奇景」｜TVBS新聞`,
+          duration: `7:37`,
+          channel: `TVBS NEWS`,
+          ytPath: `youtube.com/watch?v=BdzsPMvb2M8`
+        },
+        {
+          id: `v-15`,
+          num: `影片 15`,
+          title: `【Roots 小知識｜海洋篇｜】6/8世界海洋日feat.海湧工作室`,
+          duration: `4:23`,
+          channel: `Roots情報站`,
+          ytPath: `youtube.com/watch?v=fhf21Lxx6A8`
+        }
+      ]
+    };
+
+    const VIDEO_INDEX = {};
+    CHAPTER_IDS.forEach(function (ch) {
+      VIDEOS[ch].forEach(function (v) {
+        VIDEO_INDEX[v.id] = v;
+      });
+    });
+
+    function createDefaultState() {
+      return {
+        filter: `all`,
+        reading: {},
+        notes: {},
+        quiz: {},
+        quizChecked: {},
+        match: {},
+        matchChecked: {},
+        texts: {},
+        challengeChecked: {},
+        watched: {}
+      };
+    }
+
+    let appState = createDefaultState();
+    let saveTimer = null;
+
+    function persistState() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          window.notebookAppApi.setAppState(appState).catch(function () {});
+        }
+      }, 150);
+    }
+
+    function renderQuestions() {
+      CHAPTER_IDS.forEach(function (ch) {
+        const container = document.getElementById(`qlist-` + ch);
+        if (!container) return;
+        const list = QUESTIONS[ch] || [];
+        let html = ``;
+        list.forEach(function (q) {
+          const inputType = q.multi ? `checkbox` : `radio`;
+          const badge = q.multi ? `複選題` : `單選題`;
+          html += `<article class="question-card" id="card-${q.id}">`;
+          html += `<div class="question-head"><div class="question-meta"><span class="q-num">${q.num}</span><span class="q-type">${badge}</span></div></div>`;
+          html += `<p class="q-text">${q.text}</p>`;
+          html += `<div class="option-grid">`;
+          q.options.forEach(function (opt, idx) {
+            const optId = `${q.id}-opt-${idx}`;
+            html += `<label class="option-item" id="lbl-${optId}" for="${optId}">`;
+            html += `<input type="${inputType}" name="${q.id}" id="${optId}" value="${opt}" onchange="onQuizChange('${q.id}', ${q.multi})">`;
+            html += `<span>${opt}</span></label>`;
+          });
+          html += `</div>`;
+          html += `<div class="question-footer"><button type="button" class="btn btn-secondary" onclick="checkSingleQuestion('${ch}', '${q.id}')">核對這題</button></div>`;
+          html += `<div class="feedback-box" id="fb-${q.id}"></div>`;
+          html += `</article>`;
+        });
+        container.innerHTML = html;
+      });
+    }
+
+    function renderMatches() {
+      Object.keys(MATCH_GROUPS).forEach(function (ch) {
+        const container = document.getElementById(`match-` + ch);
+        if (!container) return;
+        const group = MATCH_GROUPS[ch];
+        let html = ``;
+        group.items.forEach(function (item) {
+          html += `<div class="match-row" id="row-${item.id}">`;
+          html += `<span>${item.prompt}</span>`;
+          if (group.choices.length === 2) {
+            html += `<div class="match-controls">`;
+            group.choices.forEach(function (c) {
+              html += `<button type="button" class="pill-choice" id="btn-${item.id}-${c.code}" data-match-item="${item.id}" data-code="${c.code}" onclick="onMatchButtonClick('${ch}', '${item.id}', '${c.code}')">${c.label}</button>`;
+            });
+            html += `</div>`;
+          } else {
+            html += `<div class="field-group"><label class="field-label" for="sel-${item.id}">選擇代號</label>`;
+            html += `<select class="select-input" id="sel-${item.id}" onchange="onMatchSelectChange('${ch}', '${item.id}', this.value)">`;
+            html += `<option value="">請選擇…</option>`;
+            group.choices.forEach(function (c) {
+              html += `<option value="${c.code}">${c.label}</option>`;
+            });
+            html += `</select></div>`;
+          }
+          html += `</div>`;
+        });
+        container.innerHTML = html;
+      });
+    }
+
+    function renderVideos() {
+      CHAPTER_IDS.forEach(function (ch) {
+        const container = document.getElementById(`vlist-` + ch);
+        if (!container) return;
+        const list = VIDEOS[ch] || [];
+        let html = ``;
+        list.forEach(function (v) {
+          html += `<article class="video-card" id="vcard-${v.id}">`;
+          html += `<div>`;
+          html += `<div class="video-meta-row"><span>${v.num}</span><span>片長 ${v.duration}</span></div>`;
+          html += `<h4 class="video-title">${v.title}</h4>`;
+          html += `<p class="video-channel">頻道來源：${v.channel}</p>`;
+          html += `</div>`;
+          html += `<div class="field-group">`;
+          html += `<span class="video-url-box">${v.ytPath}</span>`;
+          html += `<div class="video-actions">`;
+          html += `<button type="button" class="btn btn-secondary" onclick="copyVideoText('${v.id}', 'url')">複製網址</button>`;
+          html += `<button type="button" class="btn btn-secondary" onclick="copyVideoText('${v.id}', 'title')">複製片名</button>`;
+          html += `<button type="button" class="btn btn-warm" id="vwatch-${v.id}" onclick="toggleVideoWatched('${v.id}')">標記已觀看</button>`;
+          html += `</div>`;
+          html += `<span class="copy-status" id="vstatus-${v.id}" aria-live="polite"></span>`;
+          html += `</div>`;
+          html += `</article>`;
+        });
+        container.innerHTML = html;
+      });
+    }
+
+    function applyStateToDOM() {
+      // Reading checkboxes
+      document.querySelectorAll(`input[data-read]`).forEach(function (cb) {
+        const key = cb.getAttribute(`data-read`);
+        cb.checked = Boolean(appState.reading[key]);
+      });
+      // Notes
+      document.querySelectorAll(`textarea[data-note]`).forEach(function (ta) {
+        const key = ta.getAttribute(`data-note`);
+        ta.value = appState.notes[key] || ``;
+      });
+      // Text/select inputs in challenges
+      document.querySelectorAll(`[data-text]`).forEach(function (el) {
+        const key = el.getAttribute(`data-text`);
+        el.value = appState.texts[key] || ``;
+      });
+      // Quiz answers
+      CHAPTER_IDS.forEach(function (ch) {
+        (QUESTIONS[ch] || []).forEach(function (q) {
+          const picked = appState.quiz[q.id] || [];
+          q.options.forEach(function (opt, idx) {
+            const input = document.getElementById(`${q.id}-opt-${idx}`);
+            if (input) input.checked = picked.indexOf(opt) !== -1;
+          });
+          if (appState.quizChecked[q.id]) {
+            evaluateQuestionUI(q, false);
+          } else {
+            clearQuestionUI(q);
+          }
+        });
+      });
+      // Match answers
+      Object.keys(MATCH_GROUPS).forEach(function (ch) {
+        const group = MATCH_GROUPS[ch];
+        group.items.forEach(function (item) {
+          const val = appState.match[item.id] || ``;
+          if (group.choices.length === 2) {
+            group.choices.forEach(function (c) {
+              const btn = document.getElementById(`btn-${item.id}-${c.code}`);
+              if (btn) {
+                btn.classList.toggle(`is-picked`, val === c.code);
+                btn.classList.remove(`is-correct-choice`, `is-wrong-choice`);
+              }
+            });
+          } else {
+            const sel = document.getElementById(`sel-${item.id}`);
+            if (sel) sel.value = val;
+          }
+        });
+        if (appState.matchChecked[ch]) {
+          evaluateMatchUI(ch);
+        } else {
+          const fb = document.getElementById(`fb-match-` + ch);
+          if (fb) {
+            fb.className = `feedback-box`;
+            fb.textContent = ``;
+          }
+        }
+      });
+      // Challenge checked feedback
+      Object.keys(appState.challengeChecked).forEach(function (itemKey) {
+        if (appState.challengeChecked[itemKey]) {
+          checkChallengeItem(itemKey, true);
+        }
+      });
+      // Videos
+      Object.keys(VIDEO_INDEX).forEach(function (vid) {
+        updateVideoCardUI(vid);
+      });
+      // Chapter filter
+      setChapterFilter(appState.filter || `all`, true);
+      updateSummaryStats();
+    }
+
+    function onReadingChange(cb) {
+      const key = cb.getAttribute(`data-read`);
+      if (!key) return;
+      appState.reading[key] = cb.checked;
+      persistState();
+      updateSummaryStats();
+    }
+
+    function onNoteInput(ta) {
+      const key = ta.getAttribute(`data-note`);
+      if (!key) return;
+      appState.notes[key] = ta.value;
+      persistState();
+      updateSummaryStats();
+    }
+
+    function onTextInput(el) {
+      const key = el.getAttribute(`data-text`);
+      if (!key) return;
+      appState.texts[key] = el.value;
+      persistState();
+      updateSummaryStats();
+    }
+
+    function onQuizChange(qId, isMulti) {
+      const inputs = document.querySelectorAll(`input[name="${qId}"]`);
+      const selected = [];
+      inputs.forEach(function (inp) {
+        if (inp.checked) selected.push(inp.value);
+      });
+      appState.quiz[qId] = selected;
+      if (appState.quizChecked[qId]) {
+        delete appState.quizChecked[qId];
+        const q = findQuestionById(qId);
+        if (q) clearQuestionUI(q);
+      }
+      persistState();
+      updateSummaryStats();
+    }
+
+    function findQuestionById(qId) {
+      for (let i = 0; i < CHAPTER_IDS.length; i += 1) {
+        const list = QUESTIONS[CHAPTER_IDS[i]] || [];
+        for (let j = 0; j < list.length; j += 1) {
+          if (list[j].id === qId) return list[j];
+        }
+      }
+      return null;
+    }
+
+    function isQuestionCorrect(q) {
+      const picked = appState.quiz[q.id] || [];
+      if (picked.length !== q.answer.length) return false;
+      const sortedPicked = picked.slice().sort();
+      const sortedAns = q.answer.slice().sort();
+      for (let i = 0; i < sortedAns.length; i += 1) {
+        if (sortedPicked[i] !== sortedAns[i]) return false;
+      }
+      return true;
+    }
+
+    function clearQuestionUI(q) {
+      q.options.forEach(function (opt, idx) {
+        const lbl = document.getElementById(`lbl-${q.id}-opt-${idx}`);
+        if (lbl) lbl.classList.remove(`is-correct-choice`, `is-wrong-choice`);
+      });
+      const fb = document.getElementById(`fb-${q.id}`);
+      if (fb) {
+        fb.className = `feedback-box`;
+        fb.textContent = ``;
+      }
+    }
+
+    function evaluateQuestionUI(q, saveFlag) {
+      if (saveFlag) appState.quizChecked[q.id] = true;
+      const picked = appState.quiz[q.id] || [];
+      const correct = isQuestionCorrect(q);
+      q.options.forEach(function (opt, idx) {
+        const lbl = document.getElementById(`lbl-${q.id}-opt-${idx}`);
+        if (!lbl) return;
+        lbl.classList.remove(`is-correct-choice`, `is-wrong-choice`);
+        const isAns = q.answer.indexOf(opt) !== -1;
+        const isPicked = picked.indexOf(opt) !== -1;
+        if (isAns) {
+          lbl.classList.add(`is-correct-choice`);
+        } else if (isPicked && !isAns) {
+          lbl.classList.add(`is-wrong-choice`);
+        }
+      });
+      const fb = document.getElementById(`fb-${q.id}`);
+      if (fb) {
+        fb.className = `feedback-box is-visible ` + (correct ? `is-correct` : `is-wrong`);
+        const prefix = picked.length === 0 ? `尚未選擇答案。` : (correct ? `答對了！` : `再檢查一下喔！`);
+        fb.textContent = `${prefix}正確答案：${q.answer.join(`、`)}。解析：${q.explain}`;
+      }
+    }
+
+    function checkSingleQuestion(ch, qId) {
+      const q = findQuestionById(qId);
+      if (!q) return;
+      evaluateQuestionUI(q, true);
+      persistState();
+      updateSummaryStats();
+    }
+
+    function onMatchButtonClick(ch, itemId, code) {
+      appState.match[itemId] = code;
+      const group = MATCH_GROUPS[ch];
+      if (group) {
+        group.choices.forEach(function (c) {
+          const btn = document.getElementById(`btn-${itemId}-${c.code}`);
+          if (btn) {
+            btn.classList.toggle(`is-picked`, c.code === code);
+            btn.classList.remove(`is-correct-choice`, `is-wrong-choice`);
+          }
+        });
+      }
+      if (appState.matchChecked[ch]) {
+        delete appState.matchChecked[ch];
+        const fb = document.getElementById(`fb-match-` + ch);
+        if (fb) fb.className = `feedback-box`;
+      }
+      persistState();
+      updateSummaryStats();
+    }
+
+    function onMatchSelectChange(ch, itemId, val) {
+      appState.match[itemId] = val;
+      if (appState.matchChecked[ch]) {
+        delete appState.matchChecked[ch];
+        const fb = document.getElementById(`fb-match-` + ch);
+        if (fb) fb.className = `feedback-box`;
+      }
+      persistState();
+      updateSummaryStats();
+    }
+
+    function evaluateMatchUI(ch) {
+      const group = MATCH_GROUPS[ch];
+      if (!group) return;
+      let correctCount = 0;
+      const ansSummary = [];
+      group.items.forEach(function (item) {
+        const picked = appState.match[item.id] || ``;
+        const ok = picked === item.answer;
+        if (ok) correctCount += 1;
+        ansSummary.push(`${item.prompt.split(`.`)[0]}→${item.answer}`);
+        if (group.choices.length === 2) {
+          group.choices.forEach(function (c) {
+            const btn = document.getElementById(`btn-${item.id}-${c.code}`);
+            if (!btn) return;
+            btn.classList.remove(`is-correct-choice`, `is-wrong-choice`);
+            if (c.code === item.answer) btn.classList.add(`is-correct-choice`);
+            else if (c.code === picked && !ok) btn.classList.add(`is-wrong-choice`);
+          });
+        }
+      });
+      const fb = document.getElementById(`fb-match-` + ch);
+      if (fb) {
+        const allOk = correctCount === group.items.length;
+        fb.className = `feedback-box is-visible ` + (allOk ? `is-correct` : `is-wrong`);
+        fb.textContent = `配對結果：答對 ${correctCount} / ${group.items.length} 題。參考代號：${ansSummary.join(`；`)}。`;
+      }
+    }
+
+    function checkMatchGroup(ch) {
+      appState.matchChecked[ch] = true;
+      evaluateMatchUI(ch);
+      persistState();
+      updateSummaryStats();
+    }
+
+    function normalizeText(s) {
+      return String(s || ``).replace(/\s+/g, ``).replace(/[、，,。；;]/g, ``).trim();
+    }
+
+    function checkChallengeItem(itemKey, silent) {
+      appState.challengeChecked[itemKey] = true;
+      const fb = document.getElementById(`fb-` + itemKey);
+      if (!fb) return;
+
+      if (itemKey === `ch31-c1`) {
+        const vals = [
+          appState.texts[`ch31-c1-1`] || ``,
+          appState.texts[`ch31-c1-2`] || ``,
+          appState.texts[`ch31-c1-3`] || ``
+        ];
+        const joined = normalizeText(vals.join(` `));
+        const targets = [`瑠公圳`, `八堡圳`, `曹公圳`];
+        const hit = targets.filter(function (t) { return joined.indexOf(t) !== -1; }).length;
+        fb.className = `feedback-box is-visible ` + (hit === 3 ? `is-correct` : `is-info`);
+        fb.textContent = `你寫對了 ${hit} / 3 條。參考解答：瑠公圳、八堡圳、曹公圳。`;
+      } else if (itemKey === `ch31-c2`) {
+        const vIn = normalizeText(appState.texts[`ch31-c2-in`] || ``);
+        const vOut = normalizeText(appState.texts[`ch31-c2-out`] || ``);
+        const inOk = vIn.indexOf(`藥材`) !== -1 && vIn.indexOf(`布匹`) !== -1;
+        const outOk = vOut.indexOf(`稻米`) !== -1 && vOut.indexOf(`蔗糖`) !== -1;
+        fb.className = `feedback-box is-visible ` + (inOk && outOk ? `is-correct` : `is-info`);
+        fb.textContent = `參考解答：清帝國 ➔ 臺灣為「藥材、布匹」；臺灣 ➔ 清帝國為「稻米、蔗糖」。`;
+      } else if (itemKey === `ch31-c3`) {
+        fb.className = `feedback-box is-visible is-info`;
+        fb.textContent = `教用參考解答（五項任寫三項以上皆可）：1. 通婚、2. 租地、3. 耕作與購買土地、4. 鼓勵平埔族群讀漢文、5. 使用漢姓政策。`;
+      } else if (itemKey === `ch41-c1`) {
+        const joined = normalizeText((appState.texts[`ch41-c1-1`] || ``) + ` ` + (appState.texts[`ch41-c1-2`] || ``));
+        const hits = [`風`, `雨`, `河`, `海`].filter(function (k) { return joined.indexOf(k) !== -1; }).length;
+        fb.className = `feedback-box is-visible ` + (hits >= 2 ? `is-correct` : `is-info`);
+        fb.textContent = `參考解答（至少寫出兩項）：風、雨水、河水、海浪。`;
+      } else if (itemKey === `ch42-c2`) {
+        const reg = appState.texts[`ch42-c2-region`] || `尚未選擇`;
+        fb.className = `feedback-box is-visible is-info`;
+        fb.textContent = `已記錄你的推薦海岸（${reg}）。教用參考範例：「我會推薦東部海岸。因為現在有天空步道的設施，除了可以遠眺太平洋之外，也可以看到高聳山壁欣賞自然景觀。」`;
+      } else if (itemKey === `ch43-c1`) {
+        fb.className = `feedback-box is-visible is-info`;
+        fb.textContent = `教用參考解答：1. 參與淨灘；2. 日常生活中落實減塑行動。`;
+      } else if (itemKey === `ch43-c2`) {
+        const m = String(appState.texts[`ch43-c2-month`] || ``).trim();
+        const d = String(appState.texts[`ch43-c2-day`] || ``).trim();
+        const ok = m === `6` && d === `8`;
+        fb.className = `feedback-box is-visible ` + (ok ? `is-correct` : `is-wrong`);
+        fb.textContent = ok ? `答對了！世界海洋日為 6 月 8 日。` : `參考解答：6 月 8 日（聯合國自西元 2009 年起訂定）。`;
+      }
+
+      if (!silent) {
+        persistState();
+        updateSummaryStats();
+      }
+    }
+
+    function checkChapter(ch) {
+      (QUESTIONS[ch] || []).forEach(function (q) {
+        evaluateQuestionUI(q, true);
+      });
+      if (MATCH_GROUPS[ch]) {
+        appState.matchChecked[ch] = true;
+        evaluateMatchUI(ch);
+      }
+      if (ch === `3-1`) {
+        checkChallengeItem(`ch31-c1`, true);
+        checkChallengeItem(`ch31-c2`, true);
+        checkChallengeItem(`ch31-c3`, true);
+      } else if (ch === `4-1`) {
+        checkChallengeItem(`ch41-c1`, true);
+      } else if (ch === `4-2`) {
+        checkChallengeItem(`ch42-c2`, true);
+      } else if (ch === `4-3`) {
+        checkChallengeItem(`ch43-c1`, true);
+        checkChallengeItem(`ch43-c2`, true);
+      }
+      persistState();
+      updateSummaryStats();
+      showToolbarFeedback(`已完成 ${ch} 章節解答核對。`);
+    }
+
+    function checkAllChapters() {
+      CHAPTER_IDS.forEach(function (ch) {
+        checkChapter(ch);
+      });
+      showToolbarFeedback(`已核對全部五個章節（3-1 至 4-3）的參考解答！`);
+    }
+
+    function clearChapter(ch, btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-arm`);
+        btn.textContent = `再次點擊確認清除 ${ch}`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-arm`);
+            btn.textContent = `清除本章作答`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-arm`);
+        btn.textContent = `清除本章作答`;
+      }
+      [`t1`, `t2`, `t3`, `r2`].forEach(function (suffix) {
+        delete appState.reading[`${ch}-${suffix}`];
+      });
+      delete appState.notes[ch];
+      (QUESTIONS[ch] || []).forEach(function (q) {
+        delete appState.quiz[q.id];
+        delete appState.quizChecked[q.id];
+      });
+      if (MATCH_GROUPS[ch]) {
+        MATCH_GROUPS[ch].items.forEach(function (item) {
+          delete appState.match[item.id];
+        });
+        delete appState.matchChecked[ch];
+      }
+      const prefix = `ch` + ch.replace(`-`, ``);
+      Object.keys(appState.texts).forEach(function (k) {
+        if (k.indexOf(prefix) === 0) delete appState.texts[k];
+      });
+      Object.keys(appState.challengeChecked).forEach(function (k) {
+        if (k.indexOf(prefix) === 0) {
+          delete appState.challengeChecked[k];
+          const fb = document.getElementById(`fb-` + k);
+          if (fb) {
+            fb.className = `feedback-box`;
+            fb.textContent = ``;
+          }
+        }
+      });
+      (VIDEOS[ch] || []).forEach(function (v) {
+        delete appState.watched[v.id];
+      });
+      applyStateToDOM();
+      persistState();
+      showToolbarFeedback(`已清除 ${ch} 章節作答紀錄。`);
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-arm`);
+        btn.textContent = `再次點擊確認重設全部`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-arm`);
+            btn.textContent = `重設全部進度`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-arm`);
+        btn.textContent = `重設全部進度`;
+      }
+      const keepFilter = appState.filter || `all`;
+      appState = createDefaultState();
+      appState.filter = keepFilter;
+      document.querySelectorAll(`.feedback-box`).forEach(function (fb) {
+        fb.className = `feedback-box`;
+        fb.textContent = ``;
+      });
+      applyStateToDOM();
+      persistState();
+      showToolbarFeedback(`已重設所有章節預習進度。`);
+    }
+
+    function setChapterFilter(filterVal, silent) {
+      appState.filter = filterVal;
+      CHAPTER_IDS.forEach(function (ch) {
+        const sec = document.getElementById(`ch-` + ch);
+        if (sec) {
+          sec.classList.toggle(`is-hidden`, filterVal !== `all` && filterVal !== ch);
+        }
+        const fBtn = document.getElementById(`filter-` + ch);
+        if (fBtn) fBtn.classList.toggle(`is-selected`, filterVal === ch);
+        const stripBtn = document.getElementById(`strip-` + ch);
+        if (stripBtn) stripBtn.classList.toggle(`is-active-filter`, filterVal === ch);
+      });
+      const allBtn = document.getElementById(`filter-all`);
+      if (allBtn) allBtn.classList.toggle(`is-selected`, filterVal === `all`);
+      if (!silent) persistState();
+    }
+
+    function focusChapter(ch) {
+      if (appState.filter !== `all` && appState.filter !== ch) {
+        setChapterFilter(ch);
+      }
+      const sec = document.getElementById(`ch-` + ch);
+      if (sec) sec.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function copyVideoText(vid, mode) {
+      const v = VIDEO_INDEX[vid];
+      if (!v) return;
+      const textToCopy = mode === `url` ? v.ytPath : v.title;
+      const statusEl = document.getElementById(`vstatus-` + vid);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(function () {
+          if (statusEl) statusEl.textContent = mode === `url` ? `已複製網址！請貼到瀏覽器開啟` : `已複製片名！可貼到 YouTube 搜尋`;
+        }).catch(function () {
+          if (statusEl) statusEl.textContent = `請手動選取上方文字複製`;
+        });
+      } else {
+        if (statusEl) statusEl.textContent = `請手動選取上方文字複製`;
+      }
+    }
+
+    function toggleVideoWatched(vid) {
+      appState.watched[vid] = !appState.watched[vid];
+      updateVideoCardUI(vid);
+      persistState();
+      updateSummaryStats();
+    }
+
+    function updateVideoCardUI(vid) {
+      const isWatched = Boolean(appState.watched[vid]);
+      const card = document.getElementById(`vcard-` + vid);
+      const btn = document.getElementById(`vwatch-` + vid);
+      if (card) card.classList.toggle(`is-watched`, isWatched);
+      if (btn) btn.textContent = isWatched ? `已觀看 ✓` : `標記已觀看`;
+    }
+
+    function showToolbarFeedback(msg) {
+      const el = document.getElementById(`toolbar-feedback`);
+      if (el) el.textContent = msg;
+    }
+
+    function computeChapterProgress(ch) {
+      let total = 0;
+      let done = 0;
+
+      // 4 reading checkboxes + 1 keyword note
+      total += 5;
+      [`t1`, `t2`, `t3`, `r2`].forEach(function (suffix) {
+        if (appState.reading[`${ch}-${suffix}`]) done += 1;
+      });
+      if ((appState.notes[ch] || ``).trim().length > 0) done += 1;
+
+      // Quiz questions
+      (QUESTIONS[ch] || []).forEach(function (q) {
+        total += 1;
+        if ((appState.quiz[q.id] || []).length > 0) done += 1;
+      });
+
+      // Match items
+      if (MATCH_GROUPS[ch]) {
+        MATCH_GROUPS[ch].items.forEach(function (item) {
+          total += 1;
+          if (appState.match[item.id]) done += 1;
+        });
+      }
+
+      // Text challenge groups per chapter
+      if (ch === `3-1`) {
+        total += 3;
+        if ((appState.texts[`ch31-c1-1`] || ``).trim() || (appState.texts[`ch31-c1-2`] || ``).trim()) done += 1;
+        if ((appState.texts[`ch31-c2-in`] || ``).trim() || (appState.texts[`ch31-c2-out`] || ``).trim()) done += 1;
+        if ((appState.texts[`ch31-c3-1`] || ``).trim()) done += 1;
+      } else if (ch === `4-1`) {
+        total += 1;
+        if ((appState.texts[`ch41-c1-1`] || ``).trim() || (appState.texts[`ch41-c1-2`] || ``).trim()) done += 1;
+      } else if (ch === `4-2`) {
+        total += 1;
+        if ((appState.texts[`ch42-c2-region`] || ``).trim() || (appState.texts[`ch42-c2-reason`] || ``).trim()) done += 1;
+      } else if (ch === `4-3`) {
+        total += 2;
+        if ((appState.texts[`ch43-c1-1`] || ``).trim() || (appState.texts[`ch43-c1-2`] || ``).trim()) done += 1;
+        if ((appState.texts[`ch43-c2-month`] || ``).trim() && (appState.texts[`ch43-c2-day`] || ``).trim()) done += 1;
+      }
+
+      // Videos
+      (VIDEOS[ch] || []).forEach(function (v) {
+        total += 1;
+        if (appState.watched[v.id]) done += 1;
+      });
+
+      return { done: done, total: total, pct: total > 0 ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function updateSummaryStats() {
+      let grandDone = 0;
+      let grandTotal = 0;
+      let quizCorrect = 0;
+      let quizTotal = 0;
+      let tasksDone = 0;
+      let tasksTotal = 26;
+      let videosDone = 0;
+
+      CHAPTER_IDS.forEach(function (ch) {
+        const chProg = computeChapterProgress(ch);
+        grandDone += chProg.done;
+        grandTotal += chProg.total;
+
+        const chStatEl = document.getElementById(`ch-stat-` + ch);
+        if (chStatEl) chStatEl.textContent = `完成 ${chProg.pct}% (${chProg.done}/${chProg.total})`;
+
+        const stripEl = document.getElementById(`strip-` + ch);
+        if (stripEl) {
+          stripEl.classList.remove(`is-prep`, `is-peak`);
+          if (chProg.pct === 100) stripEl.classList.add(`is-peak`);
+          else if (chProg.done > 0) stripEl.classList.add(`is-prep`);
+        }
+
+        // Quiz + match correctness
+        (QUESTIONS[ch] || []).forEach(function (q) {
+          quizTotal += 1;
+          if (appState.quizChecked[q.id] && isQuestionCorrect(q)) quizCorrect += 1;
+        });
+        if (MATCH_GROUPS[ch]) {
+          MATCH_GROUPS[ch].items.forEach(function (item) {
+            quizTotal += 1;
+            if (appState.matchChecked[ch] && appState.match[item.id] === item.answer) quizCorrect += 1;
+          });
+        }
+
+        // Reading & notes count (5 per ch = 25, plus text challenge groups)
+        [`t1`, `t2`, `t3`, `r2`].forEach(function (suffix) {
+          if (appState.reading[`${ch}-${suffix}`]) tasksDone += 1;
+        });
+        if ((appState.notes[ch] || ``).trim().length > 0) tasksDone += 1;
+
+        (VIDEOS[ch] || []).forEach(function (v) {
+          if (appState.watched[v.id]) videosDone += 1;
+        });
+      });
+
+      // Count 6 open/text challenge entries toward tasksTotal (25 reading/notes + 7 text challenges = 32; keep denominator accurate)
+      tasksTotal = 32;
+      if ((appState.texts[`ch31-c1-1`] || ``).trim() || (appState.texts[`ch31-c1-2`] || ``).trim()) tasksDone += 1;
+      if ((appState.texts[`ch31-c2-in`] || ``).trim() || (appState.texts[`ch31-c2-out`] || ``).trim()) tasksDone += 1;
+      if ((appState.texts[`ch31-c3-1`] || ``).trim()) tasksDone += 1;
+      if ((appState.texts[`ch41-c1-1`] || ``).trim() || (appState.texts[`ch41-c1-2`] || ``).trim()) tasksDone += 1;
+      if ((appState.texts[`ch42-c2-region`] || ``).trim() || (appState.texts[`ch42-c2-reason`] || ``).trim()) tasksDone += 1;
+      if ((appState.texts[`ch43-c1-1`] || ``).trim() || (appState.texts[`ch43-c1-2`] || ``).trim()) tasksDone += 1;
+      if ((appState.texts[`ch43-c2-month`] || ``).trim() && (appState.texts[`ch43-c2-day`] || ``).trim()) tasksDone += 1;
+
+      const overallPct = grandTotal > 0 ? Math.round((grandDone / grandTotal) * 100) : 0;
+      const pctEl = document.getElementById(`stat-overall-pct`);
+      const detailEl = document.getElementById(`stat-overall-detail`);
+      const quizEl = document.getElementById(`stat-quiz-score`);
+      const tasksEl = document.getElementById(`stat-tasks-done`);
+      const videosEl = document.getElementById(`stat-videos-done`);
+
+      if (pctEl) pctEl.textContent = `${overallPct}%`;
+      if (detailEl) {
+        if (grandDone === 0) detailEl.textContent = `尚未開始作答，請從 3-1 開始練習`;
+        else if (overallPct === 100) detailEl.textContent = `太棒了！五課預習單與影片已全部完成`;
+        else detailEl.textContent = `已完成 ${grandDone} / ${grandTotal} 項預習任務`;
+      }
+      if (quizEl) quizEl.textContent = `${quizCorrect} / ${quizTotal}`;
+      if (tasksEl) tasksEl.textContent = `${tasksDone} / ${tasksTotal}`;
+      if (videosEl) videosEl.textContent = `${videosDone} / 15`;
+    }
+
+    function exportProgress() {
+      const lines = [`五上社會課前預習紀錄（3-1 至 4-3）`, `====================================`];
+      CHAPTER_IDS.forEach(function (ch) {
+        const prog = computeChapterProgress(ch);
+        lines.push(``);
+        lines.push(`【章節 ${ch}】完成度：${prog.pct}%（${prog.done}/${prog.total}）`);
+        lines.push(`課文關鍵字筆記：${(appState.notes[ch] || `（未填寫）`).replace(/\n/g, ` `)}`);
+        const watchedList = (VIDEOS[ch] || []).filter(function (v) { return appState.watched[v.id]; }).map(function (v) { return v.num; });
+        lines.push(`已觀看影片：${watchedList.length > 0 ? watchedList.join(`、`) : `無`}`);
+      });
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `五上社會課前預習紀錄.txt`
+        });
+        showToolbarFeedback(`已匯出「五上社會課前預習紀錄.txt」！`);
+      } else {
+        showToolbarFeedback(`目前環境不支援檔案匯出。`);
+      }
+    }
+
+    async function initApp() {
+      renderQuestions();
+      renderMatches();
+      renderVideos();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(createDefaultState(), saved);
+          }
+        }
+      } catch (e) {
+        appState = createDefaultState();
+      }
+
+      applyStateToDOM();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

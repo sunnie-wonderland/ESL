@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>科學單字連連看挑戰賽 · Science W10–W20</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ede4f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #e0f5fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-green: 0 4px 18px rgb(21 128 61 / 0.26);
+      --shadow-error: 0 4px 16px rgb(197 48 48 / 0.26);
+      --ring-selected: 0 0 0 3px var(--primary), 0 10px 28px rgb(224 64 160 / 0.32);
+      --ring-matched: 0 0 0 2px var(--positive), 0 4px 18px rgb(21 128 61 / 0.22);
+      --ring-error: 0 0 0 3px var(--error), 0 4px 16px rgb(197 48 48 / 0.26);
+      --ring-focus: 0 0 0 3px var(--focus);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --star-gold: #f59e0b;
+      --star-empty: #dcc8e0;
+      --focus: #c2207f;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Hero Banner */
+    .hero-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .badge-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .badge-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-soft[aria-pressed="true"] {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .btn-danger-arm {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Category & Stage Selector Card */
+    .stage-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .stage-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .seg-btn:hover { color: var(--on-surface); }
+
+    .seg-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .stage-summary-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stage-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .stage-chip:hover {
+      transform: var(--lift);
+      background: var(--surface-container-high);
+    }
+
+    .stage-chip.active {
+      background: var(--surface-container-low);
+      box-shadow: var(--ring-selected);
+    }
+
+    .stage-chip.cleared {
+      background: var(--positive-container);
+    }
+
+    .stage-chip.active.cleared {
+      background: var(--surface-container-low);
+      box-shadow: var(--ring-selected);
+    }
+
+    .stage-chip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: var(--space-xs);
+    }
+
+    .stage-code {
+      font-weight: 800;
+      font-size: 0.8125rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-stars {
+      display: inline-flex;
+      gap: 2px;
+      font-size: 0.875rem;
+    }
+
+    .star-filled { color: var(--star-gold); }
+    .star-empty { color: var(--star-empty); }
+
+    .stage-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .stage-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Live Game HUD */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stat-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .stat-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .stat-value {
+      font-weight: 900;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .stat-value.accent { color: var(--primary); }
+    .stat-value.good { color: var(--positive); }
+
+    .stat-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-bounce);
+    }
+
+    .combo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--warning-container);
+      color: var(--warning);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+
+    /* Main Matching Arena Card */
+    .arena-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .arena-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .stage-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stage-heading {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .stage-instruction {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .arena-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-banner.is-match {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .feedback-banner.is-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .feedback-banner.is-select {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Two-column Matching Board */
+    .board-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .connection-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    .match-columns {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      column-gap: clamp(2.25rem, 6vw, 5.5rem);
+      align-items: start;
+    }
+
+    .col-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .col-header {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Matching Cards */
+    .match-card {
+      position: relative;
+      width: 100%;
+      min-height: 62px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out);
+      user-select: none;
+    }
+
+    .col-right .match-card {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .match-card:hover:not(:disabled) {
+      transform: var(--lift);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .col-right .match-card:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .match-card.selected {
+      background: var(--surface-container-low);
+      box-shadow: var(--ring-selected);
+      transform: var(--pop-scale);
+    }
+
+    .match-card.matched {
+      background: var(--positive-container);
+      color: var(--positive);
+      box-shadow: var(--ring-matched);
+      opacity: 0.72;
+      cursor: default;
+      animation: matchPulse var(--dur-long) var(--ease-bounce);
+    }
+
+    .match-card.mismatched {
+      background: var(--error-container);
+      color: var(--error);
+      box-shadow: var(--ring-error);
+      animation: mismatchShake var(--dur-long) var(--ease-out);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .term-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .term-text {
+      font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+      font-weight: 800;
+      font-size: 1.0625rem;
+      line-height: 1.25;
+      color: inherit;
+      overflow-wrap: break-word;
+    }
+
+    .pos-pill {
+      display: inline-block;
+      padding: 1px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .hint-text {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .match-card.matched .hint-text {
+      color: var(--positive);
+    }
+
+    .hints-hidden .hint-text {
+      display: none;
+    }
+
+    .def-text {
+      font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: inherit;
+      overflow-wrap: break-word;
+    }
+
+    .card-actions-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .speak-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .speak-btn:hover {
+      transform: scale(1.12);
+      background: var(--secondary-container);
+    }
+
+    /* Anchor dots for connection lines */
+    .anchor-dot {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      transform: translateY(-50%);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+      pointer-events: none;
+    }
+
+    .col-left .anchor-dot { right: -6px; }
+    .col-right .anchor-dot { left: -6px; }
+
+    .match-card.selected .anchor-dot {
+      background: var(--primary);
+      transform: translateY(-50%) scale(1.35);
+    }
+
+    .match-card.matched .anchor-dot {
+      background: var(--positive);
+      transform: translateY(-50%) scale(1.15);
+    }
+
+    .match-card.mismatched .anchor-dot {
+      background: var(--error);
+    }
+
+    .solved-check {
+      display: none;
+      color: var(--positive);
+      flex-shrink: 0;
+    }
+
+    .match-card.matched .solved-check {
+      display: inline-flex;
+    }
+
+    /* SVG Connection Lines */
+    .conn-line {
+      fill: none;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .conn-line.temp-error {
+      stroke: var(--error);
+      stroke-dasharray: 6 6;
+      stroke-width: 3.5;
+    }
+
+    .conn-line.c-1 { stroke: var(--data-1); }
+    .conn-line.c-2 { stroke: var(--data-2); }
+    .conn-line.c-3 { stroke: var(--data-3); }
+    .conn-line.c-4 { stroke: var(--data-4); }
+    .conn-line.c-5 { stroke: var(--positive); }
+
+    /* Victory & Review Section */
+    .victory-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      gap: var(--space-lg);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+
+    .victory-panel.visible {
+      display: grid;
+    }
+
+    .victory-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-lg);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .victory-title-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .victory-stars {
+      display: inline-flex;
+      gap: var(--space-xs);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .victory-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+
+    .victory-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+    }
+
+    .v-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .v-metric-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .v-metric-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .victory-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Study Review Grid */
+    .review-section {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .review-heading {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .review-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .review-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .review-word {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      color: var(--primary);
+    }
+
+    .review-zh {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--secondary);
+    }
+
+    .review-def {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .review-ex {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+
+    .source-footer {
+      text-align: left;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-xs);
+    }
+
+    /* Animations */
+    @keyframes matchPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes mismatchShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Responsive Tablet & Mobile */
+    @media (max-width: 900px) {
+      .hud-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .arena-card, .hero-header {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-header, .stage-panel, .arena-card, .victory-panel, .review-section {
+        padding: var(--space-md);
+        border-radius: var(--rounded);
+      }
+      .hud-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+      .stat-card {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .match-columns {
+        column-gap: var(--space-lg);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      }
+      .match-card {
+        padding: var(--space-sm);
+        min-height: 54px;
+      }
+      .term-text { font-size: 0.9375rem; }
+      .def-text { font-size: 0.8125rem; line-height: 1.35; }
+      .speak-btn { width: 28px; height: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="hero-copy">
+        <div class="kicker-row">
+          <span class="badge">Science 4A 單字特訓</span>
+          <span class="badge badge-grape" id="overall-progress-badge">已通關 0 / 14 關 · 0 ★</span>
+        </div>
+        <h1 class="display">科學單字<em>連連看</em>挑戰賽</h1>
+        <p class="subtitle">點選左側英文科學詞彙與右側英文定義進行配對，鍛鍊 W10–W14 植物與無脊椎動物、W15–W20 脊椎動物與身體系統核心單字。</p>
+      </div>
+      <div class="hero-controls">
+        <button type="button" class="btn btn-soft btn-sm" id="btn-toggle-hints" aria-pressed="true" onclick="toggleHints()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="label-hints">中文提示：開</span>
+        </button>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-toggle-sound" aria-pressed="true" onclick="toggleSound()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="label-sound">音效：開</span>
+        </button>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-reset-all" onclick="handleResetProgress(this)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span id="label-reset">重設進度</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Category & Stage Selector -->
+    <section class="stage-panel" aria-label="單元與關卡選擇">
+      <div class="stage-top-row">
+        <div class="segmented" role="tablist" aria-label="單字分類">
+          <button type="button" class="seg-btn" role="tab" id="tab-cat-a" aria-selected="true" onclick="selectCategory('A')">
+            類別 A：W10–W14 植物與無脊椎動物
+          </button>
+          <button type="button" class="seg-btn" role="tab" id="tab-cat-b" aria-selected="false" onclick="selectCategory('B')">
+            類別 B：W15–W20 脊椎動物與身體系統
+          </button>
+        </div>
+        <span class="stage-summary-text" id="category-summary">共 8 關 · 涵蓋植物王國、種子繁殖與無脊椎動物</span>
+      </div>
+      <div class="stage-grid" id="stage-grid"></div>
+    </section>
+
+    <!-- Live Stats HUD -->
+    <section class="hud-grid" aria-label="遊戲即時數據">
+      <div class="stat-card">
+        <div class="stat-label">
+          <span>配對進度</span>
+          <span id="hud-remaining">剩餘 9 組</span>
+        </div>
+        <div class="stat-value-row">
+          <span class="stat-value accent" id="hud-matched">0 / 9</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="hud-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <span>目前得分</span>
+          <span class="combo-pill" id="hud-combo" style="visibility: hidden;">x0 連擊</span>
+        </div>
+        <div class="stat-value-row">
+          <span class="stat-value" id="hud-score">0</span>
+          <span class="stat-sub" id="hud-best-note">最高連擊 0</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <span>準確率與失誤</span>
+        </div>
+        <div class="stat-value-row">
+          <span class="stat-value good" id="hud-accuracy">100%</span>
+          <span class="stat-sub" id="hud-mistakes">失誤 0 次</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <span>挑戰計時</span>
+        </div>
+        <div class="stat-value-row">
+          <span class="stat-value" id="hud-timer">00:00</span>
+          <span class="stat-sub" id="hud-best-time">最佳紀錄 --:--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Matching Arena -->
+    <main class="arena-card" id="arena-section">
+      <div class="arena-toolbar">
+        <div class="stage-heading-group">
+          <h2 class="stage-heading" id="active-stage-title">A1 · 植物的光合與呼吸 (W10)</h2>
+          <p class="stage-instruction" id="active-stage-desc">先點選任一張單字卡或定義卡，再點選對應的配對卡即可連線！</p>
+        </div>
+        <div class="arena-actions">
+          <button type="button" class="btn btn-soft btn-sm" onclick="toggleStudyPreview()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span id="label-study-toggle">單字複習表</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="restartCurrentStage()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <span>重新洗牌</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="feedback-banner" id="feedback-banner" role="status" aria-live="polite">
+        <span id="feedback-text">準備就緒！請從左側選一個英文單字，或從右側選一個英文定義開始配對。</span>
+      </div>
+
+      <div class="board-wrapper" id="board-wrapper">
+        <svg id="connection-svg" class="connection-svg" aria-hidden="true"></svg>
+        <div class="match-columns" id="match-columns">
+          <div class="col-stack col-left" id="col-left">
+            <div class="col-header">
+              <span>單字與提示 Vocabulary</span>
+              <span id="left-col-count">9 題</span>
+            </div>
+            <div class="col-stack" id="left-cards"></div>
+          </div>
+          <div class="col-stack col-right" id="col-right">
+            <div class="col-header">
+              <span>英文定義 English Definition</span>
+              <span>已打亂順序</span>
+            </div>
+            <div class="col-stack" id="right-cards"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Victory Screen (shown on stage clear) -->
+    <section class="victory-panel" id="victory-panel" aria-live="polite">
+      <div class="victory-header">
+        <div class="victory-title-block">
+          <div class="victory-stars" id="victory-stars" aria-label="關卡星等"></div>
+          <h2 class="victory-title" id="victory-title">太棒了！關卡完成</h2>
+          <p class="subtitle" id="victory-subtitle">你已成功配對本關所有科學單字。</p>
+        </div>
+        <div class="victory-metrics">
+          <div class="v-metric">
+            <span class="v-metric-label">完成時間</span>
+            <span class="v-metric-val" id="v-time">00:00</span>
+          </div>
+          <div class="v-metric">
+            <span class="v-metric-label">準確率</span>
+            <span class="v-metric-val" id="v-acc">100%</span>
+          </div>
+          <div class="v-metric">
+            <span class="v-metric-label">關卡得分</span>
+            <span class="v-metric-val" id="v-score">900</span>
+          </div>
+        </div>
+        <div class="victory-actions">
+          <button type="button" class="btn btn-primary" id="btn-next-stage" onclick="goToNextStage()">
+            <span>前往下一關</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="restartCurrentStage()">
+            <span>再玩一次</span>
+          </button>
+        </div>
+      </div>
+      <div id="victory-review-container"></div>
+    </section>
+
+    <!-- Optional Live Study Reference Drawer -->
+    <section class="review-section" id="study-drawer" style="display: none;">
+      <div class="review-header">
+        <h3 class="review-heading" id="study-drawer-title">本關單字與例句複習表</h3>
+        <button type="button" class="btn btn-soft btn-sm" onclick="toggleStudyPreview()">收起複習表</button>
+      </div>
+      <div class="review-grid" id="study-drawer-grid"></div>
+    </section>
+
+    <footer class="source-footer">
+      資料來源：Science 4A（The Plant Kingdom, How Seed Plants Reproduce, Animals without Backbones, Animals with Backbones, Systems in Animals）與 Weeks 10–20 單字講義。
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const STAGES = [
+      // ==================== CATEGORY A: W10-W14 ====================
+      {
+        id: `A1`,
+        category: `A`,
+        code: `A1 · W10`,
+        title: `植物的光合與呼吸`,
+        desc: `植物葉片如何吸收光能、進行光合作用、蒸散與呼吸作用。`,
+        words: [
+          {
+            term: `photosynthesis`,
+            pos: `n.`,
+            zh: `光合作用`,
+            def: `the process by which green plants turn carbon dioxide and water into food using energy from sunlight`,
+            ex: `The basis of photosynthesis is the trapping of light energy from the Sun by chlorophyll.`
+          },
+          {
+            term: `chlorophyll`,
+            pos: `n.`,
+            zh: `葉綠素`,
+            def: `the green substance in plants that takes in light from the sun to help them grow`,
+            ex: `Chlorophyll is a pigment that gives plants their green color.`
+          },
+          {
+            term: `transpiration`,
+            pos: `n.`,
+            zh: `蒸散作用`,
+            def: `the process of water passing out from the surface of a plant or leaf`,
+            ex: `Plants release water through their leaves by transpiration.`
+          },
+          {
+            term: `respiration`,
+            pos: `n.`,
+            zh: `呼吸作用`,
+            def: `the using and releasing of energy in a cell`,
+            ex: `During respiration, cells take in oxygen and give off carbon dioxide and water.`
+          },
+          {
+            term: `stoma (stomata)`,
+            pos: `n.`,
+            zh: `氣孔`,
+            def: `a tiny pore (= hole) in the outer layer of a plant's leaf or stem`,
+            ex: `Smaller stomata mean that plants will absorb less groundwater.`
+          },
+          {
+            term: `sugar`,
+            pos: `n.`,
+            zh: `糖分（葡萄糖）`,
+            def: `glucose that plants make from the energy of the sun`,
+            ex: `Water and carbon dioxide combine to form plant sugars.`
+          },
+          {
+            term: `epidermis`,
+            pos: `n.`,
+            zh: `表皮層`,
+            def: `the thin, protective, outer layer of your skin or a leaf`,
+            ex: `In general, the outer surface of the epidermis is relatively smooth.`
+          },
+          {
+            term: `vein`,
+            pos: `n.`,
+            zh: `葉脈（導管）`,
+            def: `a small tube of a leaf that carries water and sugars`,
+            ex: `Veins carry water from the roots to the stem.`
+          },
+          {
+            term: `ingredient`,
+            pos: `n.`,
+            zh: `原料、成分`,
+            def: `one of the things or qualities that are necessary to make something successful`,
+            ex: `It has all the ingredients of a good mystery story.`
+          }
+        ]
+      },
+      {
+        id: `A2`,
+        category: `A`,
+        code: `A2 · W10`,
+        title: `植物的構造與日常應用`,
+        desc: `認識木質與草質莖、鬚根特徵以及人類食用的植物部位與布料。`,
+        words: [
+          {
+            term: `woody stem`,
+            pos: `n.`,
+            zh: `木質莖`,
+            def: `hard stems that are strong and cannot bend`,
+            ex: `Woody stems are strong and cannot bend.`
+          },
+          {
+            term: `nonwoody`,
+            pos: `adj.`,
+            zh: `非木質的（草質）`,
+            def: `used to describe plants that do not have hard stems`,
+            ex: `Remove the woody part of the stem and finely cut the nonwoody part.`
+          },
+          {
+            term: `fibrous`,
+            pos: `adj.`,
+            zh: `纖維狀的（鬚根）`,
+            def: `made of fibers, or like fiber`,
+            ex: `Grasses have fibrous roots that spread out into the soil.`
+          },
+          {
+            term: `tiny`,
+            pos: `adj.`,
+            zh: `極微小的`,
+            def: `extremely small`,
+            ex: `The print is so tiny, you need a magnifying glass to read it.`
+          },
+          {
+            term: `collect`,
+            pos: `v.`,
+            zh: `收集、採集`,
+            def: `to bring something together from different places or over a period of time`,
+            ex: `We collected dry twigs to start the fire.`
+          },
+          {
+            term: `spinach`,
+            pos: `n.`,
+            zh: `菠菜`,
+            def: `a vegetable with wide, dark green leaves that are eaten cooked or uncooked`,
+            ex: `I bought a bag of chopped, frozen spinach.`
+          },
+          {
+            term: `tomato`,
+            pos: `n.`,
+            zh: `番茄`,
+            def: `a round, red fruit with a lot of seeds, eaten cooked or uncooked as a vegetable`,
+            ex: `Cut the tomato in half and scoop out the seeds.`
+          },
+          {
+            term: `rice`,
+            pos: `n.`,
+            zh: `稻米`,
+            def: `the small seeds of a particular type of grass, cooked, and eaten as food`,
+            ex: `Truckloads of rice have been brought in to the areas affected by drought.`
+          },
+          {
+            term: `denim`,
+            pos: `n.`,
+            zh: `牛仔布（丹寧）`,
+            def: `a thick, strong cotton cloth, often blue in color, used especially for making jeans`,
+            ex: `Leather is very much in fashion this season, as is denim.`
+          }
+        ]
+      },
+      {
+        id: `A3`,
+        category: `A`,
+        code: `A3 · W11`,
+        title: `種子與花的構造`,
+        desc: `探索種子植物的雄蕊、雌蕊、子房與幼苗發芽構造。`,
+        words: [
+          {
+            term: `seed plant`,
+            pos: `n.`,
+            zh: `種子植物`,
+            def: `a plant that produces seeds`,
+            ex: `Most plants we know are seed plants.`
+          },
+          {
+            term: `stamen`,
+            pos: `n.`,
+            zh: `雄蕊`,
+            def: `the male part of a flower, consisting of a thin stem that holds an anther`,
+            ex: `The center of each flower usually has several stamens.`
+          },
+          {
+            term: `pistil`,
+            pos: `n.`,
+            zh: `雌蕊`,
+            def: `the female organs of a flower, which receive the pollen and produce seeds`,
+            ex: `A pistil is a seed-bearing organ of a flowering plant.`
+          },
+          {
+            term: `ovary`,
+            pos: `n.`,
+            zh: `子房`,
+            def: `the part of a plant that produces seeds and stores eggs`,
+            ex: `The ovary in a flower stores eggs.`
+          },
+          {
+            term: `grain`,
+            pos: `n.`,
+            zh: `花粉粒（微粒）`,
+            def: `small structures that contain a flower's male reproductive organ`,
+            ex: `A gust of wind can blow pollen grains from a male cone to a female.`
+          },
+          {
+            term: `germination`,
+            pos: `n.`,
+            zh: `發芽、萌芽`,
+            def: `the process by which a seed starts to grow`,
+            ex: `Keep the seeds in warm, damp conditions to encourage germination.`
+          },
+          {
+            term: `seedling`,
+            pos: `n.`,
+            zh: `幼苗`,
+            def: `a very young plant that has grown from a seed`,
+            ex: `A seedling is the young plant that grows from a seed.`
+          },
+          {
+            term: `bulb`,
+            pos: `n.`,
+            zh: `球莖（鱗莖）`,
+            def: `the round underground part of some plants, like an onion in shape, that grows into a new plant every year`,
+            ex: `A bulb is a stem that grows under the ground.`
+          },
+          {
+            term: `pit`,
+            pos: `n.`,
+            zh: `果核`,
+            def: `a hard shell containing the nut or seed in the middle of some types of fruit`,
+            ex: `A pit is the stone of a fruit or vegetable.`
+          }
+        ]
+      },
+      {
+        id: `A4`,
+        category: `A`,
+        code: `A4 · W11–12`,
+        title: `授粉、受精與生命週期`,
+        desc: `植物如何透過花蜜吸引授粉者、完成受精並將性狀遺傳給下一代。`,
+        words: [
+          {
+            term: `pollination`,
+            pos: `n.`,
+            zh: `授粉作用`,
+            def: `the process that occurs when pollen is moved from the anther to the pistil of a flower`,
+            ex: `Natural pollination may occur by wind.`
+          },
+          {
+            term: `fertilization`,
+            pos: `n.`,
+            zh: `受精作用`,
+            def: `the process that occurs when the male and female sex cells of a flower join together`,
+            ex: `Immediately after fertilization, the cells of the egg divide.`
+          },
+          {
+            term: `nectar`,
+            pos: `n.`,
+            zh: `花蜜`,
+            def: `a sweet liquid that is produced by flowers and collected by bees for making honey`,
+            ex: `Butterflies were sipping nectar from the flowers.`
+          },
+          {
+            term: `reproduction`,
+            pos: `n.`,
+            zh: `繁殖、生殖`,
+            def: `the process of producing babies, young animals or plants`,
+            ex: `They are studying reproduction in shellfish.`
+          },
+          {
+            term: `maturity`,
+            pos: `n.`,
+            zh: `成熟期`,
+            def: `the state of being fully grown or developed`,
+            ex: `The forest will take 100 years to reach maturity.`
+          },
+          {
+            term: `stage`,
+            pos: `n.`,
+            zh: `階段`,
+            def: `a part of an activity or a period of development`,
+            ex: `They did the last stage of their journey on foot.`
+          },
+          {
+            term: `inherit`,
+            pos: `v.`,
+            zh: `遺傳、繼承`,
+            def: `to have qualities, physical features, etc. that are similar to those of your parents`,
+            ex: `He has inherited his mother's patience.`
+          },
+          {
+            term: `trait`,
+            pos: `n.`,
+            zh: `特徵、性狀`,
+            def: `a particular quality in your personality or physical appearance`,
+            ex: `Creativity is a human trait.`
+          },
+          {
+            term: `bear fruit`,
+            pos: `phr. v.`,
+            zh: `結果實`,
+            def: `to produce fruit`,
+            ex: `These trees take a long time to bear fruit.`
+          }
+        ]
+      },
+      {
+        id: `A5`,
+        category: `A`,
+        code: `A5 · W12`,
+        title: `無性生殖與植物類型`,
+        desc: `認識匍匐莖、扦插、塊莖等無性生殖方式，以及針葉樹與藤蔓植物。`,
+        words: [
+          {
+            term: `runner`,
+            pos: `n.`,
+            zh: `匍匐莖`,
+            def: `a plant stem that grows along the ground and puts down roots to form a new plant`,
+            ex: `Some plants, such as strawberries, use runners.`
+          },
+          {
+            term: `cutting`,
+            pos: `n.`,
+            zh: `扦插枝條`,
+            def: `a piece cut off a plant that will be used to grow a new plant`,
+            ex: `A cutting is a part of a plant that has been clipped and can produce a new plant.`
+          },
+          {
+            term: `tuber`,
+            pos: `n.`,
+            zh: `塊莖`,
+            def: `the short, thick, round part of an underground stem or root of some plants, such as potatoes`,
+            ex: `A tuber is a storage part of a plant.`
+          },
+          {
+            term: `conifer`,
+            pos: `n.`,
+            zh: `針葉樹`,
+            def: `a seed plant that has no flowers or fruit`,
+            ex: `Most conifers have male and female cones.`
+          },
+          {
+            term: `palm tree`,
+            pos: `n.`,
+            zh: `棕櫚樹`,
+            def: `a tree that grows in hot countries and has a tall trunk with a mass of long pointed leaves at the top`,
+            ex: `The island has long golden beaches fringed by palm trees.`
+          },
+          {
+            term: `vine`,
+            pos: `n.`,
+            zh: `藤蔓植物`,
+            def: `any climbing plant with long, thin stems`,
+            ex: `A vine is a plant that grows up or over things, especially one which produces grapes.`
+          },
+          {
+            term: `coconut`,
+            pos: `n.`,
+            zh: `椰子`,
+            def: `a large, round fruit with a hard brown shell`,
+            ex: `How do you extract the milk from a coconut?`
+          },
+          {
+            term: `pumpkin`,
+            pos: `n.`,
+            zh: `南瓜`,
+            def: `a large, round vegetable with hard, yellow or orange flesh`,
+            ex: `Beets and pumpkins were eaten steamed as a dessert.`
+          },
+          {
+            term: `sturdy`,
+            pos: `adj.`,
+            zh: `強壯堅固的`,
+            def: `strong and not easily damaged`,
+            ex: `The vehicle is sturdy enough to withstand rough terrain.`
+          }
+        ]
+      },
+      {
+        id: `A6`,
+        category: `A`,
+        code: `A6 · W13–14`,
+        title: `無脊椎動物門類`,
+        desc: `節肢、軟體、刺絲胞、棘皮、甲殼與海綿等無脊椎動物分類。`,
+        words: [
+          {
+            term: `invertebrate`,
+            pos: `n.`,
+            zh: `無脊椎動物`,
+            def: `an animal with no spine`,
+            ex: `Invertebrates, such as worms, are the main diet of these water birds.`
+          },
+          {
+            term: `arthropod`,
+            pos: `n.`,
+            zh: `節肢動物`,
+            def: `an invertebrate with jointed legs, a body that is divided into sections, and an exoskeleton`,
+            ex: `Spiders, crabs, and ants are arthropods.`
+          },
+          {
+            term: `mollusk`,
+            pos: `n.`,
+            zh: `軟體動物`,
+            def: `any animal that has a soft body, no spine, and is often covered with a shell`,
+            ex: `Most mollusks have shells and live in water.`
+          },
+          {
+            term: `cnidarian`,
+            pos: `n.`,
+            zh: `刺絲胞動物`,
+            def: `an animal with armlike parts called tentacles`,
+            ex: `Cnidarians use tentacles to stun prey.`
+          },
+          {
+            term: `echinoderm`,
+            pos: `n.`,
+            zh: `棘皮動物`,
+            def: `a spiny-skinned invertebrate`,
+            ex: `Echinoderms like the starfish live on the sea floor.`
+          },
+          {
+            term: `crustacean`,
+            pos: `n.`,
+            zh: `甲殼類動物`,
+            def: `any of various types of animal that live in water and have a hard outer shell`,
+            ex: `Crustaceans can chew.`
+          },
+          {
+            term: `arachnid`,
+            pos: `n.`,
+            zh: `蛛形綱動物`,
+            def: `any of a group of small animals, similar to insects but with four pairs of legs`,
+            ex: `Arachnids include spiders and scorpions.`
+          },
+          {
+            term: `sponge`,
+            pos: `n.`,
+            zh: `海綿動物`,
+            def: `simple invertebrate animals that live in aquatic habitats`,
+            ex: `Adult sponges do not float or swim.`
+          },
+          {
+            term: `symmetry`,
+            pos: `n.`,
+            zh: `對稱性`,
+            def: `the quality of having parts that match each other around a midpoint or line`,
+            ex: `Symmetry means that parts of the animal's body match up with other parts around a midpoint or line.`
+          }
+        ]
+      },
+      {
+        id: `A7`,
+        category: `A`,
+        code: `A7 · W13–14`,
+        title: `骨骼結構與各類蠕蟲`,
+        desc: `區分外骨骼與內骨骼，以及蜈蚣、蚯蚓、圓蟲、扁蟲與環節動物。`,
+        words: [
+          {
+            term: `exoskeleton`,
+            pos: `n.`,
+            zh: `外骨骼`,
+            def: `a hard outer layer that covers, supports, and protects the body of an invertebrate animal`,
+            ex: `The white shells found on shore are exoskeletons of dead animals.`
+          },
+          {
+            term: `endoskeleton`,
+            pos: `n.`,
+            zh: `內骨骼`,
+            def: `a hard frame that supports the body of a vertebrate animal on the inside`,
+            ex: `Endoskeleton is an internal support structure.`
+          },
+          {
+            term: `tentacle`,
+            pos: `n.`,
+            zh: `觸手`,
+            def: `one of the long, thin parts like arms of some sea animals, used for catching food or moving`,
+            ex: `A cnidarian uses its tentacles to stun prey.`
+          },
+          {
+            term: `centipede`,
+            pos: `n.`,
+            zh: `蜈蚣`,
+            def: `a small, long, thin animal with many legs`,
+            ex: `Centipedes have one pair of legs on each body section.`
+          },
+          {
+            term: `earthworm`,
+            pos: `n.`,
+            zh: `蚯蚓`,
+            def: `a common type of worm that moves through the earth`,
+            ex: `An earthworm is a segmented worm.`
+          },
+          {
+            term: `roundworm`,
+            pos: `n.`,
+            zh: `圓蟲`,
+            def: `any of various types of creature with a round body that can live in people and animals`,
+            ex: `Roundworms have thin bodies with pointed ends.`
+          },
+          {
+            term: `flatworm`,
+            pos: `n.`,
+            zh: `扁蟲`,
+            def: `a creature with a flat body that can live inside the bodies of people and animals`,
+            ex: `Most flatworms are harmless.`
+          },
+          {
+            term: `segmented worm`,
+            pos: `n.`,
+            zh: `環節動物`,
+            def: `worms with bodies divided into identical segments`,
+            ex: `Most segmented worms live on land.`
+          },
+          {
+            term: `nematode`,
+            pos: `n.`,
+            zh: `線蟲（無分節）`,
+            def: `a thin worm that is not divided into sections`,
+            ex: `Most nematodes feed on bacteria, fungi, or other microscopic creatures.`
+          }
+        ]
+      },
+      {
+        id: `A8`,
+        category: `A`,
+        code: `A8 · W13–14`,
+        title: `海洋與代表物種`,
+        desc: `珊瑚、牡蠣、烏賊、章魚、蝦、螳螂與渦蟲等常見代表生物。`,
+        words: [
+          {
+            term: `coral`,
+            pos: `n.`,
+            zh: `珊瑚`,
+            def: `a substance like rock, formed in the sea by groups of particular types of small animal`,
+            ex: `Deep-sea trawlers were accused of systematically destroying the corals.`
+          },
+          {
+            term: `oyster`,
+            pos: `n.`,
+            zh: `牡蠣`,
+            def: `a large flat sea creature that lives in a shell`,
+            ex: `Oysters are mollusks that are attached to one place.`
+          },
+          {
+            term: `squid`,
+            pos: `n.`,
+            zh: `烏賊、花枝`,
+            def: `a sea creature with a long body and ten arms situated around the mouth`,
+            ex: `The fishermen caught lobsters and squid.`
+          },
+          {
+            term: `octopus`,
+            pos: `n.`,
+            zh: `章魚`,
+            def: `a sea creature with a soft, oval body and eight tentacles`,
+            ex: `Many studies have proven that octopuses are intelligent.`
+          },
+          {
+            term: `shrimp`,
+            pos: `n.`,
+            zh: `蝦`,
+            def: `a very small sea creature similar to a prawn but smaller`,
+            ex: `Shrimps are crustaceans.`
+          },
+          {
+            term: `praying mantis`,
+            pos: `n.`,
+            zh: `螳螂`,
+            def: `a large, green insect that eats other insects and can turn its head from side to side`,
+            ex: `He caught a praying mantis during his field trip.`
+          },
+          {
+            term: `planarian`,
+            pos: `n.`,
+            zh: `渦蟲`,
+            def: `a type of free-living flatworms`,
+            ex: `Planarians are tiny googly-eyed flatworms with an uncanny ability.`
+          },
+          {
+            term: `identical`,
+            pos: `adj.`,
+            zh: `完全相同的`,
+            def: `exactly the same, or very similar`,
+            ex: `The measurements of both rooms were identical.`
+          },
+          {
+            term: `vertebrate`,
+            pos: `n.`,
+            zh: `脊椎動物`,
+            def: `an animal that has a spine`,
+            ex: `There are more invertebrates than vertebrates on earth.`
+          }
+        ]
+      },
+
+      // ==================== CATEGORY B: W15-W20 ====================
+      {
+        id: `B1`,
+        category: `B`,
+        code: `B1 · W15–16`,
+        title: `脊椎動物與恆溫／變溫`,
+        desc: `脊椎動物的定義、恆溫與變溫差別，以及哺乳類、兩棲類、爬蟲類與鳥類。`,
+        words: [
+          {
+            term: `vertebrate`,
+            pos: `n.`,
+            zh: `脊椎動物`,
+            def: `an animal that has a spine`,
+            ex: `There are more invertebrates than vertebrates on earth.`
+          },
+          {
+            term: `backbone`,
+            pos: `n.`,
+            zh: `脊椎（背骨）`,
+            def: `the line of bones down the center of the back that provides support for the body`,
+            ex: `She felt the pain in her backbone after carrying the heavy box.`
+          },
+          {
+            term: `warm-blooded`,
+            pos: `adj.`,
+            zh: `恆溫的（溫血）`,
+            def: `having a body temperature that stays the same and does not change with the environment`,
+            ex: `Animals that are warm-blooded do not change their body temperature much.`
+          },
+          {
+            term: `cold-blooded`,
+            pos: `adj.`,
+            zh: `變溫的（冷血）`,
+            def: `used to describe animals that control their body heat by taking in heat from the outside`,
+            ex: `Cold-blooded animals cannot keep constant body temperatures.`
+          },
+          {
+            term: `mammal`,
+            pos: `n.`,
+            zh: `哺乳動物`,
+            def: `any animal of which the female feeds her young on milk from her own body`,
+            ex: `A mammal is a warm-blooded vertebrate with fur or hair.`
+          },
+          {
+            term: `amphibian`,
+            pos: `n.`,
+            zh: `兩棲動物`,
+            def: `any animal that can live both on land and in water`,
+            ex: `Frogs and toads are amphibians.`
+          },
+          {
+            term: `reptile`,
+            pos: `n.`,
+            zh: `爬蟲類動物`,
+            def: `any animal that has cold blood and skin covered in scales, and that lays eggs`,
+            ex: `Snakes, lizards, and crocodiles are reptiles.`
+          },
+          {
+            term: `bird`,
+            pos: `n.`,
+            zh: `鳥類`,
+            def: `an animal with feathers and wings, usually able to fly`,
+            ex: `Birds are vertebrates with feathers.`
+          },
+          {
+            term: `support`,
+            pos: `v.`,
+            zh: `支撐`,
+            def: `to hold something firmly or carry its weight`,
+            ex: `The church dome is supported by marble pillars.`
+          }
+        ]
+      },
+      {
+        id: `B2`,
+        category: `B`,
+        code: `B2 · W16`,
+        title: `魚類與身體適應特徵`,
+        desc: `硬骨魚、軟骨魚、無顎魚，以及潮濕皮膚、防水鱗片與中空骨骼等適應。`,
+        words: [
+          {
+            term: `tuna`,
+            pos: `n.`,
+            zh: `鮪魚`,
+            def: `a large fish that lives in warm seas`,
+            ex: `Tuna and goldfish are bony fish.`
+          },
+          {
+            term: `lamprey`,
+            pos: `n.`,
+            zh: `七鰓鰻（無顎魚）`,
+            def: `a long, snake-like fish that uses its sucking mouth to feed off the blood of other animals`,
+            ex: `Lampreys are jawless fish with boneless mouths.`
+          },
+          {
+            term: `ray`,
+            pos: `n.`,
+            zh: `魟魚`,
+            def: `a large, flat sea fish with a long, narrow tail`,
+            ex: `Cartilaginous fish include sharks and rays.`
+          },
+          {
+            term: `tadpole`,
+            pos: `n.`,
+            zh: `蝌蚪`,
+            def: `a small, black creature with a large head and long tail that lives in water and develops into a frog or toad`,
+            ex: `Frog eggs hatch into tadpoles.`
+          },
+          {
+            term: `cartilage`,
+            pos: `n.`,
+            zh: `軟骨`,
+            def: `a type of strong tissue found in humans in the joints, nose, throat, and ears`,
+            ex: `Cartilage is the same material that is in your outer ears or the tip of your nose.`
+          },
+          {
+            term: `moist`,
+            pos: `adj.`,
+            zh: `潮濕的`,
+            def: `slightly wet, especially in a good way`,
+            ex: `Keep the soil in the pot moist, but not too wet.`
+          },
+          {
+            term: `waterproof`,
+            pos: `adj.`,
+            zh: `防水的`,
+            def: `not allowing water to go through`,
+            ex: `This coat isn't waterproof, but it is showerproof.`
+          },
+          {
+            term: `hollow`,
+            pos: `adj.`,
+            zh: `中空的`,
+            def: `having a hole or empty space inside`,
+            ex: `The hollow chocolate egg held a diamond ring.`
+          }
+        ]
+      },
+      {
+        id: `B3`,
+        category: `B`,
+        code: `B3 · W16–19`,
+        title: `動物育幼與特殊構造`,
+        desc: `動物的後代、哺乳乳汁、軟骨與彈性卵殼，以及懶猴與鴕鳥等動物。`,
+        words: [
+          {
+            term: `offspring`,
+            pos: `n.`,
+            zh: `後代、子代`,
+            def: `the young of an animal or plant`,
+            ex: `Tom's sister came over with all her offspring.`
+          },
+          {
+            term: `milk`,
+            pos: `n.`,
+            zh: `乳汁`,
+            def: `the white liquid produced by women and other female mammals as food for their young`,
+            ex: `Antibodies from the mother's milk line the baby's intestines and prevent infection.`
+          },
+          {
+            term: `loris`,
+            pos: `n.`,
+            zh: `懶猴`,
+            def: `a small mammal that lives in trees in the forests of south and southeast Asia and is active at night`,
+            ex: `The loris is a shy, nocturnal primate with huge eyes.`
+          },
+          {
+            term: `clawed`,
+            pos: `adj.`,
+            zh: `有爪子的`,
+            def: `used to describe creatures with claws`,
+            ex: `She drew a small clawed creature.`
+          },
+          {
+            term: `cartilaginous`,
+            pos: `adj.`,
+            zh: `軟骨的`,
+            def: `relating to or consisting of cartilage`,
+            ex: `He suffered from cartilaginous pain in the knee.`
+          },
+          {
+            term: `rubbery`,
+            pos: `adj.`,
+            zh: `像橡膠有彈性的`,
+            def: `feeling or bending like rubber`,
+            ex: `If you cook it for too long it will have a rubbery texture.`
+          },
+          {
+            term: `ostrich`,
+            pos: `n.`,
+            zh: `鴕鳥`,
+            def: `a large, powerful African bird that can run very fast but cannot fly`,
+            ex: `I bought a hat with a flowing ostrich feather.`
+          },
+          {
+            term: `wriggle`,
+            pos: `v.`,
+            zh: `蠕動、扭動`,
+            def: `to twist your body, or move part of your body, with small, quick movements`,
+            ex: `A large worm wriggled in the freshly dug earth.`
+          }
+        ]
+      },
+      {
+        id: `B4`,
+        category: `B`,
+        code: `B4 · W19–20`,
+        title: `骨骼、肌肉與消化系統`,
+        desc: `支撐與運動的骨骼與肌肉系統，以及分解食物吸收養分的消化器官。`,
+        words: [
+          {
+            term: `skeletal system`,
+            pos: `n.`,
+            zh: `骨骼系統`,
+            def: `an organ system made up of bones that support the body`,
+            ex: `A vertebrate's bones make up its skeletal system.`
+          },
+          {
+            term: `muscular system`,
+            pos: `n.`,
+            zh: `肌肉系統`,
+            def: `an organ system made up of muscles that help the body move`,
+            ex: `The muscular system permits movement of the body, maintains posture, and circulates blood.`
+          },
+          {
+            term: `muscle`,
+            pos: `n.`,
+            zh: `肌肉`,
+            def: `one of many tissues in the body that can tighten and relax to produce movement`,
+            ex: `These exercises build muscle and increase stamina.`
+          },
+          {
+            term: `digestive system`,
+            pos: `n.`,
+            zh: `消化系統`,
+            def: `an organ system that breaks down food for fuel`,
+            ex: `Your digestive system helps you digest and absorb nutrition from your food.`
+          },
+          {
+            term: `digestive juice`,
+            pos: `n.`,
+            zh: `消化液`,
+            def: `liquids made by your body that help break down food into tiny, useful pieces called nutrients`,
+            ex: `The stomach has a layer of slime that protects it against its own digestive juices.`
+          },
+          {
+            term: `stomach`,
+            pos: `n.`,
+            zh: `胃`,
+            def: `an organ in the body where food is digested`,
+            ex: `You shouldn't go to school on an empty stomach.`
+          },
+          {
+            term: `churn`,
+            pos: `v.`,
+            zh: `劇烈攪動`,
+            def: `to move something, especially a liquid, with great force`,
+            ex: `The stomach churns and mixes food.`
+          },
+          {
+            term: `liver`,
+            pos: `n.`,
+            zh: `肝臟`,
+            def: `an organ in the body near the stomach that cleans the blood`,
+            ex: `It started off as cancer of the liver but it spread to other areas of the body.`
+          },
+          {
+            term: `earthworm`,
+            pos: `n.`,
+            zh: `蚯蚓`,
+            def: `a common type of worm that moves through the earth`,
+            ex: `An earthworm is a segmented worm.`
+          }
+        ]
+      },
+      {
+        id: `B5`,
+        category: `B`,
+        code: `B5 · W19–20`,
+        title: `神經系統、感官與皮膚`,
+        desc: `大腦、脊髓、神經與感覺器官如何偵測環境變化，以及皮膚排汗功能。`,
+        words: [
+          {
+            term: `nervous system`,
+            pos: `n.`,
+            zh: `神經系統`,
+            def: `a set of organs that uses information from the senses to control all body systems`,
+            ex: `The master control system of the body is the nervous system.`
+          },
+          {
+            term: `nerve`,
+            pos: `n.`,
+            zh: `神經`,
+            def: `one of the parts of the body that carries messages to and from the brain and other parts of the body`,
+            ex: `Nerves give you the sense of touch and let you feel heat and pain.`
+          },
+          {
+            term: `brain`,
+            pos: `n.`,
+            zh: `大腦`,
+            def: `the organ inside the head that controls thought, memory, feelings, and activity`,
+            ex: `His wife died from a brain tumor.`
+          },
+          {
+            term: `spinal cord`,
+            pos: `n.`,
+            zh: `脊髓`,
+            def: `the set of nerves inside the spine that connect the brain to other nerves in the body`,
+            ex: `The nervous systems of vertebrates consist of a brain, spinal cord, nerves, and sense organs.`
+          },
+          {
+            term: `sense organ`,
+            pos: `n.`,
+            zh: `感覺器官`,
+            def: `a part of the body that takes in information and sends it to the brain`,
+            ex: `Your ears, eyes, tongue, nose, and skin are your sense organs.`
+          },
+          {
+            term: `detect`,
+            pos: `v.`,
+            zh: `偵測、察覺`,
+            def: `to notice or to discover`,
+            ex: `Animals use senses to detect changes in their surroundings.`
+          },
+          {
+            term: `scattered`,
+            pos: `adj.`,
+            zh: `分散的`,
+            def: `covering a wide area`,
+            ex: `A sponge has only a few scattered nerve cells.`
+          },
+          {
+            term: `skin`,
+            pos: `n.`,
+            zh: `皮膚`,
+            def: `the natural outer layer that covers a person, animal, fruit, etc.`,
+            ex: `As the skin grows older it loses its elasticity.`
+          },
+          {
+            term: `sweat`,
+            pos: `v.`,
+            zh: `流汗`,
+            def: `to give off a liquid through the skin`,
+            ex: `The skin sweats to remove excess minerals.`
+          }
+        ]
+      },
+      {
+        id: `B6`,
+        category: `B`,
+        code: `B6 · W19–20`,
+        title: `循環、呼吸與排泄系統`,
+        desc: `心臟腔室、血管血液循環、氣體交換以及腎臟與膀胱的排泄功能。`,
+        words: [
+          {
+            term: `circulatory system`,
+            pos: `n.`,
+            zh: `循環系統`,
+            def: `an organ system that moves blood throughout the body`,
+            ex: `The heart, blood, and blood vessels are organs that make up an animal's circulatory system.`
+          },
+          {
+            term: `respiratory system`,
+            pos: `n.`,
+            zh: `呼吸系統`,
+            def: `an organ system that brings oxygen to body cells and removes waste gas`,
+            ex: `An animal gets the oxygen it needs to live through the respiratory system.`
+          },
+          {
+            term: `excretory system`,
+            pos: `n.`,
+            zh: `排泄系統`,
+            def: `an organ system that removes wastes from the body`,
+            ex: `The excretory system removes wastes from the body.`
+          },
+          {
+            term: `heart`,
+            pos: `n.`,
+            zh: `心臟`,
+            def: `an organ in your chest that sends the blood around your body`,
+            ex: `I could feel my heart pounding as I went on stage to collect the prize.`
+          },
+          {
+            term: `chamber`,
+            pos: `n.`,
+            zh: `心室、腔室`,
+            def: `a closed space in a machine, plant, or body`,
+            ex: `Mammals and birds have four chambers in their hearts.`
+          },
+          {
+            term: `blood`,
+            pos: `n.`,
+            zh: `血液`,
+            def: `the red liquid tissue which flows through the body`,
+            ex: `Blood carries oxygen and other substances that the body needs.`
+          },
+          {
+            term: `blood vessel`,
+            pos: `n.`,
+            zh: `血管`,
+            def: `any of the tubes through which blood flows in the body`,
+            ex: `Blood vessels carry oxygen-rich blood throughout your body.`
+          },
+          {
+            term: `exchange`,
+            pos: `v.`,
+            zh: `交換（氣體）`,
+            def: `to give something to and receive something from another`,
+            ex: `Some animals use organs such as gills or lungs to exchange gases with the water or the air.`
+          },
+          {
+            term: `kidney`,
+            pos: `n.`,
+            zh: `腎臟`,
+            def: `either of a pair of small organs in the body that remove waste from the blood to produce urine`,
+            ex: `The kidneys filter the blood and take out waste.`
+          },
+          {
+            term: `bladder`,
+            pos: `n.`,
+            zh: `膀胱`,
+            def: `an organ, like a bag, inside the body where urine is stored before it leaves the body`,
+            ex: `The bladder stores liquid waste for our body.`
+          }
+        ]
+      }
+    ];
+
+    // ==================== GAME STATE ====================
+    let appState = {
+      activeCategory: `A`,
+      activeStageId: `A1`,
+      showHints: true,
+      soundEnabled: true,
+      progress: {} // stageId -> { stars, bestTime, bestAcc, bestScore }
+    };
+
+    let roundState = {
+      leftItems: [],
+      rightItems: [],
+      selectedLeftIdx: null,
+      selectedRightIdx: null,
+      matchedPairs: [], // array of { leftIdx, rightIdx, colorClass }
+      isLocked: false,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      mistakes: 0,
+      attempts: 0,
+      elapsedSec: 0,
+      timerId: null,
+      timerStarted: false,
+      studyOpen: false
+    };
+
+    let audioCtx = null;
+
+    // ==================== WEB AUDIO SYNTHESIS ====================
+    function getAudioCtx() {
+      if (!appState.soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === `suspended`) {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, delay, gainVal) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || `sine`;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(gainVal || 0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playSfxSelect() {
+      playTone(580, 0.08, `triangle`, 0, 0.09);
+    }
+
+    function playSfxMatch(combo) {
+      const boost = Math.min(combo, 6) * 32;
+      playTone(523.25 + boost, 0.14, `sine`, 0, 0.12);
+      playTone(659.25 + boost, 0.18, `sine`, 0.07, 0.12);
+    }
+
+    function playSfxMismatch() {
+      playTone(210, 0.14, `sawtooth`, 0, 0.07);
+      playTone(170, 0.18, `sawtooth`, 0.09, 0.07);
+    }
+
+    function playSfxVictory() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, idx) => {
+        playTone(n, 0.24, `triangle`, idx * 0.09, 0.13);
+      });
+    }
+
+    function speakWord(event, text) {
+      if (event) event.stopPropagation();
+      if (!(`speechSynthesis` in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `en-US`;
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore speech synthesis errors in restricted environments
+      }
+    }
+
+    // ==================== HELPERS ====================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      const mm = m < 10 ? `0${m}` : `${m}`;
+      const ss = s < 10 ? `0${s}` : `${s}`;
+      return `${mm}:${ss}`;
+    }
+
+    function getActiveStage() {
+      return STAGES.find((s) => s.id === appState.activeStageId) || STAGES[0];
+    }
+
+    function computeAccuracy(matchedCount, attempts) {
+      if (attempts <= 0) return 100;
+      return Math.round((matchedCount / attempts) * 100);
+    }
+
+    function renderStarsHTML(count) {
+      let html = ``;
+      for (let i = 1; i <= 3; i++) {
+        if (i <= count) {
+          html += `<span class="star-filled" aria-hidden="true">★</span>`;
+        } else {
+          html += `<span class="star-empty" aria-hidden="true">★</span>`;
+        }
+      }
+      return html;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient persistence errors
+        }
+      }
+    }
+
+    // ==================== UI CONTROLS (HOISTED) ====================
+    function selectCategory(cat) {
+      appState.activeCategory = cat;
+      const firstStage = STAGES.find((s) => s.category === cat);
+      if (firstStage) {
+        appState.activeStageId = firstStage.id;
+      }
+      renderCategoryAndStages();
+      startStage(appState.activeStageId);
+      persistState();
+    }
+
+    function selectStage(stageId) {
+      const found = STAGES.find((s) => s.id === stageId);
+      if (!found) return;
+      appState.activeCategory = found.category;
+      appState.activeStageId = found.id;
+      renderCategoryAndStages();
+      startStage(found.id);
+      persistState();
+    }
+
+    function toggleHints() {
+      appState.showHints = !appState.showHints;
+      applyPreferenceUI();
+      persistState();
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      applyPreferenceUI();
+      if (appState.soundEnabled) playSfxSelect();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-arm`);
+        const lbl = document.getElementById(`label-reset`);
+        if (lbl) lbl.textContent = `再點一次確定重設`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-arm`);
+            if (lbl) lbl.textContent = `重設進度`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-arm`);
+      const lbl = document.getElementById(`label-reset`);
+      if (lbl) lbl.textContent = `重設進度`;
+      appState.progress = {};
+      renderCategoryAndStages();
+      renderOverallProgress();
+      restartCurrentStage();
+      persistState();
+    }
+
+    function restartCurrentStage() {
+      startStage(appState.activeStageId);
+    }
+
+    function goToNextStage() {
+      const idx = STAGES.findIndex((s) => s.id === appState.activeStageId);
+      const next = STAGES[(idx + 1) % STAGES.length];
+      if (next) {
+        selectStage(next.id);
+        const arena = document.getElementById(`arena-section`);
+        if (arena) arena.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleStudyPreview() {
+      roundState.studyOpen = !roundState.studyOpen;
+      const drawer = document.getElementById(`study-drawer`);
+      const lbl = document.getElementById(`label-study-toggle`);
+      if (drawer) {
+        drawer.style.display = roundState.studyOpen ? `grid` : `none`;
+        if (roundState.studyOpen) {
+          renderStudyDrawer();
+          drawer.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+        }
+      }
+      if (lbl) {
+        lbl.textContent = roundState.studyOpen ? `隱藏複習表` : `單字複習表`;
+      }
+    }
+
+    // ==================== RENDERING ====================
+    function applyPreferenceUI() {
+      const hintBtn = document.getElementById(`btn-toggle-hints`);
+      const hintLbl = document.getElementById(`label-hints`);
+      const board = document.getElementById(`board-wrapper`);
+      if (hintBtn) hintBtn.setAttribute(`aria-pressed`, String(appState.showHints));
+      if (hintLbl) hintLbl.textContent = appState.showHints ? `中文提示：開` : `中文提示：關`;
+      if (board) {
+        if (appState.showHints) {
+          board.classList.remove(`hints-hidden`);
+        } else {
+          board.classList.add(`hints-hidden`);
+        }
+      }
+
+      const soundBtn = document.getElementById(`btn-toggle-sound`);
+      const soundLbl = document.getElementById(`label-sound`);
+      if (soundBtn) soundBtn.setAttribute(`aria-pressed`, String(appState.soundEnabled));
+      if (soundLbl) soundLbl.textContent = appState.soundEnabled ? `音效：開` : `音效：關`;
+    }
+
+    function renderOverallProgress() {
+      const badge = document.getElementById(`overall-progress-badge`);
+      if (!badge) return;
+      let clearedCount = 0;
+      let totalStars = 0;
+      STAGES.forEach((s) => {
+        const rec = appState.progress[s.id];
+        if (rec && rec.stars > 0) {
+          clearedCount++;
+          totalStars += rec.stars;
+        }
+      });
+      badge.textContent = `已通關 ${clearedCount} / ${STAGES.length} 關 · ${totalStars} ★`;
+    }
+
+    function renderCategoryAndStages() {
+      const tabA = document.getElementById(`tab-cat-a`);
+      const tabB = document.getElementById(`tab-cat-b`);
+      const summary = document.getElementById(`category-summary`);
+      const grid = document.getElementById(`stage-grid`);
+
+      if (tabA) tabA.setAttribute(`aria-selected`, String(appState.activeCategory === `A`));
+      if (tabB) tabB.setAttribute(`aria-selected`, String(appState.activeCategory === `B`));
+
+      const stagesInCat = STAGES.filter((s) => s.category === appState.activeCategory);
+      if (summary) {
+        summary.textContent = appState.activeCategory === `A`
+          ? `共 ${stagesInCat.length} 關 · 涵蓋植物王國、種子繁殖與無脊椎動物`
+          : `共 ${stagesInCat.length} 關 · 涵蓋脊椎動物分類與動物身體系統`;
+      }
+
+      if (!grid) return;
+      grid.innerHTML = stagesInCat.map((s) => {
+        const rec = appState.progress[s.id];
+        const isActive = s.id === appState.activeStageId;
+        const isCleared = Boolean(rec && rec.stars > 0);
+        const stars = rec ? rec.stars : 0;
+        const metaText = rec
+          ? `${s.words.length} 題 · 最佳 ${rec.bestAcc}% (${formatTime(rec.bestTime)})`
+          : `${s.words.length} 組單字配對`;
+        return `
+          <button type="button"
+                  class="stage-chip ${isActive ? `active` : ``} ${isCleared ? `cleared` : ``}"
+                  onclick="selectStage('${s.id}')">
+            <div class="stage-chip-head">
+              <span class="stage-code">${s.code}</span>
+              <span class="stage-stars" aria-label="獲得 ${stars} 顆星">${renderStarsHTML(stars)}</span>
+            </div>
+            <span class="stage-name">${s.title}</span>
+            <span class="stage-meta">${metaText}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function startStage(stageId) {
+      stopTimer();
+      const stage = STAGES.find((s) => s.id === stageId) || STAGES[0];
+      appState.activeStageId = stage.id;
+
+      // Shuffle left and right independently
+      const indexedWords = stage.words.map((w, i) => ({ ...w, pairId: i }));
+      roundState.leftItems = shuffleArray(indexedWords);
+      roundState.rightItems = shuffleArray(indexedWords);
+      roundState.selectedLeftIdx = null;
+      roundState.selectedRightIdx = null;
+      roundState.matchedPairs = [];
+      roundState.isLocked = false;
+      roundState.score = 0;
+      roundState.combo = 0;
+      roundState.maxCombo = 0;
+      roundState.mistakes = 0;
+      roundState.attempts = 0;
+      roundState.elapsedSec = 0;
+      roundState.timerStarted = false;
+
+      const titleEl = document.getElementById(`active-stage-title`);
+      const descEl = document.getElementById(`active-stage-desc`);
+      const leftCountEl = document.getElementById(`left-col-count`);
+      const victoryEl = document.getElementById(`victory-panel`);
+      if (titleEl) titleEl.textContent = `${stage.code} · ${stage.title}`;
+      if (descEl) descEl.textContent = stage.desc;
+      if (leftCountEl) leftCountEl.textContent = `${stage.words.length} 題`;
+      if (victoryEl) victoryEl.classList.remove(`visible`);
+
+      setFeedback(`準備就緒！點選左側單字或右側定義開始配對。`, ``);
+      renderBoard();
+      updateHUD();
+      if (roundState.studyOpen) renderStudyDrawer();
+      setTimeout(redrawConnections, 40);
+    }
+
+    function renderBoard() {
+      const leftBox = document.getElementById(`left-cards`);
+      const rightBox = document.getElementById(`right-cards`);
+      if (!leftBox || !rightBox) return;
+
+      leftBox.innerHTML = roundState.leftItems.map((item, idx) => `
+        <button type="button"
+                class="match-card"
+                id="left-card-${idx}"
+                data-idx="${idx}"
+                onclick="handleLeftClick(${idx})">
+          <div class="card-body">
+            <div class="term-row">
+              <span class="term-text">${item.term}</span>
+              <span class="pos-pill">${item.pos}</span>
+            </div>
+            <span class="hint-text">${item.zh}</span>
+          </div>
+          <div class="card-actions-right">
+            <span class="speak-btn" role="button" tabindex="0" aria-label="朗讀 ${item.term}"
+                  onclick="speakWord(event, '${item.term.replace(/'/g, ``)}')"
+                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();speakWord(event,'${item.term.replace(/'/g, ``)}');}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </span>
+            <span class="solved-check" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+          </div>
+          <span class="anchor-dot" aria-hidden="true"></span>
+        </button>
+      `).join(``);
+
+      rightBox.innerHTML = roundState.rightItems.map((item, idx) => `
+        <button type="button"
+                class="match-card"
+                id="right-card-${idx}"
+                data-idx="${idx}"
+                onclick="handleRightClick(${idx})">
+          <span class="anchor-dot" aria-hidden="true"></span>
+          <div class="card-body">
+            <span class="def-text">${item.def}</span>
+          </div>
+          <span class="solved-check" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+        </button>
+      `).join(``);
+    }
+
+    function setFeedback(text, toneClass) {
+      const banner = document.getElementById(`feedback-banner`);
+      const textEl = document.getElementById(`feedback-text`);
+      if (textEl) textEl.textContent = text;
+      if (banner) {
+        banner.classList.remove(`is-match`, `is-error`, `is-select`);
+        if (toneClass) banner.classList.add(toneClass);
+      }
+    }
+
+    function ensureTimerRunning() {
+      if (roundState.timerStarted) return;
+      roundState.timerStarted = true;
+      roundState.timerId = setInterval(() => {
+        roundState.elapsedSec++;
+        const tEl = document.getElementById(`hud-timer`);
+        if (tEl) tEl.textContent = formatTime(roundState.elapsedSec);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (roundState.timerId) {
+        clearInterval(roundState.timerId);
+        roundState.timerId = null;
+      }
+    }
+
+    function updateHUD() {
+      const stage = getActiveStage();
+      const total = stage.words.length;
+      const matched = roundState.matchedPairs.length;
+      const remaining = total - matched;
+      const pct = total > 0 ? Math.round((matched / total) * 100) : 0;
+      const acc = computeAccuracy(matched, roundState.attempts);
+
+      const matchedEl = document.getElementById(`hud-matched`);
+      const remainEl = document.getElementById(`hud-remaining`);
+      const barEl = document.getElementById(`hud-progress-bar`);
+      const scoreEl = document.getElementById(`hud-score`);
+      const comboEl = document.getElementById(`hud-combo`);
+      const bestNoteEl = document.getElementById(`hud-best-note`);
+      const accEl = document.getElementById(`hud-accuracy`);
+      const misEl = document.getElementById(`hud-mistakes`);
+      const timerEl = document.getElementById(`hud-timer`);
+      const bestTimeEl = document.getElementById(`hud-best-time`);
+
+      if (matchedEl) matchedEl.textContent = `${matched} / ${total}`;
+      if (remainEl) remainEl.textContent = `剩餘 ${remaining} 組`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (scoreEl) scoreEl.textContent = String(roundState.score);
+      if (comboEl) {
+        if (roundState.combo >= 2) {
+          comboEl.style.visibility = `visible`;
+          comboEl.textContent = `x${roundState.combo} 連擊`;
+        } else {
+          comboEl.style.visibility = `hidden`;
+        }
+      }
+      if (bestNoteEl) bestNoteEl.textContent = `最高連擊 ${roundState.maxCombo}`;
+      if (accEl) accEl.textContent = `${acc}%`;
+      if (misEl) misEl.textContent = `失誤 ${roundState.mistakes} 次`;
+      if (timerEl) timerEl.textContent = formatTime(roundState.elapsedSec);
+
+      const rec = appState.progress[stage.id];
+      if (bestTimeEl) {
+        bestTimeEl.textContent = rec ? `最佳紀錄 ${formatTime(rec.bestTime)}` : `最佳紀錄 --:--`;
+      }
+    }
+
+    // ==================== MATCHING MECHANICS ====================
+    function isLeftMatched(idx) {
+      return roundState.matchedPairs.some((p) => p.leftIdx === idx);
+    }
+
+    function isRightMatched(idx) {
+      return roundState.matchedPairs.some((p) => p.rightIdx === idx);
+    }
+
+    function handleLeftClick(idx) {
+      if (roundState.isLocked || isLeftMatched(idx)) return;
+      ensureTimerRunning();
+
+      const prevIdx = roundState.selectedLeftIdx;
+      if (prevIdx !== null) {
+        const prevCard = document.getElementById(`left-card-${prevIdx}`);
+        if (prevCard) prevCard.classList.remove(`selected`);
+      }
+
+      if (prevIdx === idx) {
+        roundState.selectedLeftIdx = null;
+        setFeedback(`已取消選取，請繼續選擇配對卡片。`, ``);
+        return;
+      }
+
+      roundState.selectedLeftIdx = idx;
+      const curCard = document.getElementById(`left-card-${idx}`);
+      if (curCard) curCard.classList.add(`selected`);
+      playSfxSelect();
+
+      if (roundState.selectedRightIdx !== null) {
+        evaluatePair();
+      } else {
+        const item = roundState.leftItems[idx];
+        setFeedback(`已選取「${item.term}」— 請點選右側對應的英文定義。`, `is-select`);
+      }
+    }
+
+    function handleRightClick(idx) {
+      if (roundState.isLocked || isRightMatched(idx)) return;
+      ensureTimerRunning();
+
+      const prevIdx = roundState.selectedRightIdx;
+      if (prevIdx !== null) {
+        const prevCard = document.getElementById(`right-card-${prevIdx}`);
+        if (prevCard) prevCard.classList.remove(`selected`);
+      }
+
+      if (prevIdx === idx) {
+        roundState.selectedRightIdx = null;
+        setFeedback(`已取消選取，請繼續選擇配對卡片。`, ``);
+        return;
+      }
+
+      roundState.selectedRightIdx = idx;
+      const curCard = document.getElementById(`right-card-${idx}`);
+      if (curCard) curCard.classList.add(`selected`);
+      playSfxSelect();
+
+      if (roundState.selectedLeftIdx !== null) {
+        evaluatePair();
+      } else {
+        setFeedback(`已選取定義卡 — 請點選左側對應的英文單字。`, `is-select`);
+      }
+    }
+
+    function evaluatePair() {
+      const lIdx = roundState.selectedLeftIdx;
+      const rIdx = roundState.selectedRightIdx;
+      if (lIdx === null || rIdx === null) return;
+
+      const leftItem = roundState.leftItems[lIdx];
+      const rightItem = roundState.rightItems[rIdx];
+      const leftCard = document.getElementById(`left-card-${lIdx}`);
+      const rightCard = document.getElementById(`right-card-${rIdx}`);
+
+      roundState.attempts++;
+
+      if (leftItem.pairId === rightItem.pairId) {
+        // Match!
+        roundState.combo++;
+        if (roundState.combo > roundState.maxCombo) {
+          roundState.maxCombo = roundState.combo;
+        }
+        const bonus = (roundState.combo - 1) * 20;
+        roundState.score += 100 + bonus;
+
+        const colorClasses = [`c-1`, `c-2`, `c-3`, `c-4`, `c-5`];
+        const colorClass = colorClasses[roundState.matchedPairs.length % colorClasses.length];
+        roundState.matchedPairs.push({ leftIdx: lIdx, rightIdx: rIdx, colorClass });
+
+        if (leftCard) {
+          leftCard.classList.remove(`selected`);
+          leftCard.classList.add(`matched`);
+          leftCard.disabled = true;
+        }
+        if (rightCard) {
+          rightCard.classList.remove(`selected`);
+          rightCard.classList.add(`matched`);
+          rightCard.disabled = true;
+        }
+
+        roundState.selectedLeftIdx = null;
+        roundState.selectedRightIdx = null;
+
+        playSfxMatch(roundState.combo);
+        const comboMsg = roundState.combo >= 2 ? `（${roundState.combo} 連擊 +${bonus} 分！）` : ``;
+        setFeedback(`配對成功！${leftItem.term} = ${leftItem.zh} ${comboMsg}`, `is-match`);
+        redrawConnections();
+        updateHUD();
+
+        const stage = getActiveStage();
+        if (roundState.matchedPairs.length === stage.words.length) {
+          handleStageClear();
+        }
+      } else {
+        // Mismatch!
+        roundState.isLocked = true;
+        roundState.combo = 0;
+        roundState.mistakes++;
+        roundState.score = Math.max(0, roundState.score - 20);
+
+        if (leftCard) {
+          leftCard.classList.remove(`selected`);
+          leftCard.classList.add(`mismatched`);
+        }
+        if (rightCard) {
+          rightCard.classList.remove(`selected`);
+          rightCard.classList.add(`mismatched`);
+        }
+
+        playSfxMismatch();
+        setFeedback(`配對不符，請再試一次！（「${leftItem.term}」的定義不是這張喔）`, `is-error`);
+        drawTempErrorLine(lIdx, rIdx);
+        updateHUD();
+
+        setTimeout(() => {
+          if (leftCard) leftCard.classList.remove(`mismatched`);
+          if (rightCard) rightCard.classList.remove(`mismatched`);
+          roundState.selectedLeftIdx = null;
+          roundState.selectedRightIdx = null;
+          roundState.isLocked = false;
+          redrawConnections();
+        }, 550);
+      }
+    }
+
+    // ==================== SVG CONNECTION LINES ====================
+    function getAnchorCoords(cardEl, side) {
+      const wrapper = document.getElementById(`board-wrapper`);
+      if (!wrapper || !cardEl) return null;
+      const wRect = wrapper.getBoundingClientRect();
+      const cRect = cardEl.getBoundingClientRect();
+      const x = side === `left` ? (cRect.right - wRect.left) : (cRect.left - wRect.left);
+      const y = (cRect.top - wRect.top) + (cRect.height / 2);
+      return { x, y };
+    }
+
+    function buildCurvePath(p1, p2) {
+      const dx = Math.abs(p2.x - p1.x) * 0.5;
+      return `M ${p1.x} ${p1.y} C ${p1.x + dx} ${p1.y}, ${p2.x - dx} ${p2.y}, ${p2.x} ${p2.y}`;
+    }
+
+    function redrawConnections() {
+      const svg = document.getElementById(`connection-svg`);
+      if (!svg) return;
+      let pathsHtml = ``;
+      roundState.matchedPairs.forEach((pair) => {
+        const lCard = document.getElementById(`left-card-${pair.leftIdx}`);
+        const rCard = document.getElementById(`right-card-${pair.rightIdx}`);
+        const p1 = getAnchorCoords(lCard, `left`);
+        const p2 = getAnchorCoords(rCard, `right`);
+        if (p1 && p2) {
+          pathsHtml += `<path class="conn-line ${pair.colorClass}" d="${buildCurvePath(p1, p2)}" />`;
+        }
+      });
+      svg.innerHTML = pathsHtml;
+    }
+
+    function drawTempErrorLine(lIdx, rIdx) {
+      redrawConnections();
+      const svg = document.getElementById(`connection-svg`);
+      const lCard = document.getElementById(`left-card-${lIdx}`);
+      const rCard = document.getElementById(`right-card-${rIdx}`);
+      if (!svg || !lCard || !rCard) return;
+      const p1 = getAnchorCoords(lCard, `left`);
+      const p2 = getAnchorCoords(rCard, `right`);
+      if (p1 && p2) {
+        svg.innerHTML += `<path class="conn-line temp-error" d="${buildCurvePath(p1, p2)}" />`;
+      }
+    }
+
+    // ==================== VICTORY & REVIEW ====================
+    function handleStageClear() {
+      stopTimer();
+      playSfxVictory();
+
+      const stage = getActiveStage();
+      const total = stage.words.length;
+      const acc = computeAccuracy(total, roundState.attempts);
+      const stars = acc >= 90 ? 3 : (acc >= 75 ? 2 : 1);
+
+      const prev = appState.progress[stage.id];
+      appState.progress[stage.id] = {
+        stars: prev ? Math.max(prev.stars, stars) : stars,
+        bestTime: prev ? Math.min(prev.bestTime, roundState.elapsedSec) : roundState.elapsedSec,
+        bestAcc: prev ? Math.max(prev.bestAcc, acc) : acc,
+        bestScore: prev ? Math.max(prev.bestScore, roundState.score) : roundState.score
+      };
+
+      renderCategoryAndStages();
+      renderOverallProgress();
+      persistState();
+
+      const vPanel = document.getElementById(`victory-panel`);
+      const vStars = document.getElementById(`victory-stars`);
+      const vTitle = document.getElementById(`victory-title`);
+      const vSub = document.getElementById(`victory-subtitle`);
+      const vTime = document.getElementById(`v-time`);
+      const vAcc = document.getElementById(`v-acc`);
+      const vScore = document.getElementById(`v-score`);
+      const vReview = document.getElementById(`victory-review-container`);
+
+      if (vStars) vStars.innerHTML = renderStarsHTML(stars);
+      if (vTitle) {
+        vTitle.textContent = stars === 3
+          ? `滿分三星！${stage.title} 完美通關`
+          : `太棒了！${stage.title} 挑戰完成`;
+      }
+      if (vSub) {
+        vSub.textContent = `失誤 ${roundState.mistakes} 次 · 最高連擊 ${roundState.maxCombo} 次。以下為本關完整單字與課本例句複習：`;
+      }
+      if (vTime) vTime.textContent = formatTime(roundState.elapsedSec);
+      if (vAcc) vAcc.textContent = `${acc}%`;
+      if (vScore) vScore.textContent = String(roundState.score);
+
+      if (vReview) {
+        vReview.innerHTML = `<div class="review-grid">${buildReviewCardsHTML(stage.words)}</div>`;
+      }
+
+      if (vPanel) {
+        vPanel.classList.add(`visible`);
+        setTimeout(() => {
+          vPanel.scrollIntoView({ behavior: `smooth`, block: `start` });
+        }, 120);
+      }
+    }
+
+    function buildReviewCardsHTML(words) {
+      return words.map((w) => `
+        <article class="review-item">
+          <div class="review-item-top">
+            <span class="review-word">${w.term} <span class="pos-pill">${w.pos}</span></span>
+            <span class="review-zh">${w.zh}</span>
+          </div>
+          <p class="review-def">${w.def}</p>
+          <p class="review-ex">例句：${w.ex}</p>
+        </article>
+      `).join(``);
+    }
+
+    function renderStudyDrawer() {
+      const stage = getActiveStage();
+      const titleEl = document.getElementById(`study-drawer-title`);
+      const gridEl = document.getElementById(`study-drawer-grid`);
+      if (titleEl) titleEl.textContent = `${stage.code} ${stage.title} — 單字與例句複習表`;
+      if (gridEl) gridEl.innerHTML = buildReviewCardsHTML(stage.words);
+    }
+
+    // ==================== INITIALIZATION ====================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeCategory) appState.activeCategory = saved.activeCategory;
+            if (saved.activeStageId) appState.activeStageId = saved.activeStageId;
+            if (typeof saved.showHints === `boolean`) appState.showHints = saved.showHints;
+            if (typeof saved.soundEnabled === `boolean`) appState.soundEnabled = saved.soundEnabled;
+            if (saved.progress && typeof saved.progress === `object`) appState.progress = saved.progress;
+          }
+        } catch (e) {
+          // Proceed with fresh defaults if state unavailable
+        }
+      }
+
+      applyPreferenceUI();
+      renderOverallProgress();
+      renderCategoryAndStages();
+      startStage(appState.activeStageId);
+
+      // Keep SVG connection lines aligned on resize or column wrap
+      const board = document.getElementById(`board-wrapper`);
+      if (board && `ResizeObserver` in window) {
+        const ro = new ResizeObserver(() => redrawConnections());
+        ro.observe(board);
+      }
+      window.addEventListener(`resize`, redrawConnections);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

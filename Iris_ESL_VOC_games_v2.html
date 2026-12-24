@@ -1,0 +1,2826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Reading Street 5.1 Vocabulary Studio — Word Matching &amp; Confusing Words</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ebe0f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #ddf4fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Focus */
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans TC', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.05rem + 0.55vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.3);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --shadow-error: 0 4px 16px rgb(197 48 48 / 0.2);
+
+      /* Motion */
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      background-color: var(--background);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Chinese text visibility control — hidden by default */
+    .zh-only { display: none; }
+    body.show-zh .zh-only { display: inline; }
+    body.show-zh .zh-block { display: block; }
+    .zh-block { display: none; }
+
+    /* Header / Hero Studio Bar */
+    .studio-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 65ch;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .label-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .label-pill.grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 62ch;
+    }
+
+    /* Prominent Control Switches */
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .toggle-switch:hover {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-grape);
+    }
+    .toggle-switch:active {
+      transform: var(--press-scale);
+    }
+    .toggle-switch[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .toggle-switch.zh-toggle[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .switch-track {
+      width: 40px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      position: relative;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+      flex-shrink: 0;
+    }
+    .toggle-switch[aria-pressed="true"] .switch-track {
+      background: var(--surface-container-low);
+    }
+    .switch-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+    .toggle-switch[aria-pressed="true"] .switch-thumb {
+      transform: translateX(18px);
+      background: var(--primary);
+    }
+
+    /* Stats & Progress Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .stat-pill-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .stat-value {
+      font-weight: 900;
+      font-size: 1.375rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-value.pink { color: var(--primary); }
+    .stat-value.grape { color: var(--secondary); }
+
+    .mini-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .mini-progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Primary Mode Navigation Pills */
+    .mode-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .mode-btn:hover {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-sky-deep);
+    }
+    .mode-btn:active {
+      transform: var(--press-scale);
+    }
+    .mode-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card.sky { box-shadow: var(--shadow-sky); }
+    .card.grape { box-shadow: var(--shadow-grape); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--body-size);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: var(--press-scale); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out);
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--secondary-container);
+    }
+
+    /* Lesson Filter Strip */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chip:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* WORD MATCHING GAME STAGE */
+    .match-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .match-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+
+    .hud-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .hud-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .hud-item .stat-value {
+      font-size: 1.25rem;
+    }
+
+    .match-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .match-banner {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-weight: 600;
+    }
+    .match-banner.celebrate {
+      background: var(--positive-container);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .match-banner.error-msg {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .match-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+      gap: var(--space-2xl);
+      align-items: stretch;
+    }
+
+    .match-lines-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: relative;
+      z-index: 2;
+    }
+
+    .match-col-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      padding-left: var(--space-xs);
+    }
+
+    .match-tile {
+      width: 100%;
+      min-height: 64px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--shadow-sky);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-in-out),
+                  border-color var(--dur-short) var(--ease-in-out);
+      user-select: none;
+    }
+    .match-tile:hover:not(:disabled) {
+      transform: var(--lift);
+      box-shadow: var(--shadow-sky-deep);
+      border-color: var(--secondary);
+    }
+    .match-tile:active:not(:disabled) {
+      transform: var(--press-scale);
+    }
+
+    .match-tile.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+      transform: var(--pop-scale);
+    }
+
+    .match-tile.matched {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-positive);
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .match-tile.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: var(--shadow-error);
+      animation: shake var(--dur-long) var(--ease-out);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .tile-word {
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .tile-pos {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .tile-def {
+      font-weight: 500;
+      font-size: 0.96875rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .pair-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--positive);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* CONFUSING WORDS LAB */
+    .confusing-layout {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .mini-game-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-prompt-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-question-text {
+      font-size: 1.1875rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .quiz-blank {
+      display: inline-block;
+      min-width: 110px;
+      padding: 0 var(--space-sm);
+      border-bottom: 3px solid var(--primary);
+      color: var(--primary);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-opt-btn {
+      min-height: 56px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--shadow-sky);
+      font-weight: 800;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .quiz-opt-btn.correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .quiz-opt-btn.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.correct {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.wrong {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Confusing Word Comparison Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .confuse-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .confuse-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .confuse-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .confuse-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .confuse-item-row {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .confuse-word-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .confuse-word-title {
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--primary);
+    }
+
+    .root-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+    }
+
+    .tip-callout {
+      background: var(--tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* STUDY CARDS & WORD BANK */
+    .study-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .pill-input, .pill-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      width: 100%;
+    }
+    .pill-select {
+      padding-right: var(--space-xl);
+    }
+    .pill-input:focus, .pill-select:focus {
+      border-color: var(--primary);
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .vocab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .vocab-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .vocab-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .vocab-card:hover { transform: var(--lift); }
+
+    .vocab-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .vocab-word {
+      font-weight: 900;
+      font-size: 1.375rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .vocab-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .vocab-def {
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .vocab-example {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      font-style: italic;
+    }
+
+    .vocab-zh {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .vocab-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-pill.mastered {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-pill.tricky {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Progress View */
+    .lesson-progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--space-xl);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .source-footer {
+      text-align: left;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      padding: var(--space-md) var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 780px) {
+      .match-stage {
+        gap: var(--space-lg);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      }
+      .match-panel, .studio-header, .mini-game-card {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .match-stage {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+      .match-lines-svg {
+        display: none;
+      }
+      .study-controls {
+        grid-template-columns: 1fr;
+      }
+      .studio-header, .match-panel, .mini-game-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="studio-header">
+      <div class="header-top-row">
+        <div class="title-group">
+          <div class="kicker-row">
+            <span class="label-pill">Reading Street 5.1 &middot; Weeks 9–21</span>
+            <span class="label-pill grape">Touch &amp; Desktop Play</span>
+          </div>
+          <h1 class="display">
+            Reading Street <em>Vocabulary</em> Studio
+          </h1>
+          <p class="subtitle">
+            Master English definitions from all four Reading Street 5.1 stories and conquer tricky homophones, roots, and Science 4A biology pairs.
+            <span class="zh-only">（單字連連看與易混淆字互動練習）</span>
+          </p>
+        </div>
+
+        <div class="header-controls">
+          <button
+            type="button"
+            id="btn-zh-toggle"
+            class="toggle-switch zh-toggle"
+            aria-pressed="false"
+            onclick="toggleChineseMode()"
+          >
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span id="zh-toggle-label">Chinese Hints: OFF</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-sound-toggle"
+            class="toggle-switch"
+            aria-pressed="true"
+            onclick="toggleSoundMode()"
+          >
+            <i data-lucide="volume-2" width="18" height="18" aria-hidden="true"></i>
+            <span id="sound-toggle-label">Sound: ON</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE STATS STRIP -->
+      <div class="stats-strip" aria-label="Progress Summary">
+        <div class="stat-pill-card">
+          <div style="width: 100%;">
+            <span class="stat-label">Words Mastered</span>
+            <span class="stat-value pink" id="stat-mastered">0 / 150</span>
+            <div class="mini-progress-track" aria-hidden="true">
+              <div class="mini-progress-fill" id="stat-mastered-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-pill-card">
+          <div>
+            <span class="stat-label">Current Streak</span>
+            <span class="stat-value grape" id="stat-streak">0</span>
+          </div>
+          <i data-lucide="flame" width="24" height="24" aria-hidden="true" style="color: var(--primary);"></i>
+        </div>
+
+        <div class="stat-pill-card">
+          <div>
+            <span class="stat-label">Rounds Cleared</span>
+            <span class="stat-value" id="stat-rounds">0</span>
+          </div>
+          <i data-lucide="trophy" width="24" height="24" aria-hidden="true" style="color: var(--secondary);"></i>
+        </div>
+
+        <div class="stat-pill-card">
+          <div>
+            <span class="stat-label">Tricky Words</span>
+            <span class="stat-value" id="stat-tricky">0</span>
+          </div>
+          <i data-lucide="sparkles" width="24" height="24" aria-hidden="true" style="color: var(--primary);"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- PRIMARY NAVIGATION -->
+    <nav class="mode-nav" aria-label="Practice Modes">
+      <button type="button" class="mode-btn" id="tab-matching" aria-selected="true" onclick="switchMode('matching')">
+        <i data-lucide="git-compare" width="18" height="18" aria-hidden="true"></i>
+        <span>Word Matching <span class="zh-only">單字連連看</span></span>
+      </button>
+      <button type="button" class="mode-btn" id="tab-confusing" aria-selected="false" onclick="switchMode('confusing')">
+        <i data-lucide="split" width="18" height="18" aria-hidden="true"></i>
+        <span>Confusing Words Lab <span class="zh-only">易混淆字</span></span>
+      </button>
+      <button type="button" class="mode-btn" id="tab-study" aria-selected="false" onclick="switchMode('study')">
+        <i data-lucide="book-open" width="18" height="18" aria-hidden="true"></i>
+        <span>Study Cards <span class="zh-only">單字卡庫</span></span>
+      </button>
+      <button type="button" class="mode-btn" id="tab-progress" aria-selected="false" onclick="switchMode('progress')">
+        <i data-lucide="bar-chart-3" width="18" height="18" aria-hidden="true"></i>
+        <span>Progress &amp; Review <span class="zh-only">學習進度</span></span>
+      </button>
+    </nav>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="main-workspace"></main>
+
+    <footer class="source-footer">
+      Vocabulary, definitions, and example sentences grounded in Reading Street 5.1 (<em>The Ch'i-lin Purse</em>, <em>Leonardo's Horse</em>, <em>The Fabulous Perpetual Motion Machine</em>, <em>Special Effects in Film and Television</em>), Science 4A, and Live English (Weeks 9–21).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // VOCABULARY DATASET (Grounded strictly in 1151-w9-w21VOC.docx)
+    // =========================================================================
+    const LESSONS = [
+      { id: `all`, label: `All 4 Reading Stories`, short: `All Stories`, weeks: `W9–21`, zh: `全部課文` },
+      { id: `chilin`, label: `The Ch'i-lin Purse`, short: `Ch'i-lin Purse`, weeks: `W9–11`, zh: `麒麟袋` },
+      { id: `leonardo`, label: `Leonardo's Horse`, short: `Leonardo's Horse`, weeks: `W12–14`, zh: `達文西的馬` },
+      { id: `perpetual`, label: `The Fabulous Perpetual Motion Machine`, short: `Perpetual Motion`, weeks: `W15–16`, zh: `神奇永動機` },
+      { id: `sfx`, label: `Special Effects in Film & TV`, short: `Special Effects`, weeks: `W19–21`, zh: `電影與電視特效` },
+      { id: `science`, label: `Science 4A & Live English`, short: `Science & Live Eng`, weeks: `W9–21`, zh: `自然與生活英語` }
+    ];
+
+    const VOCAB = [
+      // --- WEEK 9: The Ch'i-lin Purse (p. 236-241) ---
+      { id: `w9-wealthy`, week: 9, lesson: `chilin`, word: `wealthy`, pos: `adj.`, def: `having a lot of money, possessions, etc.; rich`, ex: `They live in a wealthy suburb of Chicago.`, zh: `富有的` },
+      { id: `w9-widow`, week: 9, lesson: `chilin`, word: `widow`, pos: `n.`, def: `a woman whose husband has died and who has not married again`, ex: `The war has created a lot of war widows and widowers.`, zh: `寡婦` },
+      { id: `w9-intelligent`, week: 9, lesson: `chilin`, word: `intelligent`, pos: `adj.`, def: `showing intelligence, or able to learn and understand things easily`, ex: `Einstein was extremely intelligent.`, zh: `聰明的` },
+      { id: `w9-spoiled`, week: 9, lesson: `chilin`, word: `spoiled`, pos: `adj.`, def: `given everything asked for without enough discipline, harming character`, ex: `He is just a spoiled kid. You don't have to always do what he asks for.`, zh: `被寵壞的` },
+      { id: `w9-engaged`, week: 9, lesson: `chilin`, word: `engaged`, pos: `adj.`, def: `having agreed to marry somebody`, ex: `When did you get engaged?`, zh: `訂婚的` },
+      { id: `w9-matchmaker`, week: 9, lesson: `chilin`, word: `matchmaker`, pos: `n.`, def: `a person who tries to arrange marriages or romantic relationships between people`, ex: `The matchmaker has been an important member of Chinese communities for centuries.`, zh: `媒人` },
+      { id: `w9-dowry`, week: 9, lesson: `chilin`, word: `dowry`, pos: `n.`, def: `money or property that a woman's parents give to the man she marries`, ex: `His family hoped that his bride would bring a large dowry.`, zh: `嫁妝` },
+      { id: `w9-mean-spirited`, week: 9, lesson: `chilin`, word: `mean-spirited`, pos: `adj.`, def: `feeling or showing a cruel desire to cause pain or harm; vicious, hateful`, ex: `They were a mean-spirited lot, biting the hands that feed them.`, zh: `心胸狹隘的；刻薄的` },
+      { id: `w9-sedan-chair`, week: 9, lesson: `chilin`, word: `sedan chair`, pos: `n.`, def: `a box containing a seat for one person, carried on poles by two people`, ex: `The sedan chair was a traditional vehicle in ancient China.`, zh: `轎子` },
+      { id: `w9-present`, week: 9, lesson: `chilin`, word: `present`, pos: `v.`, def: `to give, provide, or make something known`, ex: `The new student presented high potential in learning.`, zh: `展現；贈送` },
+      { id: `w9-tradition`, week: 9, lesson: `chilin`, word: `tradition`, pos: `n.`, def: `a belief, custom, or way of doing something that has existed for a long time`, ex: `Theme Day is one of Ming-Der's traditions.`, zh: `傳統` },
+      { id: `w9-purse`, week: 9, lesson: `chilin`, word: `purse`, pos: `n.`, def: `a small container for money, usually used by a woman`, ex: `I took a coin out of my purse and gave it to the child.`, zh: `錢包；荷包` },
+      { id: `w9-lunar`, week: 9, lesson: `chilin`, word: `lunar`, pos: `adj.`, def: `of or relating to the moon`, ex: `The Chinese New Year is based on the Chinese lunar calendar.`, zh: `月亮的；陰曆的` },
+      { id: `w9-procession`, week: 9, lesson: `chilin`, word: `procession`, pos: `n.`, def: `a line of people or vehicles that move along slowly, especially in a ceremony`, ex: `The procession made its way down the hill.`, zh: `隊伍；行列` },
+      { id: `w9-bride`, week: 9, lesson: `chilin`, word: `bride`, pos: `n.`, def: `a woman on her wedding day, or just before or just after it`, ex: `The bride wore an elegant gown of ivory satin.`, zh: `新娘` },
+      { id: `w9-footman`, week: 9, lesson: `chilin`, word: `footman`, pos: `n.`, def: `a male servant in uniform whose job includes opening doors and serving food`, ex: `She summoned a footman, who duly arrived.`, zh: `男僕` },
+      { id: `w9-halt`, week: 9, lesson: `chilin`, word: `halt`, pos: `v.`, def: `to stop moving or doing something or happening`, ex: `She walked towards him and then halted.`, zh: `停止；停下` },
+      { id: `w9-drapes`, week: 9, lesson: `chilin`, word: `drapes`, pos: `n.`, def: `heavy curtains made with thick cloth`, ex: `These drapes will need to be professionally cleaned.`, zh: `厚窗簾` },
+      { id: `w9-pavilion`, week: 9, lesson: `chilin`, word: `pavilion`, pos: `n.`, def: `an ornamental building in a garden or park`, ex: `They are looking around the Japanese pavilion.`, zh: `涼亭；亭閣` },
+      { id: `w9-maid`, week: 9, lesson: `chilin`, word: `maid`, pos: `n.`, def: `a woman who works as a servant in a hotel or in someone's home`, ex: `There is a maid to do the housework.`, zh: `女僕` },
+
+      // --- WEEK 10: The Ch'i-lin Purse (p. 242-244) ---
+      { id: `w10-distribution`, week: 10, lesson: `chilin`, word: `distribution`, pos: `n.`, def: `the process of giving things out to several people, or spreading or supplying something`, ex: `The map shows the distribution of this species across the world.`, zh: `分發；分佈` },
+      { id: `w10-victim`, week: 10, lesson: `chilin`, word: `victim`, pos: `n.`, def: `a person attacked, injured, or killed by a crime, disease, or accident`, ex: `Several countries have pledged millions of dollars to help the victims of the tsunami.`, zh: `受害者；災民` },
+      { id: `w10-porridge`, week: 10, lesson: `chilin`, word: `porridge`, pos: `n.`, def: `a thick, soft food made from oats boiled in milk or water`, ex: `Porridge is often eaten as breakfast.`, zh: `粥` },
+      { id: `w10-distraught`, week: 10, lesson: `chilin`, word: `distraught`, pos: `adj.`, def: `extremely worried, nervous, or upset`, ex: `She's still too distraught to speak about the tragedy.`, zh: `極度憂慮悲痛的` },
+      { id: `w10-unselfish`, week: 10, lesson: `chilin`, word: `unselfish`, pos: `adj.`, def: `thinking about what is good for other people, not just one's own advantage`, ex: `She started to get a reputation as an unselfish girl with a heart of gold.`, zh: `無私的` },
+      { id: `w10-flood`, week: 10, lesson: `chilin`, word: `flood`, pos: `n.`, def: `a large amount of water covering an area that is usually dry`, ex: `The heavy rain has caused floods in many parts of the country.`, zh: `洪水；水災` },
+      { id: `w10-own`, week: 10, lesson: `chilin`, word: `own`, pos: `v.`, def: `to have something that legally belongs to you`, ex: `Do you own your house or do you rent it?`, zh: `擁有` },
+      { id: `w10-flee`, week: 10, lesson: `chilin`, word: `flee`, pos: `v.`, def: `to escape by running away, especially because of danger or fear`, ex: `She burst into tears and fled.`, zh: `逃跑；逃離` },
+      { id: `w10-vain`, week: 10, lesson: `chilin`, word: `vain`, pos: `adj.`, def: `unsuccessful; of no value`, ex: `She closed her eyes tightly in a vain attempt to hold back the tears.`, zh: `徒勞的；無用的` },
+      { id: `w10-recommend`, week: 10, lesson: `chilin`, word: `recommend`, pos: `v.`, def: `to tell somebody that something is good or useful`, ex: `Can you recommend a good hotel?`, zh: `推薦` },
+      { id: `w10-impress`, week: 10, lesson: `chilin`, word: `impress`, pos: `v.`, def: `to cause someone to admire or respect you`, ex: `He impressed her with his sincerity.`, zh: `使印象深刻` },
+      { id: `w10-sacred`, week: 10, lesson: `chilin`, word: `sacred`, pos: `adj.`, def: `considered to be holy and deserving respect`, ex: `Cows are sacred to Hindus.`, zh: `神聖的` },
+      { id: `w10-dismiss`, week: 10, lesson: `chilin`, word: `dismiss`, pos: `v.`, def: `to remove someone from their job, especially for doing something wrong`, ex: `She claims she was unfairly dismissed from her job.`, zh: `解僱；解散` },
+      { id: `w10-behavior`, week: 10, lesson: `chilin`, word: `behavior`, pos: `n.`, def: `the way that someone behaves`, ex: `She began to exhibit violent behavior.`, zh: `行為` },
+      { id: `w10-shack`, week: 10, lesson: `chilin`, word: `shack`, pos: `n.`, def: `a very simple and small building made from pieces of wood or metal`, ex: `The settlement consists only of shacks.`, zh: `簡陋小屋` },
+      { id: `w10-butler`, week: 10, lesson: `chilin`, word: `butler`, pos: `n.`, def: `the most important male servant in a house, organizing the other servants`, ex: `The butler announced that dinner was served.`, zh: `男管家` },
+      { id: `w10-scoop`, week: 10, lesson: `chilin`, word: `scoop`, pos: `v.`, def: `to move something with a scoop or spoon-like tool`, ex: `She scooped ice cream into their bowls.`, zh: `舀；挖` },
+      { id: `w10-delicate`, week: 10, lesson: `chilin`, word: `delicate`, pos: `adj.`, def: `needing careful treatment, especially because easily damaged`, ex: `Babies have very delicate skin.`, zh: `脆弱的；精緻的` },
+
+      // --- WEEK 11: The Ch'i-lin Purse (p. 245-249) ---
+      { id: `w11-altar`, week: 11, lesson: `chilin`, word: `altar`, pos: `n.`, def: `a type of table used in ceremonies in a church or religious building`, ex: `Please put the Bible on the high altar.`, zh: `祭壇；神桌` },
+      { id: `w11-ancestor`, week: 11, lesson: `chilin`, word: `ancestor`, pos: `n.`, def: `a person related to you who lived a long time ago`, ex: `His ancestors had come to America from Ireland.`, zh: `祖先` },
+      { id: `w11-startle`, week: 11, lesson: `chilin`, word: `startle`, pos: `v.`, def: `to do something unexpected that surprises and sometimes worries someone`, ex: `The explosion startled the horse.`, zh: `使驚嚇；使吃驚` },
+      { id: `w11-grudgingly`, week: 11, lesson: `chilin`, word: `grudgingly`, pos: `adv.`, def: `unwillingly`, ex: `She grudgingly admitted that I was right.`, zh: `勉強地；不情願地` },
+      { id: `w11-astonished`, week: 11, lesson: `chilin`, word: `astonished`, pos: `adj.`, def: `very surprised`, ex: `She was quite astonished at his rudeness.`, zh: `驚訝的` },
+      { id: `w11-incense-stick`, week: 11, lesson: `chilin`, word: `incense stick`, pos: `n.`, def: `a substance burnt to produce a sweet smell in a religious ceremony`, ex: `Chinese temples are always burning incense sticks.`, zh: `線香` },
+      { id: `w11-weep`, week: 11, lesson: `chilin`, word: `weep`, pos: `v.`, def: `to cry, usually because you are sad`, ex: `He wept for joy.`, zh: `哭泣；流淚` },
+      { id: `w11-benefactor`, week: 11, lesson: `chilin`, word: `benefactor`, pos: `n.`, def: `someone who gives money to help an organization, society, or person`, ex: `Bill Gates is a generous benefactor.`, zh: `恩人；捐助者` },
+      { id: `w11-pawn`, week: 11, lesson: `chilin`, word: `pawn`, pos: `v.`, def: `to leave a possession with a pawnbroker in exchange for money`, ex: `She was forced to pawn her diamond ring.`, zh: `典當` },
+      { id: `w11-reclaim`, week: 11, lesson: `chilin`, word: `reclaim`, pos: `v.`, def: `to take back something that was yours`, ex: `You'll have to go to the police station to reclaim your wallet.`, zh: `取回；贖回` },
+      { id: `w11-gratitude`, week: 11, lesson: `chilin`, word: `gratitude`, pos: `n.`, def: `the feeling or quality of being grateful`, ex: `I would like to express my gratitude to everyone for their hard work.`, zh: `感激；謝意` },
+      { id: `w11-speechless`, week: 11, lesson: `chilin`, word: `speechless`, pos: `adj.`, def: `unable to speak because you are so angry, shocked, or surprised`, ex: `Laura was speechless with rage.`, zh: `說不出話的` },
+
+      // --- WEEK 12: Leonardo's Horse (p. 360-366) ---
+      { id: `w12-examine`, week: 12, lesson: `leonardo`, word: `examine`, pos: `v.`, def: `to look at or consider a person or thing carefully and in detail`, ex: `This study sets out to examine in detail the possible effects of climate change.`, zh: `檢查；仔細觀察` },
+      { id: `w12-landscape`, week: 12, lesson: `leonardo`, word: `landscape`, pos: `n.`, def: `a large area of countryside, especially in relation to its appearance`, ex: `The woods and fields that are typical features of the English landscape.`, zh: `風景；地貌` },
+      { id: `w12-memorize`, week: 12, lesson: `leonardo`, word: `memorize`, pos: `v.`, def: `to learn something so that you will remember it exactly`, ex: `The project this year is to memorize a poem and recite it.`, zh: `背誦；記憶` },
+      { id: `w12-teenager`, week: 12, lesson: `leonardo`, word: `teenager`, pos: `n.`, def: `a young person between 13 and 19 years old`, ex: `She's just acting like a normal teenager.`, zh: `青少年` },
+      { id: `w12-architect`, week: 12, lesson: `leonardo`, word: `architect`, pos: `n.`, def: `a person whose job is to design new buildings and check they are built properly`, ex: `She's a London-based architect and interior designer.`, zh: `建築師` },
+      { id: `w12-artist`, week: 12, lesson: `leonardo`, word: `artist`, pos: `n.`, def: `someone who paints, draws, or makes sculptures`, ex: `In Paris, she met a group of young artists.`, zh: `藝術家` },
+      { id: `w12-toga`, week: 12, lesson: `leonardo`, word: `toga`, pos: `n.`, def: `a loose outer piece of clothing worn by the citizens of ancient Rome`, ex: `I'd like to have a toga for my pajamas.`, zh: `古羅馬寬袍` },
+      { id: `w12-discover`, week: 12, lesson: `leonardo`, word: `discover`, pos: `v.`, def: `to find information, a place, or an object, especially for the first time`, ex: `Scientists around the world are working to discover a cure.`, zh: `發現` },
+      { id: `w12-philosopher`, week: 12, lesson: `leonardo`, word: `philosopher`, pos: `n.`, def: `someone who studies or writes about the meaning of life`, ex: `We studied the writings of the Greek philosopher Aristotle.`, zh: `哲學家` },
+      { id: `w12-astronomer`, week: 12, lesson: `leonardo`, word: `astronomer`, pos: `n.`, def: `someone who studies astronomy`, ex: `Astronomers all over the world will be observing the eclipse.`, zh: `天文學家` },
+      { id: `w12-fashion`, week: 12, lesson: `leonardo`, word: `fashion`, pos: `v.`, def: `to make or shape something, especially with your hands`, ex: `She fashioned the clay into a pot.`, zh: `塑造；製作` },
+      { id: `w12-bronze`, week: 12, lesson: `leonardo`, word: `bronze`, pos: `n.`, def: `a brown metal made of copper and tin`, ex: `The statue was cast in bronze.`, zh: `青銅` },
+      { id: `w12-chariot`, week: 12, lesson: `leonardo`, word: `chariot`, pos: `n.`, def: `an open two-wheeled vehicle pulled by horses in ancient battles and races`, ex: `In ancient Rome, chariots were used in races and procession.`, zh: `雙輪戰車` },
+      { id: `w12-halo`, week: 12, lesson: `leonardo`, word: `halo`, pos: `n.`, def: `a ring of light around the head of a holy person in a religious painting`, ex: `She played the part of an angel, complete with wings and a halo.`, zh: `光環` },
+      { id: `w12-cannon`, week: 12, lesson: `leonardo`, word: `cannon`, pos: `n.`, def: `an old type of large, heavy gun on wheels firing solid metal or stone balls`, ex: `Three cannons opened fire.`, zh: `大砲` },
+      { id: `w12-midst`, week: 12, lesson: `leonardo`, word: `midst`, pos: `n.`, def: `the middle of a group of people or things`, ex: `The house is set in the midst of large gardens.`, zh: `中間；當中` },
+
+      // --- WEEK 13: Leonardo's Horse (p. 367-371) ---
+      { id: `w13-juggle`, week: 13, lesson: `leonardo`, word: `juggle`, pos: `v.`, def: `to throw three or more objects into the air and catch and throw them again`, ex: `My uncle taught me to juggle with balls.`, zh: `玩雜耍；拋接` },
+      { id: `w13-riddle`, week: 13, lesson: `leonardo`, word: `riddle`, pos: `n.`, def: `a difficult question with a surprising answer asked as a game`, ex: `Bilbo solves the riddle and unlocks the door to the mountain.`, zh: `謎語` },
+      { id: `w13-stable`, week: 13, lesson: `leonardo`, word: `stable`, pos: `n.`, def: `a building in which horses are kept`, ex: `The horse was led back to its stable.`, zh: `馬廄` },
+      { id: `w13-turnip`, week: 13, lesson: `leonardo`, word: `turnip`, pos: `n.`, def: `a round white, or white and purple, root vegetable`, ex: `My mom loves to cook turnip soup.`, zh: `蕪菁；大頭菜` },
+      { id: `w13-entertainment`, week: 13, lesson: `leonardo`, word: `entertainment`, pos: `n.`, def: `films, music, or performances used to entertain people`, ex: `There will be live entertainment at the party.`, zh: `娛樂` },
+      { id: `w13-trot`, week: 13, lesson: `leonardo`, word: `trot`, pos: `v.`, def: `to run at a slow steady speed using short steps`, ex: `I could hear the sound of several horses trotting along in the lane.`, zh: `小跑` },
+      { id: `w13-resume`, week: 13, lesson: `leonardo`, word: `resume`, pos: `v.`, def: `to start again after a pause`, ex: `The noise resumed, louder than before.`, zh: `重新開始；恢復` },
+      { id: `w13-cast`, week: 13, lesson: `leonardo`, word: `cast`, pos: `v.`, def: `to make an object by pouring hot liquid metal into a shaped container`, ex: `What is the process of casting a statue?`, zh: `鑄造` },
+      { id: `w13-fluid`, week: 13, lesson: `leonardo`, word: `fluid`, pos: `n.`, def: `a substance that flows and is not solid`, ex: `The doctor told him to drink plenty of fluids.`, zh: `流體；液體` },
+      { id: `w13-occasion`, week: 13, lesson: `leonardo`, word: `occasion`, pos: `n.`, def: `a particular time, especially when something happens`, ex: `I've met him on several occasions.`, zh: `場合；時刻` },
+      { id: `w13-sensation`, week: 13, lesson: `leonardo`, word: `sensation`, pos: `n.`, def: `something very exciting or interesting causing great excitement`, ex: `The band became a sensation overnight.`, zh: `轟動；感覺` },
+      { id: `w13-clay`, week: 13, lesson: `leonardo`, word: `clay`, pos: `n.`, def: `thick, heavy soil that is soft when wet and hard when baked`, ex: `She molded the clay into the shape of a head.`, zh: `黏土` },
+      { id: `w13-show-off`, week: 13, lesson: `leonardo`, word: `show off`, pos: `v.`, def: `to try to impress others by talking about your abilities or possessions`, ex: `He's just showing off because that girl he likes is here.`, zh: `炫耀` },
+
+      // --- WEEK 14: Leonardo's Horse (p. 372-377) ---
+      { id: `w14-invade`, week: 14, lesson: `leonardo`, word: `invade`, pos: `v.`, def: `to enter a country or town using military force to take control`, ex: `When did the Romans invade Britain?`, zh: `入侵` },
+      { id: `w14-archer`, week: 14, lesson: `leonardo`, word: `archer`, pos: `n.`, def: `a person who shoots arrows from a bow for sport or as a weapon`, ex: `Apollo and his twin sister, Artemis, were both skillful archers.`, zh: `弓箭手` },
+      { id: `w14-depressed`, week: 14, lesson: `leonardo`, word: `depressed`, pos: `adj.`, def: `unhappy and without hope`, ex: `She felt very depressed about the future.`, zh: `沮喪的；憂鬱的` },
+      { id: `w14-achieve`, week: 14, lesson: `leonardo`, word: `achieve`, pos: `v.`, def: `to succeed in finishing something or reaching an aim after effort`, ex: `She has worked hard to achieve her goal.`, zh: `達成；完成` },
+      { id: `w14-taunt`, week: 14, lesson: `leonardo`, word: `taunt`, pos: `v.`, def: `to intentionally annoy and upset someone with unkind remarks or laughter`, ex: `The other kids continually taunted him about his size.`, zh: `嘲弄；譏笑` },
+      { id: `w14-reason`, week: 14, lesson: `leonardo`, word: `reason`, pos: `n.`, def: `a cause or an explanation for something that has happened`, ex: `He said, 'yes,' but he didn't give a reason.`, zh: `原因；理由` },
+      { id: `w14-sag`, week: 14, lesson: `leonardo`, word: `sag`, pos: `v.`, def: `to hang or bend down in the middle because of weight or pressure`, ex: `The tent began to sag under the weight of the rain.`, zh: `下垂；下陷` },
+      { id: `w14-mourn`, week: 14, lesson: `leonardo`, word: `mourn`, pos: `v.`, def: `to feel or express great sadness, especially because of someone's death`, ex: `He was still mourning his pet rabbit's death.`, zh: `哀悼` },
+      { id: `w14-grieve`, week: 14, lesson: `leonardo`, word: `grieve`, pos: `v.`, def: `to feel very sad, especially because somebody has died`, ex: `They are still grieving for their dead dog.`, zh: `悲痛；哀傷` },
+      { id: `w14-sculptor`, week: 14, lesson: `leonardo`, word: `sculptor`, pos: `n.`, def: `a person who makes sculptures`, ex: `Artists and sculptors use patterns to make sense of the world.`, zh: `雕塑家` },
+      { id: `w14-contribute`, week: 14, lesson: `leonardo`, word: `contribute`, pos: `v.`, def: `to give money or goods to help achieve or provide something`, ex: `We contributed £5000 to the earthquake fund.`, zh: `捐獻；貢獻` },
+      { id: `w14-unveil`, week: 14, lesson: `leonardo`, word: `unveil`, pos: `v.`, def: `to remove a cover from a painting or statue so it is seen in public`, ex: `The memorial to those who had died in the war was unveiled by the Queen.`, zh: `揭幕` },
+      { id: `w14-rival`, week: 14, lesson: `leonardo`, word: `rival`, pos: `n.`, def: `a person, company, or thing that competes with another`, ex: `The two teams have always been rivals.`, zh: `對手；競爭者` },
+
+      // --- WEEK 15: The Fabulous Perpetual Motion Machine (p. 330-337) ---
+      { id: `w15-basement`, week: 15, lesson: `perpetual`, word: `basement`, pos: `n.`, def: `a room or rooms in a building, partly or completely below ground`, ex: `Kitchen goods are sold in the basement.`, zh: `地下室` },
+      { id: `w15-unveil-plan`, week: 15, lesson: `perpetual`, word: `unveil (an idea)`, pos: `v.`, def: `to tell the public about an idea or plan that was secret before`, ex: `The new policy is due to be unveiled later this month.`, zh: `公布；揭曉` },
+      { id: `w15-diorama`, week: 15, lesson: `perpetual`, word: `diorama`, pos: `n.`, def: `a model representing a scene with figures, especially in a museum`, ex: `The new science project is to make a diorama.`, zh: `立體透視模型` },
+      { id: `w15-applaud`, week: 15, lesson: `perpetual`, word: `applaud`, pos: `v.`, def: `to show enjoyment or approval by clapping the hands repeatedly`, ex: `They rose to applaud the speaker.`, zh: `鼓掌；喝采` },
+      { id: `w15-warrant`, week: 15, lesson: `perpetual`, word: `warrant`, pos: `v.`, def: `to officially affirm or guarantee`, ex: `The vendor warrants the accuracy of the report.`, zh: `保證；擔保` },
+      { id: `w15-spontaneous`, week: 15, lesson: `perpetual`, word: `spontaneous`, pos: `adj.`, def: `not planned but done because you suddenly want to do it`, ex: `The audience burst into spontaneous applause.`, zh: `自發的；不由自主的` },
+      { id: `w15-fabulous`, week: 15, lesson: `perpetual`, word: `fabulous`, pos: `adj.`, def: `extremely good`, ex: `Jana is a fabulous cook.`, zh: `極好的；絕妙的` },
+      { id: `w15-spirit`, week: 15, lesson: `perpetual`, word: `spirit`, pos: `n.`, def: `enthusiasm, energy, or courage`, ex: `If someone is in high spirits, they are extremely happy and having a good time.`, zh: `精神；活力` },
+      { id: `w15-disclose`, week: 15, lesson: `perpetual`, word: `disclose`, pos: `v.`, def: `to give somebody information that was previously secret`, ex: `I cannot disclose what we discussed.`, zh: `揭露；公開` },
+      { id: `w15-inspect`, week: 15, lesson: `perpetual`, word: `inspect`, pos: `v.`, def: `to look closely at something to check that everything is as it should be`, ex: `Make sure you inspect the goods before signing for them.`, zh: `檢查；視察` },
+      { id: `w15-drape`, week: 15, lesson: `perpetual`, word: `drape`, pos: `v.`, def: `to hang clothes, materials, etc. loosely on somebody or something`, ex: `She draped a cover over the old sofa.`, zh: `披上；懸掛` },
+      { id: `w15-perpetual`, week: 15, lesson: `perpetual`, word: `perpetual`, pos: `adj.`, def: `continuing forever in the same way`, ex: `We lived for years in a perpetual state of joy.`, zh: `永恆的；持續不斷的` },
+      { id: `w15-demonstration`, week: 15, lesson: `perpetual`, word: `demonstration`, pos: `n.`, def: `the act of showing someone how to do something, or how something works`, ex: `We were given a brief demonstration of the computer's functions.`, zh: `示範；演示` },
+      { id: `w15-browse`, week: 15, lesson: `perpetual`, word: `browse`, pos: `v.`, def: `to look at information on the internet`, ex: `I spent the whole evening just browsing on the internet.`, zh: `瀏覽` },
+      { id: `w15-cord`, week: 15, lesson: `perpetual`, word: `cord`, pos: `n.`, def: `a piece of plastic-covered wire used for carrying electricity to equipment`, ex: `I followed the telephone cord and found the wall socket.`, zh: `電線；細繩` },
+
+      // --- WEEK 16: The Fabulous Perpetual Motion Machine (p. 338-343) ---
+      { id: `w16-merrily`, week: 16, lesson: `perpetual`, word: `merrily`, pos: `adv.`, def: `in a happy, cheerful way`, ex: `They chatted merrily.`, zh: `愉快地` },
+      { id: `w16-attach`, week: 16, lesson: `perpetual`, word: `attach`, pos: `v.`, def: `to fasten or join one thing to another`, ex: `He'll attach the label to your luggage.`, zh: `附上；連接` },
+      { id: `w16-patent`, week: 16, lesson: `perpetual`, word: `patent`, pos: `n.`, def: `the official legal right to make or sell an invention for a set number of years`, ex: `Did you take out a patent on your design?`, zh: `專利權` },
+      { id: `w16-borrow`, week: 16, lesson: `perpetual`, word: `borrow`, pos: `v.`, def: `to take and use something belonging to someone else and return it later`, ex: `Can I borrow your umbrella?`, zh: `借入` },
+      { id: `w16-reporter`, week: 16, lesson: `perpetual`, word: `reporter`, pos: `n.`, def: `a person who collects and reports news for newspapers, radio, or TV`, ex: `He leaked the story to a news reporter.`, zh: `記者` },
+      { id: `w16-interview`, week: 16, lesson: `perpetual`, word: `interview`, pos: `v.`, def: `to ask someone questions in an interview`, ex: `We interviewed ten people for the job.`, zh: `採訪；面試` },
+      { id: `w16-admiration`, week: 16, lesson: `perpetual`, word: `admiration`, pos: `n.`, def: `a feeling of respect for and approval of somebody or something`, ex: `He never lost the admiration of his students.`, zh: `欽佩；讚賞` },
+      { id: `w16-crash`, week: 16, lesson: `perpetual`, word: `crash`, pos: `v.`, def: `to stop working suddenly (machine or computer)`, ex: `Files can be lost if the system suddenly crashes.`, zh: `當機；故障` },
+      { id: `w16-thermodynamics`, week: 16, lesson: `perpetual`, word: `thermodynamics`, pos: `n.`, def: `the science dealing with the relations between heat and other forms of energy`, ex: `Please memorize the laws of thermodynamics.`, zh: `熱力學` },
+      { id: `w16-sputter`, week: 16, lesson: `perpetual`, word: `sputter`, pos: `v.`, def: `to make a series of short explosive sounds`, ex: `Suddenly the car sputtered and stopped.`, zh: `劈啪作響；熄火` },
+
+      // --- WEEK 19: Special Effects in Film and Television (p. 454-458) ---
+      { id: `w19-miniature`, week: 19, lesson: `sfx`, word: `miniature`, pos: `n.`, def: `very small; a copy much smaller than usual`, ex: `He has a miniature of the Eiffel Tower on his desk.`, zh: `微縮模型；極小的` },
+      { id: `w19-model`, week: 19, lesson: `sfx`, word: `model`, pos: `n.`, def: `a copy of something, usually smaller than the original object`, ex: `I used to build model airplanes.`, zh: `模型` },
+      { id: `w19-boundary`, week: 19, lesson: `sfx`, word: `boundary`, pos: `n.`, def: `a real or imagined line marking the limits or edges of something`, ex: `The river is the natural boundary between the two countries.`, zh: `邊界；界線` },
+      { id: `w19-audience`, week: 19, lesson: `sfx`, word: `audience`, pos: `n.`, def: `the group of people together in one place to watch or listen to a show`, ex: `The debate was televised in front of a live audience.`, zh: `觀眾` },
+      { id: `w19-concept`, week: 19, lesson: `sfx`, word: `concept`, pos: `n.`, def: `an idea or a principle connected with something abstract`, ex: `I'm helping students grasp abstract concepts.`, zh: `概念` },
+      { id: `w19-prehistoric`, week: 19, lesson: `sfx`, word: `pre-historic`, pos: `adj.`, def: `connected with the time in history before information was written down`, ex: `In prehistoric times, humans lived on Earth without leaving a written record.`, zh: `史前的` },
+      { id: `w19-prototype`, week: 19, lesson: `sfx`, word: `prototype`, pos: `n.`, def: `the first design of something from which other forms are copied or developed`, ex: `Scientists have developed a working prototype for the machine.`, zh: `原型` },
+      { id: `w19-workshop`, week: 19, lesson: `sfx`, word: `workshop`, pos: `n.`, def: `a room or building where things are made or repaired using tools`, ex: `Geppetto made Pinocchio in his workshop.`, zh: `工作坊；車間` },
+      { id: `w19-valley`, week: 19, lesson: `sfx`, word: `valley`, pos: `n.`, def: `an area of low land between hills or mountains, often with a river`, ex: `In the valley below, cows were grazing peacefully.`, zh: `山谷` },
+      { id: `w19-surface`, week: 19, lesson: `sfx`, word: `surface`, pos: `n.`, def: `the outer or top part or layer of something`, ex: `Teeth have a hard surface layer called enamel.`, zh: `表面` },
+      { id: `w19-section`, week: 19, lesson: `sfx`, word: `section`, pos: `n.`, def: `any of the parts into which something is divided`, ex: `The library has a large literature section.`, zh: `部分；區塊` },
+      { id: `w19-carve`, week: 19, lesson: `sfx`, word: `carve`, pos: `v.`, def: `to make something by cutting into wood or stone`, ex: `The statue was carved out of a single piece of stone.`, zh: `雕刻` },
+      { id: `w19-reassemble`, week: 19, lesson: `sfx`, word: `re-assemble`, pos: `v.`, def: `to fit the parts of something together again after taking it apart`, ex: `We had to take the table apart and reassemble it upstairs.`, zh: `重新組裝` },
+
+      // --- WEEK 20: Special Effects in Film and Television (p. 459-461) ---
+      { id: `w20-foam`, week: 20, lesson: `sfx`, word: `foam`, pos: `n.`, def: `a mass of very small air bubbles on the surface of a liquid`, ex: `The breaking waves left the beach covered with foam.`, zh: `泡沫；泡棉` },
+      { id: `w20-toxic`, week: 20, lesson: `sfx`, word: `toxic`, pos: `adj.`, def: `containing poison; poisonous`, ex: `Many pesticides are highly toxic.`, zh: `有毒的` },
+      { id: `w20-respirator`, week: 20, lesson: `sfx`, word: `respirator`, pos: `n.`, def: `artificial breathing equipment`, ex: `She was put on a respirator.`, zh: `呼吸器；防毒面具` },
+      { id: `w20-blow-dryer`, week: 20, lesson: `sfx`, word: `blow dryer`, pos: `n.`, def: `a handheld electrical device that blows out hot air to dry hair`, ex: `Use a blow dryer to dry your hair instead of using a towel.`, zh: `吹風機` },
+      { id: `w20-enhance`, week: 20, lesson: `sfx`, word: `enhance`, pos: `v.`, def: `to improve the quality, amount, or strength of something`, ex: `The candlelight enhanced her beauty.`, zh: `增強；提升` },
+      { id: `w20-protective-suit`, week: 20, lesson: `sfx`, word: `protective suit`, pos: `n.`, def: `a set of clothes that offers protection`, ex: `This protective suit provides protection for a wide range of chemicals.`, zh: `防護衣` },
+      { id: `w20-animated`, week: 20, lesson: `sfx`, word: `animated`, pos: `adj.`, def: `of drawings or images in a film made to look as if they are moving`, ex: `Here's the list of the best animated movies you must watch.`, zh: `動畫的` },
+      { id: `w20-razor`, week: 20, lesson: `sfx`, word: `razor`, pos: `n.`, def: `an instrument used for cutting plastics, fabrics, cardboard, or metal`, ex: `Industrial razor blades are an essential tool for many industries.`, zh: `剃刀；美工刀片` },
+      { id: `w20-latex`, week: 20, lesson: `sfx`, word: `latex`, pos: `n.`, def: `a thick white liquid from rubber trees used to make medical products and masks`, ex: `I use latex gloves at home for gardening.`, zh: `乳膠` },
+      { id: `w20-perch`, week: 20, lesson: `sfx`, word: `perch`, pos: `v.`, def: `of a bird, to land and stay on a branch or fence`, ex: `A robin was perching on the fence.`, zh: `棲息；停落` },
+      { id: `w20-cgi`, week: 20, lesson: `sfx`, word: `CGI`, pos: `n.`, def: `computer generated imagery`, ex: `The movie combines CGI animation with live-action location shots.`, zh: `電腦合成影像` },
+
+      // --- WEEK 21: Special Effects in Film and Television (p. 462-463) ---
+      { id: `w21-realistic`, week: 21, lesson: `sfx`, word: `realistic`, pos: `adj.`, def: `accepting things as they are in fact rather than unlikely hopes`, ex: `You should try to restrain your ambitions and be more realistic.`, zh: `寫實的；務實的` },
+      { id: `w21-depression`, week: 21, lesson: `sfx`, word: `depression`, pos: `n.`, def: `part of a surface that is slightly lower than the rest`, ex: `There was a depression in the sand where he'd been lying.`, zh: `凹陷處` },
+      { id: `w21-director`, week: 21, lesson: `sfx`, word: `director`, pos: `n.`, def: `a person in charge of a film or play who tells actors how to perform`, ex: `The foreign director hired an interpreter to help translate what he said.`, zh: `導演` },
+      { id: `w21-sand-dune`, week: 21, lesson: `sfx`, word: `sand dune`, pos: `n.`, def: `a hill of sand near a beach or in a desert`, ex: `He stood on the sand dune, trying hard not to fall or slide down.`, zh: `沙丘` },
+      { id: `w21-timber`, week: 21, lesson: `sfx`, word: `timber`, pos: `n.`, def: `a long piece of wood used for building houses and ships`, ex: `It was a brick house fronted on three sides with timber.`, zh: `木材` },
+      { id: `w21-beneath`, week: 21, lesson: `sfx`, word: `beneath`, pos: `prep.`, def: `in or to a lower position than someone or something; under`, ex: `The water is some 20 to 30 meters beneath the ground.`, zh: `在…之下` },
+      { id: `w21-background`, week: 21, lesson: `sfx`, word: `background`, pos: `n.`, def: `the things seen behind the main things or people in a picture`, ex: `The little figure that you can just see in the background of the photograph is me.`, zh: `背景` },
+      { id: `w21-foreground`, week: 21, lesson: `sfx`, word: `foreground`, pos: `n.`, def: `the people or objects in a picture that seem nearest to you`, ex: `In the foreground of the painting is a horse and cart.`, zh: `前景` },
+      { id: `w21-rapidly`, week: 21, lesson: `sfx`, word: `rapidly`, pos: `adv.`, def: `in a fast or sudden way`, ex: `The wind power industry is expanding rapidly.`, zh: `迅速地` },
+
+      // --- SCIENCE 4A & LIVE ENGLISH KEY WORDS (Weeks 9-21) ---
+      { id: `sci-chord`, week: 9, lesson: `science`, word: `chord`, pos: `n.`, def: `(music) three or more notes played together`, ex: `Play a C major chord on the keyboard.`, zh: `和弦` },
+      { id: `sci-vein`, week: 9, lesson: `science`, word: `vein`, pos: `n.`, def: `a small tube of a leaf that carries water`, ex: `Veins carry water from the roots to the stem.`, zh: `葉脈` },
+      { id: `sci-respiration`, week: 9, lesson: `science`, word: `respiration`, pos: `n.`, def: `the using and releasing of energy in a cell`, ex: `During respiration, cells take in oxygen and give off carbon dioxide and water.`, zh: `呼吸作用` },
+      { id: `sci-stoma`, week: 9, lesson: `science`, word: `stoma (stomata)`, pos: `n.`, def: `a tiny pore (hole) in the outer layer of a plant's leaf or stem`, ex: `Smaller stomata mean that plants will absorb less groundwater.`, zh: `氣孔` },
+      { id: `sci-seedless`, week: 9, lesson: `science`, word: `seedless`, pos: `adj.`, def: `without seeds`, ex: `Ferns and mosses are seedless plants.`, zh: `無種子的` },
+      { id: `sci-transpiration`, week: 10, lesson: `science`, word: `transpiration`, pos: `n.`, def: `the process of water passing out from the surface of a plant or leaf`, ex: `Plants release water through their leaves by transpiration.`, zh: `蒸散作用` },
+      { id: `sci-chlorophyll`, week: 10, lesson: `science`, word: `chlorophyll`, pos: `n.`, def: `the green substance in plants that takes in light from the sun`, ex: `Chlorophyll is a pigment that gives plants their green color.`, zh: `葉綠素` },
+      { id: `sci-photosynthesis`, week: 10, lesson: `science`, word: `photosynthesis`, pos: `n.`, def: `the process by which green plants turn carbon dioxide and water into food using sunlight`, ex: `The basis of photosynthesis is the trapping of light energy from the Sun by chlorophyll.`, zh: `光合作用` },
+      { id: `sci-woody-stem`, week: 10, lesson: `science`, word: `woody stem`, pos: `n.`, def: `hard stems that are strong and cannot bend`, ex: `Woody stems are strong and cannot bend.`, zh: `木質莖` },
+      { id: `sci-nonwoody`, week: 10, lesson: `science`, word: `nonwoody`, pos: `adj.`, def: `used to describe plants that do not have hard stems`, ex: `Remove the woody part of the stem and finely cut the nonwoody part.`, zh: `非木質的；草質的` },
+      { id: `sci-vine`, week: 11, lesson: `science`, word: `vine`, pos: `n.`, def: `any climbing plant with long, thin stems`, ex: `A vine is a plant that grows up or over things, especially one which produces grapes.`, zh: `藤蔓植物` },
+      { id: `sci-seed-plant`, week: 11, lesson: `science`, word: `seed plant`, pos: `n.`, def: `a plant that produces seeds`, ex: `Most plants we know are seed plants.`, zh: `種子植物` },
+      { id: `sci-stamen`, week: 11, lesson: `science`, word: `stamen`, pos: `n.`, def: `the male part of a flower, consisting of a thin stem that holds an anther`, ex: `The center of each flower usually has several stamens.`, zh: `雄蕊` },
+      { id: `sci-pistil`, week: 11, lesson: `science`, word: `pistil`, pos: `n.`, def: `the female organs of a flower, which receive pollen and produce seeds`, ex: `A pistil is a seed-bearing organ of a flowering plant.`, zh: `雌蕊` },
+      { id: `sci-ovary`, week: 11, lesson: `science`, word: `ovary`, pos: `n.`, def: `the part of a plant that produces seeds and stores eggs`, ex: `The ovary in a flower stores eggs.`, zh: `子房` },
+      { id: `sci-germination`, week: 11, lesson: `science`, word: `germination`, pos: `n.`, def: `the process by which a seed starts to grow`, ex: `Keep the seeds in warm, damp conditions to encourage germination.`, zh: `發芽` },
+      { id: `sci-pollination`, week: 12, lesson: `science`, word: `pollination`, pos: `n.`, def: `the process when pollen moves from the anther to the pistil of a flower`, ex: `Natural pollination may occur by wind.`, zh: `授粉` },
+      { id: `sci-fertilization`, week: 12, lesson: `science`, word: `fertilization`, pos: `n.`, def: `the process when the male and female sex cells of a flower join together`, ex: `Immediately after fertilization, the cells of the egg divide.`, zh: `受精` },
+      { id: `sci-arthropod`, week: 13, lesson: `science`, word: `arthropod`, pos: `n.`, def: `an invertebrate with jointed legs, segmented body, and an exoskeleton`, ex: `Spiders, crabs, and ants are arthropods.`, zh: `節肢動物` },
+      { id: `sci-endoskeleton`, week: 13, lesson: `science`, word: `endoskeleton`, pos: `n.`, def: `a hard frame that supports the body of a vertebrate animal on the inside`, ex: `Endoskeleton is an internal support structure.`, zh: `內骨骼` },
+      { id: `sci-exoskeleton`, week: 14, lesson: `science`, word: `exoskeleton`, pos: `n.`, def: `a hard outer layer that covers, supports, and protects an invertebrate's body`, ex: `The white shells found on shore are exoskeletons of dead animals.`, zh: `外骨骼` },
+      { id: `sci-invertebrate`, week: 14, lesson: `science`, word: `invertebrate`, pos: `n.`, def: `an animal with no spine`, ex: `Invertebrates, such as worms, are the main diet of these water birds.`, zh: `無脊椎動物` },
+      { id: `sci-vertebrate`, week: 14, lesson: `science`, word: `vertebrate`, pos: `n.`, def: `an animal that has a spine`, ex: `There are more invertebrates than vertebrates on earth.`, zh: `脊椎動物` },
+      { id: `sci-extraterrestrial`, week: 14, lesson: `science`, word: `extraterrestrial`, pos: `adj.`, def: `in or coming from a place outside the planet Earth`, ex: `NASA has started a 10 year search for extraterrestrial intelligence.`, zh: `地球以外的；外星的` },
+      { id: `sci-circulatory`, week: 20, lesson: `science`, word: `circulatory system`, pos: `n.`, def: `an organ system that moves blood throughout the body`, ex: `The heart, blood, and blood vessels are organs that make up an animal's circulatory system.`, zh: `循環系統` },
+      { id: `sci-respiratory`, week: 19, lesson: `science`, word: `respiratory system`, pos: `n.`, def: `an organ system that brings oxygen to body cells and removes waste gas`, ex: `An animal gets the oxygen it needs to live through the respiratory system.`, zh: `呼吸系統` },
+      { id: `sci-digestive`, week: 20, lesson: `science`, word: `digestive system`, pos: `n.`, def: `an organ system that breaks down food for fuel`, ex: `Your digestive system helps you digest and absorb nutrition from your food.`, zh: `消化系統` },
+      { id: `sci-excretory`, week: 20, lesson: `science`, word: `excretory system`, pos: `n.`, def: `an organ system that removes wastes from the body`, ex: `The excretory system removes wastes from the body.`, zh: `排泄系統` },
+      { id: `sci-nervous`, week: 19, lesson: `science`, word: `nervous system`, pos: `n.`, def: `a set of organs that uses sense information to control all body systems`, ex: `The master control system of the body is the nervous system.`, zh: `神經系統` }
+    ];
+
+    // =========================================================================
+    // CONFUSING WORDS GROUPS (Homophones, Look-Alikes, Prefixes/Roots, Biology)
+    // =========================================================================
+    const CONFUSING_CATEGORIES = [
+      { id: `all`, label: `All Categories`, zh: `全部分類` },
+      { id: `homophones`, label: `Homophones`, zh: `同音異義字` },
+      { id: `lookalikes`, label: `Look-Alikes`, zh: `字形/語意易混字` },
+      { id: `prefixes`, label: `Prefixes & Roots`, zh: `字首與字根` },
+      { id: `biology`, label: `Biology Concepts`, zh: `生物科學概念` }
+    ];
+
+    const CONFUSING_GROUPS = [
+      {
+        id: `grp-chord-cord`,
+        category: `homophones`,
+        title: `chord vs. cord`,
+        zhTitle: `chord (和弦) 與 cord (電線)`,
+        tip: `Think of "chord" with an H for Harmony (music). "Cord" without H is a wire or string you plug into a wall!`,
+        zhTip: `有 h 的 chord 聯想 Harmony（音樂和弦）；沒有 h 的 cord 是電線或繩索。`,
+        items: [
+          { word: `chord`, pos: `n.`, breakdown: `Live English Unit 3 (W9)`, def: `Three or more musical notes played together.`, ex: `Play a C major chord on the keyboard.`, zh: `和弦` },
+          { word: `cord`, pos: `n.`, breakdown: `Perpetual Motion (W15)`, def: `A plastic-covered wire carrying electricity to equipment.`, ex: `I followed the telephone cord and found the wall socket.`, zh: `電線；細繩` }
+        ]
+      },
+      {
+        id: `grp-vein-vain-vine`,
+        category: `homophones`,
+        title: `vein vs. vain vs. vine`,
+        zhTitle: `vein (葉脈) / vain (徒勞) / vine (藤蔓)`,
+        tip: `"Vein" and "vain" sound identical! "Vein" carries water in a leaf; "in vain" means unsuccessful; "vine" has a long "i" sound and climbs.`,
+        zhTip: `vein（葉脈）與 vain（徒勞的）讀音相同；vine（藤蔓）長音 i，是攀爬植物。`,
+        items: [
+          { word: `vein`, pos: `n.`, breakdown: `Science 4A (W9)`, def: `A small tube of a leaf that carries water.`, ex: `Veins carry water from the roots to the stem.`, zh: `葉脈` },
+          { word: `vain`, pos: `adj.`, breakdown: `Ch'i-lin Purse (W10)`, def: `Unsuccessful; of no value.`, ex: `She closed her eyes tightly in a vain attempt to hold back the tears.`, zh: `徒勞的；無用的` },
+          { word: `vine`, pos: `n.`, breakdown: `Science 4A (W11)`, def: `Any climbing plant with long, thin stems.`, ex: `A vine is a plant that grows up or over things, especially one which produces grapes.`, zh: `藤蔓植物` }
+        ]
+      },
+      {
+        id: `grp-drapes-drape`,
+        category: `lookalikes`,
+        title: `drapes (n.) vs. drape (v.)`,
+        zhTitle: `drapes (厚窗簾) 與 drape (披上)`,
+        tip: `Same root, different jobs! Plural noun "drapes" are heavy cloth curtains on a window; verb "drape" means to hang cloth loosely over something.`,
+        zhTip: `複數名詞 drapes 指厚窗簾；動詞 drape 指把布料鬆鬆地披掛在物體上。`,
+        items: [
+          { word: `drapes`, pos: `n.`, breakdown: `Ch'i-lin Purse (W9)`, def: `Heavy curtains made with thick cloth.`, ex: `These drapes will need to be professionally cleaned.`, zh: `厚窗簾` },
+          { word: `drape`, pos: `v.`, breakdown: `Perpetual Motion (W15)`, def: `To hang clothes or materials loosely on something.`, ex: `She draped a cover over the old sofa.`, zh: `披上；懸掛` }
+        ]
+      },
+      {
+        id: `grp-depressed-depression`,
+        category: `lookalikes`,
+        title: `depressed vs. depression`,
+        zhTitle: `depressed (沮喪的) 與 depression (凹陷處)`,
+        tip: `In Leonardo's Horse, "depressed" describes feeling sad without hope. In Special Effects, "depression" means a sunken dip in sand or land!`,
+        zhTip: `depressed 指心情沮喪；在特效課文中，depression 指沙地或表面的「凹陷處」。`,
+        items: [
+          { word: `depressed`, pos: `adj.`, breakdown: `Leonardo's Horse (W14)`, def: `Unhappy and without hope.`, ex: `She felt very depressed about the future.`, zh: `沮喪的；憂鬱的` },
+          { word: `depression`, pos: `n.`, breakdown: `Special Effects (W21)`, def: `Part of a surface that is slightly lower than the rest.`, ex: `There was a depression in the sand where he'd been lying.`, zh: `凹陷處` }
+        ]
+      },
+      {
+        id: `grp-models`,
+        category: `lookalikes`,
+        title: `model vs. miniature vs. prototype vs. diorama`,
+        zhTitle: `模型類易混字比較`,
+        tip: `A "prototype" is the VERY FIRST working design. A "miniature" is super tiny. A "diorama" is a full scene with figures in a box or museum.`,
+        zhTip: `prototype 是第一個設計「原型」；miniature 強調「微縮極小」；diorama 是有人物佈景的「立體透視模型」。`,
+        items: [
+          { word: `model`, pos: `n.`, breakdown: `Special Effects (W19)`, def: `A copy of something, usually smaller than the original.`, ex: `I used to build model airplanes.`, zh: `模型` },
+          { word: `miniature`, pos: `n.`, breakdown: `Special Effects (W19)`, def: `Very small; much smaller than usual.`, ex: `He has a miniature of the Eiffel Tower on his desk.`, zh: `微縮模型` },
+          { word: `prototype`, pos: `n.`, breakdown: `Special Effects (W19)`, def: `The first design from which other forms are copied or developed.`, ex: `Scientists have developed a working prototype for the machine.`, zh: `原型` },
+          { word: `diorama`, pos: `n.`, breakdown: `Perpetual Motion (W15)`, def: `A model representing a scene with figures, as in a museum.`, ex: `The new science project is to make a diorama.`, zh: `立體透視模型` }
+        ]
+      },
+      {
+        id: `grp-servants`,
+        category: `lookalikes`,
+        title: `maid vs. footman vs. butler`,
+        zhTitle: `僕役職稱比較`,
+        tip: `From The Ch'i-lin Purse: a "maid" is a female servant; a "footman" opens doors and serves food; the "butler" is the head male servant who organizes others.`,
+        zhTip: `maid 是女僕；footman 是穿制服開門端菜的男僕；butler 是管理其他僕人的首席男管家。`,
+        items: [
+          { word: `maid`, pos: `n.`, breakdown: `Ch'i-lin Purse (W9)`, def: `A woman who works as a servant in a home or hotel.`, ex: `There is a maid to do the housework.`, zh: `女僕` },
+          { word: `footman`, pos: `n.`, breakdown: `Ch'i-lin Purse (W9)`, def: `A male servant in uniform who opens doors and serves food.`, ex: `She summoned a footman, who duly arrived.`, zh: `男僕` },
+          { word: `butler`, pos: `n.`, breakdown: `Ch'i-lin Purse (W10)`, def: `The most important male servant organizing other servants.`, ex: `The butler announced that dinner was served.`, zh: `男管家` }
+        ]
+      },
+      {
+        id: `grp-pawn-reclaim`,
+        category: `lookalikes`,
+        title: `borrow vs. pawn vs. reclaim`,
+        zhTitle: `借用、典當與取回`,
+        tip: `"Borrow" means use and return; "pawn" means leave an item for cash; "reclaim" (re- = back) means take back what is yours.`,
+        zhTip: `borrow 是借來使用；pawn 是拿物品去典當換錢；reclaim（re- 回）是取回屬於自己的東西。`,
+        items: [
+          { word: `borrow`, pos: `v.`, breakdown: `Perpetual Motion (W16)`, def: `To take and use something belonging to someone else and return it later.`, ex: `Can I borrow your umbrella?`, zh: `借入` },
+          { word: `pawn`, pos: `v.`, breakdown: `Ch'i-lin Purse (W11)`, def: `To leave a possession with a pawnbroker in exchange for money.`, ex: `She was forced to pawn her diamond ring.`, zh: `典當` },
+          { word: `reclaim`, pos: `v.`, breakdown: `Ch'i-lin Purse (W11)`, def: `To take back something that was yours.`, ex: `You'll have to go to the police station to reclaim your wallet.`, zh: `取回；贖回` }
+        ]
+      },
+      {
+        id: `grp-respiration`,
+        category: `prefixes`,
+        title: `respiration vs. transpiration vs. respirator`,
+        zhTitle: `respiration / transpiration / respirator 字根比較`,
+        tip: `Root "spir" = breathe! "Respiration" happens in cells for energy; "trans-" (across/out) + "piration" = water passing out of leaves; "-or" = a breathing machine.`,
+        zhTip: `字根 spir 意為「呼吸」：respiration 是細胞呼吸作用；trans-（穿出）表植物葉片蒸散水氣；-or 表「呼吸器」設備。`,
+        items: [
+          { word: `respiration`, pos: `n.`, breakdown: `re- + spir(breathe) + -ation`, def: `The using and releasing of energy in a cell using oxygen.`, ex: `During respiration, cells take in oxygen and give off carbon dioxide and water.`, zh: `呼吸作用` },
+          { word: `transpiration`, pos: `n.`, breakdown: `trans-(across) + spir + -ation`, def: `The process of water passing out from the surface of a plant or leaf.`, ex: `Plants release water through their leaves by transpiration.`, zh: `蒸散作用` },
+          { word: `respirator`, pos: `n.`, breakdown: `re- + spir(breathe) + -or (device)`, def: `Artificial breathing equipment.`, ex: `She was put on a respirator.`, zh: `呼吸器；防毒面具` }
+        ]
+      },
+      {
+        id: `grp-skeleton`,
+        category: `prefixes`,
+        title: `endoskeleton vs. exoskeleton`,
+        zhTitle: `endo- (內) 與 exo- (外) 骨骼`,
+        tip: `"Endo-" means INSIDE (like enter); "Exo-" means OUTSIDE (like exit). Vertebrates have endoskeletons; crabs and insects have exoskeletons.`,
+        zhTip: `字首 endo- 表「內部」，exo- 表「外部」（如 exit 出口）。脊椎動物有內骨骼，螃蟹與昆蟲有外骨骼。`,
+        items: [
+          { word: `endoskeleton`, pos: `n.`, breakdown: `endo- (inside) + skeleton`, def: `A hard frame supporting a vertebrate's body on the inside.`, ex: `Endoskeleton is an internal support structure.`, zh: `內骨骼` },
+          { word: `exoskeleton`, pos: `n.`, breakdown: `exo- (outside) + skeleton`, def: `A hard outer layer covering and protecting an invertebrate's body.`, ex: `The white shells found on shore are exoskeletons of dead animals.`, zh: `外骨骼` }
+        ]
+      },
+      {
+        id: `grp-vertebrate`,
+        category: `prefixes`,
+        title: `vertebrate vs. invertebrate`,
+        zhTitle: `in- (無) 脊椎與脊椎動物`,
+        tip: `Prefix "in-" means NOT or WITHOUT. Vertebrates HAVE a spine (backbone); INvertebrates do NOT have a spine.`,
+        zhTip: `字首 in- 表示「沒有／非」。vertebrate 有脊椎，invertebrate 無脊椎。`,
+        items: [
+          { word: `vertebrate`, pos: `n.`, breakdown: `vertebr(spine) + -ate`, def: `An animal that has a spine.`, ex: `There are more invertebrates than vertebrates on earth.`, zh: `脊椎動物` },
+          { word: `invertebrate`, pos: `n.`, breakdown: `in- (without) + vertebrate`, def: `An animal with no spine.`, ex: `Invertebrates, such as worms, are the main diet of these water birds.`, zh: `無脊椎動物` }
+        ]
+      },
+      {
+        id: `grp-prefixes-neg`,
+        category: `prefixes`,
+        title: `nonwoody vs. seedless vs. pre-historic vs. re-assemble`,
+        zhTitle: `常見字首字尾 (non- / -less / pre- / re-)`,
+        tip: `"non-" = not; "-less" = without; "pre-" = before; "re-" = again. Spotting the prefix/suffix unlocks the meaning immediately!`,
+        zhTip: `non-（非）、-less（無）、pre-（在…之前）、re-（再次），認出字首字尾就能馬上判斷字義。`,
+        items: [
+          { word: `nonwoody`, pos: `adj.`, breakdown: `non- (not) + woody`, def: `Describing plants that do not have hard stems.`, ex: `Remove the woody part of the stem and finely cut the nonwoody part.`, zh: `非木質的` },
+          { word: `seedless`, pos: `adj.`, breakdown: `seed + -less (without)`, def: `Without seeds.`, ex: `Ferns and mosses are seedless plants.`, zh: `無種子的` },
+          { word: `pre-historic`, pos: `adj.`, breakdown: `pre- (before) + historic`, def: `Before history was written down.`, ex: `In prehistoric times, humans lived on Earth without leaving a written record.`, zh: `史前的` },
+          { word: `re-assemble`, pos: `v.`, breakdown: `re- (again) + assemble`, def: `To fit the parts of something together again.`, ex: `We had to take the table apart and reassemble it upstairs.`, zh: `重新組裝` }
+        ]
+      },
+      {
+        id: `grp-flower-parts`,
+        category: `biology`,
+        title: `stamen vs. pistil vs. ovary`,
+        zhTitle: `花朵生殖構造：雄蕊、雌蕊與子房`,
+        tip: `Memory trick: staMEN has "MEN" (the MALE part making pollen); PISTIL is the FEMALE organ that catches pollen and holds the OVARY (storing eggs).`,
+        zhTip: `記憶法：staMEN 含 MEN（雄蕊，產生花粉）；pistil 為雌蕊（接收花粉），內含 ovary（子房，儲存卵細胞並發育成種子）。`,
+        items: [
+          { word: `stamen`, pos: `n.`, breakdown: `Male Flower Organ`, def: `The male part of a flower holding an anther.`, ex: `The center of each flower usually has several stamens.`, zh: `雄蕊` },
+          { word: `pistil`, pos: `n.`, breakdown: `Female Flower Organ`, def: `The female organs of a flower that receive pollen and produce seeds.`, ex: `A pistil is a seed-bearing organ of a flowering plant.`, zh: `雌蕊` },
+          { word: `ovary`, pos: `n.`, breakdown: `Inside the Pistil`, def: `The part of a plant that produces seeds and stores eggs.`, ex: `The ovary in a flower stores eggs.`, zh: `子房` }
+        ]
+      },
+      {
+        id: `grp-plant-cycle`,
+        category: `biology`,
+        title: `pollination vs. fertilization vs. germination`,
+        zhTitle: `植物繁殖三部曲：授粉 → 受精 → 發芽`,
+        tip: `Follow the sequence! 1) Pollination: pollen lands on the pistil. 2) Fertilization: male + female cells join. 3) Germination: the seed sprouts into a seedling!`,
+        zhTip: `記住順序：1. pollination（花粉移動到雌蕊）→ 2. fertilization（精卵結合）→ 3. germination（種子發芽長成幼苗）。`,
+        items: [
+          { word: `pollination`, pos: `n.`, breakdown: `Step 1: Pollen Moves`, def: `When pollen is moved from the anther to the pistil of a flower.`, ex: `Natural pollination may occur by wind.`, zh: `授粉` },
+          { word: `fertilization`, pos: `n.`, breakdown: `Step 2: Cells Join`, def: `When male and female sex cells of a flower join together.`, ex: `Immediately after fertilization, the cells of the egg divide.`, zh: `受精` },
+          { word: `germination`, pos: `n.`, breakdown: `Step 3: Seed Sprouts`, def: `The process by which a seed starts to grow.`, ex: `Keep the seeds in warm, damp conditions to encourage germination.`, zh: `發芽` }
+        ]
+      },
+      {
+        id: `grp-photosynthesis`,
+        category: `biology`,
+        title: `photosynthesis vs. chlorophyll vs. stoma (stomata)`,
+        zhTitle: `植物葉片與能量：光合作用、葉綠素與氣孔`,
+        tip: `"Chlorophyll" is the green pigment; "stomata" are tiny leaf pores letting gas/water in and out; "photosynthesis" is the whole food-making process.`,
+        zhTip: `chlorophyll 是吸收陽光的綠色葉綠素；stomata 是葉表氣孔；photosynthesis 則是整個光合作用製造養分的過程。`,
+        items: [
+          { word: `photosynthesis`, pos: `n.`, breakdown: `photo-(light) + synthesis`, def: `How green plants turn CO2 and water into food using sunlight.`, ex: `The basis of photosynthesis is the trapping of light energy from the Sun by chlorophyll.`, zh: `光合作用` },
+          { word: `chlorophyll`, pos: `n.`, breakdown: `Green Pigment`, def: `The green substance in plants that takes in light from the sun.`, ex: `Chlorophyll is a pigment that gives plants their green color.`, zh: `葉綠素` },
+          { word: `stoma (stomata)`, pos: `n.`, breakdown: `Leaf Pore`, def: `A tiny pore (hole) in the outer layer of a plant's leaf or stem.`, ex: `Smaller stomata mean that plants will absorb less groundwater.`, zh: `氣孔` }
+        ]
+      },
+      {
+        id: `grp-body-systems`,
+        category: `biology`,
+        title: `circulatory vs. respiratory vs. digestive vs. excretory`,
+        zhTitle: `動物體內四大器官系統比較`,
+        tip: `Circulatory = blood/heart (circle); Respiratory = oxygen/lungs (breathe); Digestive = stomach breaking food; Excretory = kidneys/bladder removing waste.`,
+        zhTip: `circulatory（血液循環）、respiratory（氧氣呼吸）、digestive（胃部消化）、excretory（腎臟與膀胱排泄廢物）。`,
+        items: [
+          { word: `circulatory system`, pos: `n.`, breakdown: `Heart, Blood, Vessels`, def: `An organ system that moves blood throughout the body.`, ex: `The heart, blood, and blood vessels are organs that make up an animal's circulatory system.`, zh: `循環系統` },
+          { word: `respiratory system`, pos: `n.`, breakdown: `Lungs / Gills`, def: `An organ system that brings oxygen to cells and removes waste gas.`, ex: `An animal gets the oxygen it needs to live through the respiratory system.`, zh: `呼吸系統` },
+          { word: `digestive system`, pos: `n.`, breakdown: `Stomach, Digestive Juice`, def: `An organ system that breaks down food for fuel.`, ex: `Your digestive system helps you digest and absorb nutrition from your food.`, zh: `消化系統` },
+          { word: `excretory system`, pos: `n.`, breakdown: `Kidneys, Bladder, Skin`, def: `An organ system that removes wastes from the body.`, ex: `The excretory system removes wastes from the body.`, zh: `排泄系統` }
+        ]
+      }
+    ];
+
+    // Confusing Words Mini-Game Questions
+    const CONFUSING_QUESTIONS = [
+      { id: `cq-1`, category: `homophones`, prompt: `Play a C major ______ on the keyboard.`, options: [`chord`, `cord`], answer: `chord`, explain: `"Chord" (with an H for Harmony) means three or more musical notes played together. "Cord" is a wire or string.` },
+      { id: `cq-2`, category: `homophones`, prompt: `I followed the telephone ______ and found the wall socket.`, options: [`cord`, `chord`], answer: `cord`, explain: `"Cord" (no H) is a plastic-covered wire carrying electricity or signals.` },
+      { id: `cq-3`, category: `homophones`, prompt: `______ carry water from the roots to the stem inside a leaf.`, options: [`Veins`, `Vains`, `Vines`], answer: `Veins`, explain: `"Veins" are small tubes in a leaf. "Vain" means unsuccessful, and "vine" is a climbing plant.` },
+      { id: `cq-4`, category: `homophones`, prompt: `She closed her eyes tightly in a ______ attempt to hold back the tears.`, options: [`vain`, `vein`, `vine`], answer: `vain`, explain: `In "vain" means unsuccessful or of no value.` },
+      { id: `cq-5`, category: `homophones`, prompt: `A ______ is a climbing plant with long, thin stems that can produce grapes.`, options: [`vine`, `vein`, `vain`], answer: `vine`, explain: `"Vine" (long i sound) is a climbing plant.` },
+      { id: `cq-6`, category: `lookalikes`, prompt: `These thick velvet ______ will need to be professionally cleaned.`, options: [`drapes`, `drape`], answer: `drapes`, explain: `"Drapes" (plural noun) means heavy curtains made with thick cloth.` },
+      { id: `cq-7`, category: `lookalikes`, prompt: `She decided to ______ a colorful cover loosely over the old sofa.`, options: [`drape`, `drapes`], answer: `drape`, explain: `"Drape" (verb) means to hang cloth or materials loosely over something.` },
+      { id: `cq-8`, category: `lookalikes`, prompt: `There was a shallow ______ in the sand where the giant turtle had rested.`, options: [`depression`, `depressed`], answer: `depression`, explain: `In Special Effects, "depression" (noun) means a sunken dip or lower part of a surface.` },
+      { id: `cq-9`, category: `lookalikes`, prompt: `Leonardo felt ______ when his giant bronze horse model was destroyed before casting.`, options: [`depressed`, `depression`], answer: `depressed`, explain: `"Depressed" (adjective) describes feeling unhappy and without hope.` },
+      { id: `cq-10`, category: `lookalikes`, prompt: `Scientists built the very first working ______ before making copies of the machine.`, options: [`prototype`, `diorama`, `miniature`], answer: `prototype`, explain: `A "prototype" is the first design from which other forms are copied or developed.` },
+      { id: `cq-11`, category: `lookalikes`, prompt: `The ______ is the highest-ranking male servant who organizes all the other servants.`, options: [`butler`, `footman`, `maid`], answer: `butler`, explain: `The "butler" organizes the other servants; a "footman" opens doors and serves food.` },
+      { id: `cq-12`, category: `lookalikes`, prompt: `Because she had no money left, she had to ______ her jewelry and later return to ______ it.`, options: [`pawn / reclaim`, `borrow / own`, `own / pawn`], answer: `pawn / reclaim`, explain: `"Pawn" means leave a possession for money; "reclaim" means take back what is yours.` },
+      { id: `cq-13`, category: `prefixes`, prompt: `Plants release water vapor through their leaves by ______.`, options: [`transpiration`, `respiration`, `respirator`], answer: `transpiration`, explain: `"Trans-" means across/out: transpiration is water passing out from plant leaves.` },
+      { id: `cq-14`, category: `prefixes`, prompt: `During ______, cells take in oxygen and release energy, carbon dioxide, and water.`, options: [`respiration`, `transpiration`, `respirator`], answer: `respiration`, explain: `"Respiration" is the cellular process of using and releasing energy with oxygen.` },
+      { id: `cq-15`, category: `prefixes`, prompt: `When toxic fumes filled the workshop, workers wore a ______ to breathe safely.`, options: [`respirator`, `respiration`, `transpiration`], answer: `respirator`, explain: `The suffix "-or" indicates a device: a "respirator" is artificial breathing equipment.` },
+      { id: `cq-16`, category: `prefixes`, prompt: `The white shells washed up on the beach are ______ of crabs and other sea creatures.`, options: [`exoskeletons`, `endoskeletons`], answer: `exoskeletons`, explain: `"Exo-" means outside (like exit). Crabs and insects wear their skeleton on the outside.` },
+      { id: `cq-17`, category: `prefixes`, prompt: `Humans, birds, and fish have an ______ supporting their body from the inside.`, options: [`endoskeleton`, `exoskeleton`], answer: `endoskeleton`, explain: `"Endo-" means inside. Vertebrates have an internal support structure.` },
+      { id: `cq-18`, category: `prefixes`, prompt: `Worms, spiders, and octopuses have no spine, so they are called ______.`, options: [`invertebrates`, `vertebrates`], answer: `invertebrates`, explain: `Prefix "in-" means without: invertebrates have no backbone.` },
+      { id: `cq-19`, category: `prefixes`, prompt: `Ferns and mosses reproduce with spores instead of seeds; they are ______ plants.`, options: [`seedless`, `nonwoody`, `seed plants`], answer: `seedless`, explain: `Suffix "-less" means without: "seedless" means without seeds.` },
+      { id: `cq-20`, category: `prefixes`, prompt: `We took the big model apart to carry it upstairs, then had to ______ it.`, options: [`re-assemble`, `pre-historic`, `nonwoody`], answer: `re-assemble`, explain: `Prefix "re-" means again: "re-assemble" means fit the parts together again.` },
+      { id: `cq-21`, category: `biology`, prompt: `The ______ is the male part of a flower that holds an anther with pollen.`, options: [`stamen`, `pistil`, `ovary`], answer: `stamen`, explain: `Remember staMEN = MALE organ of the flower. The "pistil" is the female organ.` },
+      { id: `cq-22`, category: `biology`, prompt: `The ______ is the female organ of a flower that receives pollen to produce seeds.`, options: [`pistil`, `stamen`, `chlorophyll`], answer: `pistil`, explain: `The "pistil" receives pollen and houses the ovary where eggs are stored.` },
+      { id: `cq-23`, category: `biology`, prompt: `When wind or bees move pollen from an anther to a pistil, ______ occurs.`, options: [`pollination`, `fertilization`, `germination`], answer: `pollination`, explain: `"Pollination" is the movement of pollen to the pistil (Step 1).` },
+      { id: `cq-24`, category: `biology`, prompt: `Immediately after ______, when male and female sex cells join together, the egg cells divide.`, options: [`fertilization`, `pollination`, `germination`], answer: `fertilization`, explain: `"Fertilization" is when male and female sex cells join together (Step 2).` },
+      { id: `cq-25`, category: `biology`, prompt: `Keep seeds warm and damp to encourage ______, when the seed starts to grow.`, options: [`germination`, `pollination`, `fertilization`], answer: `germination`, explain: `"Germination" is when a seed sprouts and starts growing into a seedling (Step 3).` },
+      { id: `cq-26`, category: `biology`, prompt: `______ inside leaf cells traps light energy from the sun for photosynthesis.`, options: [`Chlorophyll`, `Stomata`, `Nectar`], answer: `Chlorophyll`, explain: `"Chlorophyll" is the green pigment that traps sunlight; "stomata" are tiny leaf pores.` },
+      { id: `cq-27`, category: `biology`, prompt: `The ______ removes liquid wastes from the blood using the kidneys and bladder.`, options: [`excretory system`, `circulatory system`, `digestive system`], answer: `excretory system`, explain: `The "excretory system" filters and removes waste; "circulatory" moves blood; "digestive" breaks down food.` }
+    ];
+
+    // =========================================================================
+    // APP STATE & PERSISTENCE
+    // =========================================================================
+    const MATCH_COLORS = [
+      `var(--data-1)`,
+      `var(--data-2)`,
+      `var(--data-3)`,
+      `var(--data-4)`,
+      `var(--positive)`,
+      `var(--secondary)`,
+      `var(--primary)`,
+      `var(--warning)`
+    ];
+
+    let appState = {
+      mode: `matching`,
+      lessonFilter: `all`,
+      showChinese: false,
+      soundEnabled: true,
+      pairCount: 6,
+      masteredIds: [],
+      trickyIds: [],
+      roundsCleared: 0,
+      streak: 0,
+      bestStreak: 0,
+      confusingFilter: `all`,
+      studySearch: ``,
+      studyStatusFilter: `all`,
+      resetArmed: false
+    };
+
+    // Active round state (transient, re-dealt cleanly)
+    let matchRound = {
+      pairs: [],
+      leftItems: [],
+      rightItems: [],
+      selectedLeftId: null,
+      selectedRightId: null,
+      matchedMap: {}, // wordId -> badgeLetter
+      wrongFlash: { left: null, right: null },
+      mistakes: 0,
+      startTime: Date.now(),
+      elapsedSec: 0,
+      timerHandle: null,
+      completed: false,
+      feedback: `Tap an English word on the left, then tap its matching English definition on the right.`
+    };
+
+    let confusingQuiz = {
+      category: `all`,
+      queue: [],
+      index: 0,
+      score: 0,
+      selectedOption: null,
+      answered: false,
+      finished: false
+    };
+
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === `match`) {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === `wrong`) {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === `win`) {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = `sine`;
+            o.frequency.setValueAtTime(freq, now + idx * 0.08);
+            g.gain.setValueAtTime(0.12, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + idx * 0.08);
+            o.stop(now + idx * 0.08 + 0.26);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors in restricted sandboxes
+      }
+    }
+
+    function speakWord(text) {
+      try {
+        if (!(`speechSynthesis` in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `en-US`;
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Speech synthesis unavailable
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            mode: appState.mode,
+            lessonFilter: appState.lessonFilter,
+            showChinese: appState.showChinese,
+            soundEnabled: appState.soundEnabled,
+            pairCount: appState.pairCount,
+            masteredIds: appState.masteredIds,
+            trickyIds: appState.trickyIds,
+            roundsCleared: appState.roundsCleared,
+            streak: appState.streak,
+            bestStreak: appState.bestStreak,
+            confusingFilter: appState.confusingFilter
+          });
+        } catch (e) {
+          // Ignore persistence errors
+        }
+      }
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.mode === `string`) appState.mode = saved.mode;
+      if (typeof saved.lessonFilter === `string`) appState.lessonFilter = saved.lessonFilter;
+      if (typeof saved.showChinese === `boolean`) appState.showChinese = saved.showChinese;
+      if (typeof saved.soundEnabled === `boolean`) appState.soundEnabled = saved.soundEnabled;
+      if (typeof saved.pairCount === `number`) appState.pairCount = saved.pairCount;
+      if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+      if (Array.isArray(saved.trickyIds)) appState.trickyIds = saved.trickyIds;
+      if (typeof saved.roundsCleared === `number`) appState.roundsCleared = saved.roundsCleared;
+      if (typeof saved.streak === `number`) appState.streak = saved.streak;
+      if (typeof saved.bestStreak === `number`) appState.bestStreak = saved.bestStreak;
+      if (typeof saved.confusingFilter === `string`) appState.confusingFilter = saved.confusingFilter;
+    }
+
+    // =========================================================================
+    // HEADER & STATS SYNC
+    // =========================================================================
+    function syncHeaderUI() {
+      document.body.classList.toggle(`show-zh`, appState.showChinese);
+
+      const zhBtn = document.getElementById(`btn-zh-toggle`);
+      const zhLabel = document.getElementById(`zh-toggle-label`);
+      if (zhBtn && zhLabel) {
+        zhBtn.setAttribute(`aria-pressed`, appState.showChinese ? `true` : `false`);
+        zhLabel.textContent = appState.showChinese ? `Chinese Hints: ON (中文)` : `Chinese Hints: OFF`;
+      }
+
+      const soundBtn = document.getElementById(`btn-sound-toggle`);
+      const soundLabel = document.getElementById(`sound-toggle-label`);
+      if (soundBtn && soundLabel) {
+        soundBtn.setAttribute(`aria-pressed`, appState.soundEnabled ? `true` : `false`);
+        soundLabel.textContent = appState.soundEnabled ? `Sound: ON` : `Sound: OFF`;
+      }
+
+      const total = VOCAB.length;
+      const masteredCount = appState.masteredIds.length;
+      const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+
+      const elMastered = document.getElementById(`stat-mastered`);
+      const elBar = document.getElementById(`stat-mastered-bar`);
+      const elStreak = document.getElementById(`stat-streak`);
+      const elRounds = document.getElementById(`stat-rounds`);
+      const elTricky = document.getElementById(`stat-tricky`);
+
+      if (elMastered) elMastered.textContent = `${masteredCount} / ${total}`;
+      if (elBar) elBar.style.width = `${pct}%`;
+      if (elStreak) elStreak.textContent = `${appState.streak}`;
+      if (elRounds) elRounds.textContent = `${appState.roundsCleared}`;
+      if (elTricky) elTricky.textContent = `${appState.trickyIds.length}`;
+
+      [`matching`, `confusing`, `study`, `progress`].forEach((m) => {
+        const tab = document.getElementById(`tab-${m}`);
+        if (tab) tab.setAttribute(`aria-selected`, appState.mode === m ? `true` : `false`);
+      });
+    }
+
+    function toggleChineseMode() {
+      appState.showChinese = !appState.showChinese;
+      syncHeaderUI();
+      saveState();
+      if (appState.mode === `matching`) drawMatchLines();
+    }
+
+    function toggleSoundMode() {
+      appState.soundEnabled = !appState.soundEnabled;
+      syncHeaderUI();
+      saveState();
+    }
+
+    function switchMode(newMode) {
+      appState.mode = newMode;
+      appState.resetArmed = false;
+      syncHeaderUI();
+      saveState();
+      renderMainWorkspace();
+    }
+
+    function setLessonFilter(lessonId) {
+      appState.lessonFilter = lessonId;
+      saveState();
+      if (appState.mode === `matching`) {
+        dealMatchRound(false);
+      } else {
+        renderMainWorkspace();
+      }
+    }
+
+    function setPairCount(count) {
+      appState.pairCount = count;
+      saveState();
+      dealMatchRound(false);
+    }
+
+    // =========================================================================
+    // WORD MATCHING ENGINE (ALL-ENGLISH)
+    // =========================================================================
+    function getFilteredVocab(lessonId) {
+      if (lessonId === `tricky`) {
+        const list = VOCAB.filter((v) => appState.trickyIds.includes(v.id));
+        return list.length >= 4 ? list : VOCAB.filter((v) => v.lesson !== `science`);
+      }
+      if (lessonId === `all`) {
+        return VOCAB.filter((v) => v.lesson !== `science`);
+      }
+      return VOCAB.filter((v) => v.lesson === lessonId);
+    }
+
+    function stopMatchTimer() {
+      if (matchRound.timerHandle) {
+        clearInterval(matchRound.timerHandle);
+        matchRound.timerHandle = null;
+      }
+    }
+
+    function startMatchTimer() {
+      stopMatchTimer();
+      matchRound.startTime = Date.now();
+      matchRound.elapsedSec = 0;
+      matchRound.timerHandle = setInterval(() => {
+        if (matchRound.completed || appState.mode !== `matching`) return;
+        matchRound.elapsedSec = Math.floor((Date.now() - matchRound.startTime) / 1000);
+        const timerEl = document.getElementById(`match-timer-val`);
+        if (timerEl) timerEl.textContent = formatTime(matchRound.elapsedSec);
+      }, 1000);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${s < 10 ? `0` : ``}${s}`;
+    }
+
+    function dealMatchRound(prioritizeTricky) {
+      let pool = getFilteredVocab(prioritizeTricky ? `tricky` : appState.lessonFilter);
+      if (pool.length === 0) pool = VOCAB;
+
+      // Prioritize unmastered words first so learners progress through the whole deck
+      const unmastered = shuffleArray(pool.filter((v) => !appState.masteredIds.includes(v.id)));
+      const mastered = shuffleArray(pool.filter((v) => appState.masteredIds.includes(v.id)));
+      const ordered = unmastered.concat(mastered);
+
+      const targetCount = Math.min(appState.pairCount, ordered.length);
+      const chosen = ordered.slice(0, targetCount);
+
+      matchRound.pairs = chosen;
+      matchRound.leftItems = shuffleArray(chosen);
+      matchRound.rightItems = shuffleArray(chosen);
+      matchRound.selectedLeftId = null;
+      matchRound.selectedRightId = null;
+      matchRound.matchedMap = {};
+      matchRound.wrongFlash = { left: null, right: null };
+      matchRound.mistakes = 0;
+      matchRound.completed = false;
+      matchRound.feedback = `Tap an English word on the left, then tap its matching English definition on the right.`;
+
+      startMatchTimer();
+      renderMainWorkspace();
+    }
+
+    function selectMatchTile(side, id) {
+      if (matchRound.completed) return;
+      if (matchRound.matchedMap[id]) return;
+
+      if (side === `left`) {
+        matchRound.selectedLeftId = (matchRound.selectedLeftId === id) ? null : id;
+      } else {
+        matchRound.selectedRightId = (matchRound.selectedRightId === id) ? null : id;
+      }
+
+      if (matchRound.selectedLeftId && matchRound.selectedRightId) {
+        evaluateMatchPair(matchRound.selectedLeftId, matchRound.selectedRightId);
+      } else {
+        renderMainWorkspace();
+      }
+    }
+
+    function evaluateMatchPair(leftId, rightId) {
+      if (leftId === rightId) {
+        const matchedCount = Object.keys(matchRound.matchedMap).length;
+        const badgeLetter = String.fromCharCode(65 + matchedCount);
+        matchRound.matchedMap[leftId] = badgeLetter;
+        matchRound.selectedLeftId = null;
+        matchRound.selectedRightId = null;
+
+        if (!appState.masteredIds.includes(leftId)) {
+          appState.masteredIds.push(leftId);
+        }
+        // Remove from tricky if nailed cleanly
+        appState.trickyIds = appState.trickyIds.filter((tid) => tid !== leftId);
+
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+
+        const wordObj = VOCAB.find((v) => v.id === leftId);
+        const wordName = wordObj ? wordObj.word : `Word`;
+
+        if (Object.keys(matchRound.matchedMap).length === matchRound.pairs.length) {
+          matchRound.completed = true;
+          stopMatchTimer();
+          appState.roundsCleared += 1;
+          matchRound.feedback = `All ${matchRound.pairs.length} pairs matched in ${formatTime(matchRound.elapsedSec)} with ${matchRound.mistakes} ${matchRound.mistakes === 1 ? `mistake` : `mistakes`}!`;
+          playTone(`win`);
+        } else {
+          matchRound.feedback = `Matched "${wordName}"! Keep going.`;
+          playTone(`match`);
+        }
+
+        syncHeaderUI();
+        saveState();
+        renderMainWorkspace();
+      } else {
+        // Mismatch
+        matchRound.mistakes += 1;
+        appState.streak = 0;
+        if (!appState.trickyIds.includes(leftId)) appState.trickyIds.push(leftId);
+
+        matchRound.wrongFlash = { left: leftId, right: rightId };
+        matchRound.selectedLeftId = null;
+        matchRound.selectedRightId = null;
+        matchRound.feedback = `Not a match — check the definition clues carefully and try again.`;
+        playTone(`wrong`);
+
+        syncHeaderUI();
+        saveState();
+        renderMainWorkspace();
+
+        setTimeout(() => {
+          matchRound.wrongFlash = { left: null, right: null };
+          renderMainWorkspace();
+        }, 550);
+      }
+    }
+
+    function drawMatchLines() {
+      const stage = document.getElementById(`match-stage`);
+      const svg = document.getElementById(`match-lines-svg`);
+      if (!stage || !svg) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      if (stageRect.width === 0 || stageRect.height === 0) return;
+
+      svg.setAttribute(`viewBox`, `0 0 ${stageRect.width} ${stageRect.height}`);
+      let pathsHtml = ``;
+
+      const matchedIds = Object.keys(matchRound.matchedMap);
+      matchedIds.forEach((id, idx) => {
+        const leftEl = document.getElementById(`tile-left-${id}`);
+        const rightEl = document.getElementById(`tile-right-${id}`);
+        if (!leftEl || !rightEl) return;
+
+        const lr = leftEl.getBoundingClientRect();
+        const rr = rightEl.getBoundingClientRect();
+
+        const x1 = lr.right - stageRect.left;
+        const y1 = lr.top + lr.height / 2 - stageRect.top;
+        const x2 = rr.left - stageRect.left;
+        const y2 = rr.top + rr.height / 2 - stageRect.top;
+
+        const dx = Math.abs(x2 - x1) * 0.45;
+        const color = MATCH_COLORS[idx % MATCH_COLORS.length];
+
+        pathsHtml += `<path d="M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" opacity="0.85" />`;
+        pathsHtml += `<circle cx="${x1}" cy="${y1}" r="5" fill="${color}" />`;
+        pathsHtml += `<circle cx="${x2}" cy="${y2}" r="5" fill="${color}" />`;
+      });
+
+      svg.innerHTML = pathsHtml;
+    }
+
+    // =========================================================================
+    // CONFUSING WORDS LAB & MINI-GAME
+    // =========================================================================
+    function startConfusingQuiz(cat) {
+      confusingQuiz.category = cat || appState.confusingFilter || `all`;
+      const pool = confusingQuiz.category === `all`
+        ? CONFUSING_QUESTIONS
+        : CONFUSING_QUESTIONS.filter((q) => q.category === confusingQuiz.category);
+
+      confusingQuiz.queue = shuffleArray(pool).slice(0, Math.min(8, pool.length));
+      confusingQuiz.index = 0;
+      confusingQuiz.score = 0;
+      confusingQuiz.selectedOption = null;
+      confusingQuiz.answered = false;
+      confusingQuiz.finished = false;
+      renderMainWorkspace();
+    }
+
+    function setConfusingFilter(cat) {
+      appState.confusingFilter = cat;
+      saveState();
+      startConfusingQuiz(cat);
+    }
+
+    function answerConfusingQuestion(optionIdx) {
+      if (confusingQuiz.answered || confusingQuiz.finished) return;
+      const q = confusingQuiz.queue[confusingQuiz.index];
+      if (!q) return;
+      const option = q.options[optionIdx];
+      if (option === undefined) return;
+
+      confusingQuiz.selectedOption = option;
+      confusingQuiz.answered = true;
+
+      if (option === q.answer) {
+        confusingQuiz.score += 1;
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        playTone(`match`);
+      } else {
+        appState.streak = 0;
+        playTone(`wrong`);
+      }
+
+      syncHeaderUI();
+      saveState();
+      renderMainWorkspace();
+    }
+
+    function nextConfusingQuestion() {
+      if (confusingQuiz.index + 1 < confusingQuiz.queue.length) {
+        confusingQuiz.index += 1;
+        confusingQuiz.selectedOption = null;
+        confusingQuiz.answered = false;
+      } else {
+        confusingQuiz.finished = true;
+        appState.roundsCleared += 1;
+        playTone(`win`);
+        syncHeaderUI();
+        saveState();
+      }
+      renderMainWorkspace();
+    }
+
+    // =========================================================================
+    // STUDY CARDS FILTERS
+    // =========================================================================
+    function updateStudySearch(val) {
+      appState.studySearch = val;
+      renderStudyCardsGridOnly();
+    }
+
+    function updateStudyStatusFilter(val) {
+      appState.studyStatusFilter = val;
+      renderStudyCardsGridOnly();
+    }
+
+    function clearStudyFilters() {
+      appState.studySearch = ``;
+      appState.studyStatusFilter = `all`;
+      renderMainWorkspace();
+    }
+
+    function practiceLessonMatching(lessonId) {
+      appState.lessonFilter = lessonId === `science` ? `all` : lessonId;
+      appState.mode = `matching`;
+      syncHeaderUI();
+      saveState();
+      dealMatchRound(false);
+    }
+
+    function practiceTrickyMatching() {
+      appState.mode = `matching`;
+      syncHeaderUI();
+      saveState();
+      dealMatchRound(true);
+    }
+
+    function toggleMasteredManual(id) {
+      if (appState.masteredIds.includes(id)) {
+        appState.masteredIds = appState.masteredIds.filter((x) => x !== id);
+      } else {
+        appState.masteredIds.push(id);
+        appState.trickyIds = appState.trickyIds.filter((x) => x !== id);
+      }
+      syncHeaderUI();
+      saveState();
+      if (appState.mode === `study`) {
+        renderStudyCardsGridOnly();
+      } else {
+        renderMainWorkspace();
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (!appState.resetArmed) {
+        appState.resetArmed = true;
+        if (btn) btn.textContent = `Tap again to confirm reset`;
+        return;
+      }
+      appState.resetArmed = false;
+      appState.masteredIds = [];
+      appState.trickyIds = [];
+      appState.roundsCleared = 0;
+      appState.streak = 0;
+      appState.bestStreak = 0;
+      syncHeaderUI();
+      saveState();
+      dealMatchRound(false);
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderLessonFilterBar(includeScience) {
+      const list = includeScience ? LESSONS : LESSONS.filter((l) => l.id !== `science`);
+      return `
+        <div class="filter-bar" role="region" aria-label="Lesson Filter">
+          <div class="field-group" style="flex: 1;">
+            <span class="field-label">Reading Street 5.1 Lesson Filter</span>
+            <div class="chip-group">
+              ${list.map((l) => `
+                <button
+                  type="button"
+                  class="chip"
+                  aria-pressed="${appState.lessonFilter === l.id ? `true` : `false`}"
+                  onclick="setLessonFilter('${l.id}')"
+                >
+                  <span>${escapeHtml(l.short)}</span>
+                  <span style="opacity: 0.75; font-size: 0.85em;">${escapeHtml(l.weeks)}</span>
+                  <span class="zh-only">${escapeHtml(l.zh)}</span>
+                </button>
+              `).join(``)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMatchingView() {
+      const totalMatched = Object.keys(matchRound.matchedMap).length;
+      const totalPairs = matchRound.pairs.length;
+      const currentLesson = LESSONS.find((l) => l.id === appState.lessonFilter) || LESSONS[0];
+      const bannerClass = matchRound.completed
+        ? `match-banner celebrate`
+        : (matchRound.wrongFlash.left ? `match-banner error-msg` : `match-banner`);
+
+      return `
+        ${renderLessonFilterBar(false)}
+
+        <section class="match-panel" aria-label="Word Matching Game">
+          <div class="section-head" style="margin-bottom: 0;">
+            <div>
+              <h2 class="section-title">
+                All-English Word Matching
+                <span class="zh-only" style="color: var(--primary); font-size: 0.85em;">單字連連看</span>
+              </h2>
+              <p class="section-desc">
+                Match each English word from <strong>${escapeHtml(currentLesson.label)}</strong> with its exact English definition.
+              </p>
+            </div>
+            <div class="match-controls">
+              <div class="chip-group" aria-label="Pairs per round">
+                <button type="button" class="chip" aria-pressed="${appState.pairCount === 6 ? `true` : `false`}" onclick="setPairCount(6)">6 Pairs</button>
+                <button type="button" class="chip" aria-pressed="${appState.pairCount === 8 ? `true` : `false`}" onclick="setPairCount(8)">8 Pairs</button>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="dealMatchRound(false)">
+                <i data-lucide="shuffle" width="18" height="18" aria-hidden="true"></i>
+                <span>New Round</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="match-hud">
+            <div class="hud-metrics">
+              <div class="hud-item">
+                <span class="stat-label">Matched</span>
+                <span class="stat-value pink">${totalMatched} / ${totalPairs}</span>
+              </div>
+              <div class="hud-item">
+                <span class="stat-label">Mistakes</span>
+                <span class="stat-value">${matchRound.mistakes}</span>
+              </div>
+              <div class="hud-item">
+                <span class="stat-label">Elapsed</span>
+                <span class="stat-value grape" id="match-timer-val">${formatTime(matchRound.elapsedSec)}</span>
+              </div>
+            </div>
+            <div style="min-width: 180px; flex: 1; max-width: 280px;">
+              <span class="stat-label">Round Progress</span>
+              <div class="mini-progress-track">
+                <div class="mini-progress-fill" style="width: ${totalPairs > 0 ? Math.round((totalMatched / totalPairs) * 100) : 0}%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="${bannerClass}" role="status" aria-live="polite">
+            <span>${escapeHtml(matchRound.feedback)}</span>
+            ${matchRound.completed ? `
+              <button type="button" class="btn btn-primary" onclick="dealMatchRound(false)">
+                <span>Play Next Set</span>
+                <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+              </button>
+            ` : ``}
+          </div>
+
+          <!-- Strictly All-English Matching Stage -->
+          <div class="match-stage" id="match-stage">
+            <svg class="match-lines-svg" id="match-lines-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+
+            <div class="match-col" role="group" aria-label="English Words">
+              <div class="match-col-label">English Words</div>
+              ${matchRound.leftItems.map((item) => {
+                const badge = matchRound.matchedMap[item.id];
+                const isSelected = matchRound.selectedLeftId === item.id;
+                const isWrong = matchRound.wrongFlash.left === item.id;
+                const cls = `match-tile${badge ? ` matched` : ``}${isSelected ? ` selected` : ``}${isWrong ? ` wrong` : ``}`;
+                return `
+                  <button
+                    type="button"
+                    id="tile-left-${item.id}"
+                    class="${cls}"
+                    ${badge ? `disabled` : ``}
+                    aria-pressed="${isSelected ? `true` : `false`}"
+                    onclick="selectMatchTile('left', '${item.id}')"
+                  >
+                    <span class="tile-word">${escapeHtml(item.word)}</span>
+                    ${badge
+                      ? `<span class="pair-badge">${badge}</span>`
+                      : `<span class="tile-pos">${escapeHtml(item.pos)}</span>`}
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+
+            <div class="match-col" role="group" aria-label="English Definitions">
+              <div class="match-col-label">English Definitions</div>
+              ${matchRound.rightItems.map((item) => {
+                const badge = matchRound.matchedMap[item.id];
+                const isSelected = matchRound.selectedRightId === item.id;
+                const isWrong = matchRound.wrongFlash.right === item.id;
+                const cls = `match-tile${badge ? ` matched` : ``}${isSelected ? ` selected` : ``}${isWrong ? ` wrong` : ``}`;
+                return `
+                  <button
+                    type="button"
+                    id="tile-right-${item.id}"
+                    class="${cls}"
+                    ${badge ? `disabled` : ``}
+                    aria-pressed="${isSelected ? `true` : `false`}"
+                    onclick="selectMatchTile('right', '${item.id}')"
+                  >
+                    <span class="tile-def">${escapeHtml(item.def)}</span>
+                    ${badge ? `<span class="pair-badge">${badge}</span>` : ``}
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderConfusingView() {
+      const cat = appState.confusingFilter || `all`;
+      const filteredGroups = cat === `all`
+        ? CONFUSING_GROUPS
+        : CONFUSING_GROUPS.filter((g) => g.category === cat);
+
+      const q = confusingQuiz.queue[confusingQuiz.index];
+      let quizHtml = ``;
+
+      if (confusingQuiz.finished) {
+        const totalQ = confusingQuiz.queue.length;
+        const pct = totalQ > 0 ? Math.round((confusingQuiz.score / totalQ) * 100) : 0;
+        quizHtml = `
+          <div class="quiz-prompt-box" style="align-items: flex-start;">
+            <span class="label-pill">Challenge Complete</span>
+            <h3 class="section-title">You scored ${confusingQuiz.score} out of ${totalQ} (${pct}%)</h3>
+            <p class="section-desc">Great work distinguishing easily confused words, roots, and biology terms.</p>
+            <button type="button" class="btn btn-primary" onclick="startConfusingQuiz('${cat}')">
+              <i data-lucide="rotate-cw" width="18" height="18" aria-hidden="true"></i>
+              <span>Play Another Mini-Game</span>
+            </button>
+          </div>
+        `;
+      } else if (q) {
+        const parts = q.prompt.split(`______`);
+        const filledBlank = confusingQuiz.answered
+          ? `<span class="quiz-blank">${escapeHtml(q.answer)}</span>`
+          : `<span class="quiz-blank">______</span>`;
+        const promptRendered = parts.length > 1
+          ? `${escapeHtml(parts[0])}${filledBlank}${escapeHtml(parts.slice(1).join(`______`))}`
+          : escapeHtml(q.prompt);
+        const isCorrect = confusingQuiz.selectedOption === q.answer;
+
+        quizHtml = `
+          <div class="quiz-prompt-box">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <span class="label-pill grape">Question ${confusingQuiz.index + 1} of ${confusingQuiz.queue.length}</span>
+              <span class="stat-label">Score: ${confusingQuiz.score}</span>
+            </div>
+            <p class="quiz-question-text">${promptRendered}</p>
+          </div>
+
+          <div class="quiz-options-grid">
+            ${q.options.map((opt, idx) => {
+              let cls = `quiz-opt-btn`;
+              if (confusingQuiz.answered) {
+                if (opt === q.answer) cls += ` correct`;
+                else if (opt === confusingQuiz.selectedOption) cls += ` wrong`;
+              }
+              return `
+                <button
+                  type="button"
+                  class="${cls}"
+                  ${confusingQuiz.answered ? `disabled` : ``}
+                  onclick="answerConfusingQuestion(${idx})"
+                >
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `;
+            }).join(``)}
+          </div>
+
+          ${confusingQuiz.answered ? `
+            <div class="quiz-feedback ${isCorrect ? `correct` : `wrong`}" role="status" aria-live="polite">
+              <strong>${isCorrect ? `Spot on!` : `Not quite — the right choice is "${escapeHtml(q.answer)}".`}</strong>
+              <span>${escapeHtml(q.explain)}</span>
+              <div style="margin-top: var(--space-sm);">
+                <button type="button" class="btn btn-primary" onclick="nextConfusingQuestion()">
+                  <span>${confusingQuiz.index + 1 < confusingQuiz.queue.length ? `Next Question` : `See Score`}</span>
+                  <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          ` : ``}
+        `;
+      }
+
+      return `
+        <div class="confusing-layout">
+          <div class="filter-bar">
+            <div class="field-group" style="flex: 1;">
+              <span class="field-label">Confusing Words Category</span>
+              <div class="chip-group">
+                ${CONFUSING_CATEGORIES.map((c) => `
+                  <button
+                    type="button"
+                    class="chip"
+                    aria-pressed="${cat === c.id ? `true` : `false`}"
+                    onclick="setConfusingFilter('${c.id}')"
+                  >
+                    <span>${escapeHtml(c.label)}</span>
+                    <span class="zh-only">${escapeHtml(c.zh)}</span>
+                  </button>
+                `).join(``)}
+              </div>
+            </div>
+          </div>
+
+          <!-- Confusing Words Mini-Game -->
+          <section class="mini-game-card" aria-label="Confusing Words Mini-Game">
+            <div class="section-head" style="margin-bottom: 0;">
+              <div>
+                <h2 class="section-title">
+                  Spot the Difference Mini-Game
+                  <span class="zh-only" style="color: var(--primary); font-size: 0.85em;">易混淆字小測驗</span>
+                </h2>
+                <p class="section-desc">Choose the exact word that fits each Reading Street or Science 4A context.</p>
+              </div>
+              <button type="button" class="btn btn-soft" onclick="startConfusingQuiz('${cat}')">
+                <i data-lucide="shuffle" width="18" height="18" aria-hidden="true"></i>
+                <span>New Quiz</span>
+              </button>
+            </div>
+            ${quizHtml}
+          </section>
+
+          <!-- Side-by-Side Comparison Cards -->
+          <section aria-label="Confusing Word Comparisons">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">
+                  Side-by-Side Word Guide
+                  <span class="zh-only" style="color: var(--primary); font-size: 0.85em;">易混淆字對照表</span>
+                </h2>
+                <p class="section-desc">Compare homophones, look-alikes, prefixes/roots, and biology pairs side by side.</p>
+              </div>
+            </div>
+
+            <div class="card-grid">
+              ${filteredGroups.map((g) => {
+                const catObj = CONFUSING_CATEGORIES.find((c) => c.id === g.category);
+                return `
+                  <article class="confuse-card">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+                      <span class="label-pill grape">${escapeHtml(catObj ? catObj.label : g.category)}</span>
+                    </div>
+                    <h3 class="section-title" style="font-size: var(--subhead-size);">
+                      ${escapeHtml(g.title)}
+                      <span class="zh-block vocab-zh" style="font-size: 0.9rem; margin-top: 2px;">${escapeHtml(g.zhTitle)}</span>
+                    </h3>
+
+                    <div class="confuse-items-list">
+                      ${g.items.map((item) => `
+                        <div class="confuse-item-row">
+                          <div class="confuse-word-head">
+                            <span class="confuse-word-title">${escapeHtml(item.word)} <small style="color: var(--on-surface-variant); font-weight: 600;">(${escapeHtml(item.pos)})</small></span>
+                            <span class="root-tag">${escapeHtml(item.breakdown)}</span>
+                          </div>
+                          <div style="font-weight: 500;">
+                            ${escapeHtml(item.def)}
+                            <span class="zh-only vocab-zh"> — ${escapeHtml(item.zh)}</span>
+                          </div>
+                          <div style="font-size: 0.875rem; color: var(--on-surface-variant); font-style: italic;">"${escapeHtml(item.ex)}"</div>
+                        </div>
+                      `).join(``)}
+                    </div>
+
+                    <div class="tip-callout">
+                      <strong>Memory Trick:</strong> ${escapeHtml(g.tip)}
+                      <span class="zh-block vocab-zh" style="font-size: 0.875rem; margin-top: 4px;">${escapeHtml(g.zhTip)}</span>
+                    </div>
+                  </article>
+                `;
+              }).join(``)}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function getStudyFilteredWords() {
+      let list = appState.lessonFilter === `all`
+        ? VOCAB
+        : VOCAB.filter((v) => v.lesson === appState.lessonFilter);
+
+      const q = appState.studySearch.trim().toLowerCase();
+      if (q) {
+        list = list.filter((v) =>
+          v.word.toLowerCase().includes(q) ||
+          v.def.toLowerCase().includes(q) ||
+          v.ex.toLowerCase().includes(q) ||
+          (appState.showChinese && v.zh.includes(q))
+        );
+      }
+
+      if (appState.studyStatusFilter === `mastered`) {
+        list = list.filter((v) => appState.masteredIds.includes(v.id));
+      } else if (appState.studyStatusFilter === `tricky`) {
+        list = list.filter((v) => appState.trickyIds.includes(v.id));
+      } else if (appState.studyStatusFilter === `unlearned`) {
+        list = list.filter((v) => !appState.masteredIds.includes(v.id));
+      }
+
+      return list;
+    }
+
+    function renderStudyCardsGridOnly() {
+      const container = document.getElementById(`study-grid-container`);
+      const countEl = document.getElementById(`study-count-label`);
+      if (!container) return;
+
+      const list = getStudyFilteredWords();
+      if (countEl) countEl.textContent = `Showing ${list.length} ${list.length === 1 ? `word` : `words`}`;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="margin: 0; font-weight: 700;">No vocabulary cards match your current search or filter.</p>
+            <button type="button" class="btn btn-soft" onclick="clearStudyFilters()">Clear Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="vocab-grid">
+          ${list.map((v) => {
+            const isMastered = appState.masteredIds.includes(v.id);
+            const isTricky = appState.trickyIds.includes(v.id);
+            const lessonObj = LESSONS.find((l) => l.id === v.lesson);
+            return `
+              <article class="vocab-card">
+                <div>
+                  <div class="vocab-card-head">
+                    <div>
+                      <h3 class="vocab-word">${escapeHtml(v.word)}</h3>
+                      <div class="vocab-meta">
+                        <span class="label-pill">${escapeHtml(v.pos)}</span>
+                        <span class="label-pill grape">Week ${v.week} &middot; ${escapeHtml(lessonObj ? lessonObj.short : ``)}</span>
+                      </div>
+                    </div>
+                    <button type="button" class="icon-btn" aria-label="Pronounce ${escapeHtml(v.word)}" onclick="speakWord('${escapeHtml(v.word).replace(/'/g, `\\'`)}')">
+                      <i data-lucide="volume-2" width="18" height="18" aria-hidden="true"></i>
+                    </button>
+                  </div>
+
+                  <p class="vocab-def" style="margin-top: var(--space-md);">${escapeHtml(v.def)}</p>
+                  <p class="zh-block vocab-zh" style="margin: var(--space-xs) 0 0;">${escapeHtml(v.zh)}</p>
+                </div>
+
+                <div>
+                  <p class="vocab-example">"${escapeHtml(v.ex)}"</p>
+                  <div class="vocab-card-foot" style="margin-top: var(--space-md);">
+                    <span class="status-pill ${isMastered ? `mastered` : (isTricky ? `tricky` : ``)}">
+                      ${isMastered ? `Mastered` : (isTricky ? `Needs Review` : `To Practice`)}
+                    </span>
+                    <button type="button" class="btn btn-soft" style="min-height: 44px; padding: var(--space-xs) var(--space-md); font-size: 0.875rem;" onclick="toggleMasteredManual('${v.id}')">
+                      ${isMastered ? `Unmark` : `Mark Mastered`}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join(``)}
+        </div>
+      `;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderStudyView() {
+      return `
+        ${renderLessonFilterBar(true)}
+
+        <section class="card sky" aria-label="Study Cards Filter">
+          <div class="study-controls">
+            <div class="field-group">
+              <label class="field-label" for="study-search-input">Search Words or Definitions</label>
+              <input
+                type="search"
+                id="study-search-input"
+                class="pill-input"
+                placeholder="Type a word (e.g. chord, purse, unveil)..."
+                value="${escapeHtml(appState.studySearch)}"
+                oninput="updateStudySearch(this.value)"
+              >
+            </div>
+            <div class="field-group" style="min-width: 200px;">
+              <label class="field-label" for="study-status-select">Mastery Status</label>
+              <select id="study-status-select" class="pill-select" onchange="updateStudyStatusFilter(this.value)">
+                <option value="all" ${appState.studyStatusFilter === `all` ? `selected` : ``}>All Words</option>
+                <option value="unlearned" ${appState.studyStatusFilter === `unlearned` ? `selected` : ``}>Not Yet Mastered</option>
+                <option value="tricky" ${appState.studyStatusFilter === `tricky` ? `selected` : ``}>Tricky Words</option>
+                <option value="mastered" ${appState.studyStatusFilter === `mastered` ? `selected` : ``}>Mastered Only</option>
+              </select>
+            </div>
+          </div>
+          <p id="study-count-label" class="stat-label" style="margin: var(--space-md) 0 0;"></p>
+        </section>
+
+        <div id="study-grid-container"></div>
+      `;
+    }
+
+    function renderProgressView() {
+      const lessonBreakdown = LESSONS.filter((l) => l.id !== `all`).map((l) => {
+        const words = VOCAB.filter((v) => v.lesson === l.id);
+        const done = words.filter((v) => appState.masteredIds.includes(v.id)).length;
+        const pct = words.length > 0 ? Math.round((done / words.length) * 100) : 0;
+        return { lesson: l, total: words.length, done, pct };
+      });
+
+      const trickyWords = VOCAB.filter((v) => appState.trickyIds.includes(v.id));
+
+      return `
+        <section class="card" aria-label="Lesson Mastery Breakdown">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">
+                Mastery by Reading Lesson
+                <span class="zh-only" style="color: var(--primary); font-size: 0.85em;">各課掌握進度</span>
+              </h2>
+              <p class="section-desc">Track your progress across all Reading Street 5.1 stories and Science 4A terms.</p>
+            </div>
+            <button type="button" class="btn btn-soft" onclick="resetAllProgress(this)">
+              Reset Progress
+            </button>
+          </div>
+
+          <div class="lesson-progress-grid">
+            ${lessonBreakdown.map((row) => `
+              <div class="stat-pill-card" style="flex-direction: column; align-items: stretch; padding: var(--space-md);">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+                  <strong>${escapeHtml(row.lesson.short)} <span class="zh-only">(${escapeHtml(row.lesson.zh)})</span></strong>
+                  <span class="stat-label">${row.lesson.weeks}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--space-xs);">
+                  <span class="stat-value pink">${row.done} / ${row.total}</span>
+                  <span class="stat-label">${row.pct}%</span>
+                </div>
+                <div class="mini-progress-track">
+                  <div class="mini-progress-fill" style="width: ${row.pct}%;"></div>
+                </div>
+                <button type="button" class="btn btn-ghost" style="margin-top: var(--space-sm); align-self: flex-start; padding-left: 0;" onclick="practiceLessonMatching('${row.lesson.id}')">
+                  Practice in Word Matching &rarr;
+                </button>
+              </div>
+            `).join(``)}
+          </div>
+        </section>
+
+        <section class="card grape" aria-label="Tricky Words Queue">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">
+                Tricky Words Review Queue
+                <span class="zh-only" style="color: var(--primary); font-size: 0.85em;">錯題複習</span>
+              </h2>
+              <p class="section-desc">Words missed during Word Matching automatically appear here until you match them cleanly.</p>
+            </div>
+            ${trickyWords.length >= 2 ? `
+              <button type="button" class="btn btn-primary" onclick="practiceTrickyMatching()">
+                <i data-lucide="zap" width="18" height="18" aria-hidden="true"></i>
+                <span>Practice Tricky Words</span>
+              </button>
+            ` : ``}
+          </div>
+
+          ${trickyWords.length === 0 ? `
+            <div class="empty-state">
+              <p style="margin: 0; font-weight: 700;">No tricky words queued yet!</p>
+              <p style="margin: 0;">Play a round of Word Matching — any missed words will show up here for focused review.</p>
+              <button type="button" class="btn btn-primary" onclick="switchMode('matching')">Go to Word Matching</button>
+            </div>
+          ` : `
+            <div class="vocab-grid">
+              ${trickyWords.map((v) => `
+                <article class="vocab-card">
+                  <div>
+                    <h3 class="vocab-word">${escapeHtml(v.word)}</h3>
+                    <div class="vocab-meta">
+                      <span class="label-pill">${escapeHtml(v.pos)}</span>
+                      <span class="label-pill grape">Week ${v.week}</span>
+                    </div>
+                    <p class="vocab-def" style="margin-top: var(--space-sm);">${escapeHtml(v.def)}</p>
+                    <p class="zh-block vocab-zh" style="margin: var(--space-xs) 0 0;">${escapeHtml(v.zh)}</p>
+                  </div>
+                  <div class="vocab-card-foot">
+                    <button type="button" class="btn btn-soft" onclick="toggleMasteredManual('${v.id}')">Mark Mastered</button>
+                  </div>
+                </article>
+              `).join(``)}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderMainWorkspace() {
+      const main = document.getElementById(`main-workspace`);
+      if (!main) return;
+
+      if (appState.mode === `matching`) {
+        main.innerHTML = renderMatchingView();
+        requestAnimationFrame(() => drawMatchLines());
+      } else if (appState.mode === `confusing`) {
+        if (confusingQuiz.queue.length === 0) {
+          const pool = appState.confusingFilter === `all`
+            ? CONFUSING_QUESTIONS
+            : CONFUSING_QUESTIONS.filter((q) => q.category === appState.confusingFilter);
+          confusingQuiz.queue = shuffleArray(pool).slice(0, Math.min(8, pool.length));
+        }
+        main.innerHTML = renderConfusingView();
+      } else if (appState.mode === `study`) {
+        main.innerHTML = renderStudyView();
+        renderStudyCardsGridOnly();
+      } else {
+        main.innerHTML = renderProgressView();
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // STARTUP
+    // =========================================================================
+    window.addEventListener(`resize`, () => {
+      if (appState.mode === `matching`) drawMatchLines();
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        } catch (e) {
+          // Ignore startup state load errors
+        }
+      }
+
+      syncHeaderUI();
+      dealMatchRound(false);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
